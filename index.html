@@ -124,6 +124,8 @@
     .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 9999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); transition: transform 0.2s; }
     .switch.on { background: rgb(var(--c-rose)); }
     .switch.on::after { transform: translateX(16px); }
+    .mic-pulse { animation: micPulse 1.4s ease-out infinite; }
+    @keyframes micPulse { 0% { box-shadow: 0 0 0 0 rgb(var(--c-rose) / .45); } 100% { box-shadow: 0 0 0 18px rgb(var(--c-rose) / 0); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
@@ -1125,8 +1127,47 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     <button onclick="switchTab('library')" id="mnav-library" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="book-heart" class="w-5 h-5"></i><span class="text-[10px] font-medium">Đã lưu</span></button>
   </nav>
 
+  <!-- Giao việc bằng giọng nói -->
+  <button id="voice-fab" onclick="openVoice()" title="Giao việc bằng giọng nói" aria-label="Giao việc bằng giọng nói" class="fixed z-40 bottom-24 right-4 md:bottom-8 md:right-8 w-14 h-14 rounded-full bg-gradient-to-br from-brand-rose to-brand-lilac text-white shadow-lg shadow-brand-rose/30 flex items-center justify-center hover:scale-105 transition-transform">
+    <i data-lucide="mic" class="w-6 h-6"></i>
+  </button>
+  <div id="voice-modal" class="hidden fixed inset-0 z-[60] bg-brand-slate/30 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" onclick="if (event.target === this) closeVoice()">
+    <div class="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl soft-card p-5 sm:p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-brand-slate flex items-center gap-2"><i data-lucide="mic" class="w-5 h-5 text-brand-rose"></i>Giao việc bằng giọng nói</h3>
+        <button onclick="closeVoice()" class="p-1.5 rounded-lg text-brand-muted hover:bg-brand-blush" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex flex-col items-center gap-2 py-1">
+        <button id="voice-mic" onclick="toggleListening()" class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-rose to-brand-lilac text-white flex items-center justify-center shadow-lg" aria-label="Bắt đầu / dừng nghe">
+          <i data-lucide="mic" class="w-8 h-8"></i>
+        </button>
+        <p id="voice-state" class="text-xs text-brand-muted text-center">Bấm micro rồi nói việc cần làm</p>
+      </div>
+      <textarea id="voice-text" rows="4" placeholder="VD: Soạn thư mời đại lý dự hội thảo camera AI ngày 22 tháng 1 ở White Palace" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10"></textarea>
+      <div>
+        <label class="block text-xs font-semibold text-brand-slate mb-1.5">Giao cho</label>
+        <select id="voice-target" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose">
+          <option value="auto">Tự chọn trợ lý phù hợp</option>
+          <option value="event">Kế hoạch sự kiện</option>
+          <option value="calendar">Lịch nội dung</option>
+          <option value="script">Kịch bản video / MC / phát biểu</option>
+          <option value="editor">Biên tập bài viết</option>
+          <option value="partner">Thư mời / thư gửi đại lý</option>
+          <option value="review">Phản biện đề xuất / báo giá</option>
+          <option value="report">Tóm tắt báo cáo</option>
+          <option value="brief">Brief giao việc cho team</option>
+          <option value="reminder">Thêm vào việc cần nhớ</option>
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-voice-go" onclick="dispatchVoice()" class="flex-1 inline-flex items-center justify-center gap-2 text-sm font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-3 rounded-xl transition-colors"><i data-lucide="send" class="w-4 h-4"></i><span>Giao việc</span></button>
+      </div>
+      <p class="text-[11px] text-brand-muted leading-relaxed">Nhận giọng nói tốt nhất trên Chrome hoặc Edge. Có key AI thì AI tự hiểu và điền đúng từng ô; chưa có key thì trang đoán trợ lý theo từ khóa.</p>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 transform translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+  <div id="toast" class="fixed bottom-40 md:bottom-28 right-4 md:right-8 z-[70] transform translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
     <div class="bg-brand-slate text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
       <i data-lucide="check-circle" class="w-4 h-4 text-brand-peach"></i>
       <span id="toast-message">Đã sao chép!</span>
@@ -3109,6 +3150,195 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       } else {
         el.innerHTML = 'Đang kết nối Firebase...';
       }
+    }
+
+    // ================= GIAO VIỆC BẰNG GIỌNG NÓI =================
+    const VOICE_TOOLS = {
+      event: 'Kế hoạch sự kiện', calendar: 'Lịch nội dung', script: 'Kịch bản', editor: 'Biên tập bài viết',
+      partner: 'Thư gửi đại lý', review: 'Phản biện đề xuất', report: 'Tóm tắt báo cáo', brief: 'Brief giao việc', reminder: 'Việc cần nhớ',
+    };
+    const voice = { rec: null, listening: false, base: '' };
+
+    function openVoice() {
+      document.getElementById('voice-modal').classList.remove('hidden');
+      lucide.createIcons();
+      if (!voice.listening && !document.getElementById('voice-text').value.trim()) toggleListening();
+    }
+
+    function closeVoice() {
+      stopListening();
+      document.getElementById('voice-modal').classList.add('hidden');
+    }
+
+    function setVoiceState(text, on) {
+      document.getElementById('voice-state').textContent = text;
+      document.getElementById('voice-mic').classList.toggle('mic-pulse', !!on);
+    }
+
+    function stopListening() {
+      if (voice.rec && voice.listening) voice.rec.stop();
+    }
+
+    function toggleListening() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { setVoiceState('Trình duyệt này chưa hỗ trợ nghe giọng nói. Chị gõ hoặc dùng micro của bàn phím điện thoại nhé.'); document.getElementById('voice-text').focus(); return; }
+      if (voice.listening) { stopListening(); return; }
+      const rec = new SR();
+      rec.lang = 'vi-VN'; rec.interimResults = true; rec.continuous = true;
+      const box = document.getElementById('voice-text');
+      voice.base = box.value.trim() ? box.value.trim() + ' ' : '';
+      rec.onresult = e => {
+        let finalText = '', interim = '';
+        for (let i = 0; i < e.results.length; i++) {
+          if (e.results[i].isFinal) finalText += e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+        }
+        box.value = (voice.base + finalText + interim).replace(/\s+/g, ' ').trimStart();
+      };
+      rec.onerror = e => {
+        const m = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Chưa cho phép dùng micro. Bấm biểu tượng ổ khóa trên thanh địa chỉ để bật.'
+          : e.error === 'no-speech' ? 'Chưa nghe thấy gì, bấm micro để nói lại.' : 'Lỗi nhận giọng nói: ' + e.error;
+        setVoiceState(m);
+      };
+      rec.onend = () => {
+        voice.listening = false;
+        if (document.getElementById('voice-state').textContent.startsWith('Đang nghe')) setVoiceState(box.value.trim() ? 'Xong. Sửa lại nếu cần rồi bấm Giao việc.' : 'Bấm micro rồi nói việc cần làm');
+        else document.getElementById('voice-mic').classList.remove('mic-pulse');
+      };
+      try { rec.start(); } catch (e) { return; }
+      voice.rec = rec; voice.listening = true;
+      setVoiceState('Đang nghe... nói xong bấm micro lần nữa', true);
+    }
+
+    function guessVoiceTool(t) {
+      const s = t.toLowerCase();
+      const rules = [
+        ['reminder', /nhắc|ghi nhớ|đừng quên|việc cần nhớ/],
+        ['review', /báo giá|proposal|phản biện|duyệt|đề xuất của|rà soát/],
+        ['report', /báo cáo|tổng kết|kpi|số liệu/],
+        ['script', /kịch bản|video|tiktok|reels|mc|phát biểu|diễn văn/],
+        ['partner', /thư mời|thư ngỏ|gửi đại lý|mời đại lý|zalo|thông báo sản phẩm/],
+        ['calendar', /lịch đăng|lịch nội dung|lịch bài|kế hoạch nội dung|content/],
+        ['editor', /sửa bài|biên tập|viết lại|chuốt|sửa giúp|caption/],
+        ['event', /sự kiện|hội thảo|hội nghị|khai trương|tri ân|ra mắt/],
+        ['brief', /giao|phân công|brief|team|nhân viên|bạn .* làm/],
+      ];
+      const hit = rules.find(([, re]) => re.test(s));
+      return hit ? hit[0] : 'brief';
+    }
+
+    function voiceFieldsFallback(tool, text) {
+      return {
+        event: { name: text }, calendar: { focus: text }, script: { subject: text, points: text },
+        editor: { draft: text }, partner: { highlight: text }, review: { content: text },
+        report: { data: text }, brief: { notes: text },
+        reminder: { text: text.replace(/^(hãy\s+)?(nhắc|ghi nhớ)(\s+(chị|em|tôi|mình))?(\s+là)?\s+/i, '').replace(/^./, c => c.toUpperCase()) },
+      }[tool];
+    }
+
+    async function voiceRouteAI(text, forced) {
+      const today = new Date().toISOString().slice(0, 10);
+      const sys = `Bạn phân loại lời giao việc (tiếng Việt, chép từ giọng nói nên có thể sai chính tả) của Giám đốc Marketing và trích thông tin để điền form. Hôm nay là ${today}.
+Chỉ trả về một đối tượng JSON, không giải thích, không markdown.
+Dạng: {"tool": "...", "fields": {...}}
+Các tool và fields (bỏ trường không có thông tin):
+- event (lên kế hoạch sự kiện): name, goal (một trong: "Ra mắt dòng camera mới" | "Tri ân đại lý miền Nam" | "Hội thảo giải pháp AI/B2B" | "Chiến dịch theo mùa"), audience ("Đại lý & Nhà thầu SI" | "Doanh nghiệp / Nhà xưởng" | "Hộ gia đình & Cửa hàng"), timeplace, budget
+- calendar (lịch đăng bài): month ("YYYY-MM"), focus, freq (2|3|4|5 bài/tuần)
+- script (kịch bản): type ("review" video ngắn review | "install" hướng dẫn lắp đặt | "mc" MC sự kiện | "speech" lời phát biểu lãnh đạo), subject, speaker, points (các ý, mỗi ý một dòng)
+- editor (biên tập một bản nháp có sẵn): draft
+- partner (thư mời/thư gửi đại lý, đối tác): type ("Thư mời sự kiện" | "Thư ngỏ hợp tác" | "Thông báo sản phẩm mới"), name (người nhận), time (thời gian, địa điểm), highlight
+- review (phản biện báo giá/đề xuất): type ("Báo giá sự kiện / thi công" | "Proposal của agency" | "Kế hoạch truyền thông" | "Đề xuất của team nội bộ"), budget, content
+- report (tóm tắt báo cáo): type ("tháng" | "quý" | "sự kiện"), period, data
+- brief (giao việc cho nhân viên, team): project, deadline ("YYYY-MM-DD"), notes (ghi lại đầy đủ ý: ai làm gì, hạn khi nào, mỗi ý một dòng)
+- reminder (nhắc việc cho chính chị): text
+${forced ? `Bắt buộc dùng tool "${forced}".` : 'Chọn tool phù hợp nhất.'}`;
+      const out = await callAI(sys, text, 2000);
+      const m = out.match(/\{[\s\S]*\}/);
+      if (!m) throw new Error('AI trả lời không đúng dạng');
+      const j = JSON.parse(m[0]);
+      if (!VOICE_TOOLS[j.tool]) throw new Error('AI không chọn được trợ lý');
+      return { tool: forced || j.tool, fields: j.fields || {} };
+    }
+
+    function setField(id, v) {
+      if (v === undefined || v === null || v === '') return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      v = Array.isArray(v) ? v.join('\n') : String(v);
+      if (el.tagName === 'SELECT') {
+        const opt = [...el.options].find(o => o.value === v || o.textContent.trim() === v);
+        if (opt) el.value = opt.value;
+        return;
+      }
+      el.value = v;
+    }
+
+    function applyVoiceTask(tool, f) {
+      const run = name => setTimeout(() => window[name](), 50);
+      switch (tool) {
+        case 'reminder': {
+          switchTab('dashboard');
+          setField('new-reminder-input', f.text);
+          addReminder({ preventDefault() {} });
+          return;
+        }
+        case 'event':
+          switchTab('event');
+          setField('ev-name', f.name); setField('ev-goal', f.goal); setField('ev-audience', f.audience);
+          setField('ev-timeplace', f.timeplace); setField('ev-budget', f.budget);
+          return run('generateEventPlan');
+        case 'calendar':
+          switchTab('content'); switchContentSubTab('calendar');
+          if (/^\d{4}-\d{2}$/.test(f.month || '')) setField('ct-month', f.month);
+          setField('ct-focus', f.focus); setField('ct-freq', f.freq);
+          return run('generateCalendar');
+        case 'script':
+          switchTab('content'); switchContentSubTab('script');
+          setField('sc-type', f.type); setField('sc-subject', f.subject); setField('sc-speaker', f.speaker); setField('sc-points', f.points);
+          return run('generateScript');
+        case 'editor':
+          switchTab('editor'); setField('ed-input', f.draft);
+          return run('generateEditedDraft');
+        case 'partner':
+          switchTab('partner');
+          setField('pt-type', f.type); setField('pt-name', f.name); setField('pt-time', f.time); setField('pt-highlight', f.highlight);
+          return setTimeout(() => window.generatePartnerTemplates(), 50);
+        case 'review':
+          switchTab('review'); setField('rv-type', f.type); setField('rv-budget', f.budget); setField('rv-input', f.content);
+          return run('generateReview');
+        case 'report':
+          switchTab('report'); setField('rp-type', f.type); setField('rp-period', f.period); setField('rp-input', f.data);
+          return run('generateReport');
+        default:
+          switchTab('brief'); setField('bf-project', f.project);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(f.deadline || '')) setField('bf-deadline', f.deadline);
+          setField('bf-notes', f.notes);
+          return run('generateBrief');
+      }
+    }
+
+    async function dispatchVoice() {
+      stopListening();
+      const text = document.getElementById('voice-text').value.trim();
+      if (!text) { showToast('Chị nói hoặc gõ việc cần làm trước nhé'); return; }
+      const forced = document.getElementById('voice-target').value;
+      let tool = forced === 'auto' ? guessVoiceTool(text) : forced;
+      let fields = voiceFieldsFallback(tool, text);
+      if (aiReady() && tool !== 'reminder') {
+        setBusy('btn-voice-go', true, `${aiLabel()} đang hiểu yêu cầu...`);
+        try {
+          const r = await voiceRouteAI(text, forced === 'auto' ? '' : forced);
+          tool = r.tool; fields = { ...voiceFieldsFallback(tool, text), ...r.fields };
+        } catch (e) {
+          showToast('AI chưa hiểu được, em đoán theo từ khóa');
+        }
+        setBusy('btn-voice-go', false, 'Giao việc', 'send');
+      }
+      closeVoice();
+      document.getElementById('voice-text').value = '';
+      document.getElementById('voice-target').value = 'auto';
+      setVoiceState('Bấm micro rồi nói việc cần làm');
+      applyVoiceTask(tool, fields);
+      showToast(tool === 'reminder' ? 'Đã thêm vào việc cần nhớ' : `Đã giao cho trợ lý ${VOICE_TOOLS[tool]}`);
     }
   </script>
 </body>
