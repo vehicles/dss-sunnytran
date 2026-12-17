@@ -180,10 +180,17 @@
 
       <!-- Tài khoản & đồng bộ -->
       <section class="rounded-2xl border border-brand-border p-4 space-y-3">
-        <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Đồng bộ dữ liệu (Firebase)</p></div>
+        <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Tài khoản & đồng bộ</p></div>
         <div id="sync-status" class="text-xs text-brand-muted leading-relaxed"></div>
+        <form id="login-form" onsubmit="cloudSignIn(event)" class="hidden space-y-2">
+          <input id="login-email" type="email" autocomplete="username" required placeholder="Email" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="Mật khẩu" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+          <div class="flex items-center gap-3">
+            <button type="submit" id="btn-login" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="log-in" class="w-4 h-4"></i>Đăng nhập</button>
+            <button type="button" onclick="cloudResetPassword()" class="text-xs text-brand-muted hover:text-brand-rose">Quên mật khẩu?</button>
+          </div>
+        </form>
         <div class="flex flex-wrap gap-2">
-          <button id="btn-login" onclick="cloudSignIn()" class="hidden inline-flex items-center gap-2 text-sm font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="log-in" class="w-4 h-4"></i>Đăng nhập Google</button>
           <button id="btn-sync-now" onclick="cloudPushNow(true)" class="hidden inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Đồng bộ ngay</button>
           <button id="btn-logout" onclick="cloudSignOut()" class="hidden inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-roseDark px-3 py-2.5 rounded-xl"><i data-lucide="log-out" class="w-4 h-4"></i>Đăng xuất</button>
         </div>
@@ -3025,7 +3032,6 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
         const auth = authMod.getAuth(app);
         const db = fsMod.getFirestore(app);
         cloud.fb = { auth, db, authMod, fsMod };
-        authMod.getRedirectResult(auth).catch(() => {});
         authMod.onAuthStateChanged(auth, user => {
           cloud.user = user;
           if (cloud.unsub) { cloud.unsub(); cloud.unsub = null; }
@@ -3038,15 +3044,36 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       }
     }
 
-    async function cloudSignIn() {
-      if (!cloud.fb) { showToast('Chưa cấu hình Firebase'); return; }
+    async function cloudSignIn(e) {
+      if (e) e.preventDefault();
+      if (!cloud.fb) { showToast('Đang kết nối Firebase, thử lại sau giây lát'); return; }
       const { auth, authMod } = cloud.fb;
-      const provider = new authMod.GoogleAuthProvider();
+      const email = val('login-email'), password = document.getElementById('login-password').value;
+      if (!email || !password) { showToast('Nhập email và mật khẩu'); return; }
+      const btn = document.getElementById('btn-login');
+      btn.disabled = true;
       try {
-        await authMod.signInWithPopup(auth, provider);
-      } catch (e) {
-        if (/popup-blocked|operation-not-supported/.test(e.code || '')) return authMod.signInWithRedirect(auth, provider);
-        if (e.code !== 'auth/popup-closed-by-user') showToast(e.code === 'auth/unauthorized-domain' ? 'Tên miền này chưa được khai báo trong Firebase' : 'Đăng nhập lỗi: ' + (e.code || e.message));
+        await authMod.signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('login-password').value = '';
+      } catch (err) {
+        const code = err.code || '';
+        showToast(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(code) ? 'Email hoặc mật khẩu không đúng'
+          : /too-many-requests/.test(code) ? 'Sai quá nhiều lần, thử lại sau ít phút'
+          : /operation-not-allowed/.test(code) ? 'Firebase chưa bật đăng nhập Email/Password'
+          : /network/.test(code) ? 'Không có mạng' : 'Đăng nhập lỗi: ' + (code || err.message));
+      }
+      btn.disabled = false;
+    }
+
+    async function cloudResetPassword() {
+      if (!cloud.fb) return;
+      const email = val('login-email');
+      if (!email) { showToast('Nhập email trước rồi bấm Quên mật khẩu'); return; }
+      try {
+        await cloud.fb.authMod.sendPasswordResetEmail(cloud.fb.auth, email);
+        showToast('Đã gửi email đặt lại mật khẩu');
+      } catch (err) {
+        showToast('Không gửi được: ' + (err.code || err.message));
       }
     }
 
@@ -3132,13 +3159,13 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
       if (!cfg) {
         el.innerHTML = 'Chưa bật đồng bộ. Dữ liệu đang lưu trên trình duyệt của máy này.';
-        show('btn-login', false); show('btn-logout', false); show('btn-sync-now', false);
+        show('login-form', false); show('btn-logout', false); show('btn-sync-now', false);
       } else if (cloud.user) {
         el.innerHTML = `Đã đăng nhập <strong class="text-brand-slate">${esc(cloud.user.email || cloud.user.displayName || '')}</strong>. Dữ liệu tự đồng bộ giữa các máy.${cloud.lastSync ? ` Lần cuối: ${cloud.lastSync.toLocaleTimeString('vi-VN')}.` : ''}${cloud.error ? `<br><span class="text-brand-roseDark">${esc(cloud.error)}</span>` : ''}`;
-        show('btn-login', false); show('btn-logout', true); show('btn-sync-now', true);
+        show('login-form', false); show('btn-logout', true); show('btn-sync-now', true);
       } else {
-        el.innerHTML = cloud.error ? `<span class="text-brand-roseDark">${esc(cloud.error)}</span>` : (cloud.fb ? 'Đăng nhập Google để đồng bộ dữ liệu giữa điện thoại và laptop.' : 'Đang kết nối Firebase...');
-        show('btn-login', !!cloud.fb); show('btn-logout', false); show('btn-sync-now', false);
+        el.innerHTML = cloud.error ? `<span class="text-brand-roseDark">${esc(cloud.error)}</span>` : (cloud.fb ? 'Đăng nhập để đồng bộ dữ liệu giữa điện thoại và laptop.' : 'Đang kết nối Firebase...');
+        show('login-form', !!cloud.fb); show('btn-logout', false); show('btn-sync-now', false);
       }
     }
   </script>
