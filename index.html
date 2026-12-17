@@ -154,6 +154,75 @@
   </div>
   <div id="petal-layer" aria-hidden="true"></div>
 
+  <!-- Cài đặt AI & dữ liệu -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-[60] bg-brand-slate/30 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" onclick="if (event.target === this) toggleSettings(false)">
+    <div class="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl soft-card p-5 sm:p-6 space-y-5 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-brand-slate flex items-center gap-2"><i data-lucide="settings-2" class="w-5 h-5 text-brand-rose"></i>Cài đặt AI & dữ liệu</h3>
+        <button onclick="toggleSettings(false)" class="text-brand-muted hover:text-brand-rose p-1" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Tài khoản & đồng bộ -->
+      <section class="rounded-2xl border border-brand-border p-4 space-y-3">
+        <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Đồng bộ dữ liệu (Firebase)</p></div>
+        <div id="sync-status" class="text-xs text-brand-muted leading-relaxed"></div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-login" onclick="cloudSignIn()" class="hidden inline-flex items-center gap-2 text-sm font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="log-in" class="w-4 h-4"></i>Đăng nhập Google</button>
+          <button id="btn-sync-now" onclick="cloudPushNow(true)" class="hidden inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Đồng bộ ngay</button>
+          <button id="btn-logout" onclick="cloudSignOut()" class="hidden inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-roseDark px-3 py-2.5 rounded-xl"><i data-lucide="log-out" class="w-4 h-4"></i>Đăng xuất</button>
+        </div>
+        <details id="fb-config-box" class="text-xs">
+          <summary class="cursor-pointer text-brand-muted hover:text-brand-rose">Cấu hình Firebase (dành cho người cài đặt)</summary>
+          <textarea id="fb-config-input" rows="5" placeholder='Dán firebaseConfig, ví dụ: { "apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..." }' class="mt-2 w-full font-mono text-[11px] px-3 py-2 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose"></textarea>
+          <button onclick="saveFirebaseConfig()" class="mt-2 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg">Lưu cấu hình</button>
+        </details>
+      </section>
+
+      <!-- AI -->
+      <section class="rounded-2xl border border-brand-border p-4 space-y-3">
+        <div class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Trợ lý AI</p></div>
+        <div class="grid grid-cols-3 gap-2" id="ai-provider-group">
+          <button data-provider="demo" onclick="setAiProvider('demo')" class="ai-prov text-xs font-semibold px-2 py-2.5 rounded-xl border border-brand-border">Bản mẫu</button>
+          <button data-provider="claude" onclick="setAiProvider('claude')" class="ai-prov text-xs font-semibold px-2 py-2.5 rounded-xl border border-brand-border">Claude</button>
+          <button data-provider="openai" onclick="setAiProvider('openai')" class="ai-prov text-xs font-semibold px-2 py-2.5 rounded-xl border border-brand-border">ChatGPT</button>
+        </div>
+        <div id="ai-fields" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-slate mb-1.5">API key</label>
+            <input id="ai-key" type="password" autocomplete="off" placeholder="Dán API key" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+            <p id="ai-key-hint" class="text-[11px] text-brand-muted mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-slate mb-1.5">Model</label>
+            <select id="ai-model-claude" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose">
+              <option value="claude-opus-5-5">Claude Opus 5.5 (viết hay nhất, khuyên dùng)</option>
+              <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (nhanh hơn, rẻ hơn)</option>
+              <option value="claude-haiku-5-5">Claude Haiku 5.5 (rất nhanh, rẻ nhất)</option>
+            </select>
+            <input id="ai-model-openai" type="text" value="gpt-5" class="hidden w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose">
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="saveAiSettings()" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="save" class="w-4 h-4"></i>Lưu</button>
+            <button onclick="testAi()" id="btn-test-ai" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="plug-zap" class="w-4 h-4"></i>Kiểm tra kết nối</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-brand-muted leading-relaxed">Mọi công cụ sẽ gửi nội dung chị nhập kèm "Hồ sơ DSS Miền Nam" (Kho tri thức) cho AI. Key được lưu trên máy này, và trong tài khoản Firebase của chị nếu đã đăng nhập (chỉ chị đọc được). Không chia sẻ key cho người khác.</p>
+      </section>
+
+      <!-- Sao lưu -->
+      <section class="rounded-2xl border border-brand-border p-4 space-y-3">
+        <div class="flex items-center gap-2"><i data-lucide="archive" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Sao lưu thủ công</p></div>
+        <p class="text-xs text-brand-muted">Tải toàn bộ dữ liệu (thư viện, ghi chú, kho tri thức, ảnh, màu) về một file, hoặc khôi phục từ file. File không chứa API key.</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackup()" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="download" class="w-4 h-4"></i>Tải file sao lưu</button>
+          <button onclick="document.getElementById('backup-input').click()" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="upload" class="w-4 h-4"></i>Khôi phục từ file</button>
+          <input type="file" id="backup-input" accept="application/json,.json" class="hidden" onchange="importBackup(this)">
+        </div>
+      </section>
+    </div>
+  </div>
+
+
   <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="onAvatarFile(this)">
 
   <!-- Bảng chọn giao diện -->
@@ -249,6 +318,10 @@
           </span>
           <span id="sidebar-saved-count" class="text-[11px] font-semibold bg-brand-roseLight text-brand-rose px-2 py-0.5 rounded-full">0</span>
         </button>
+        <button onclick="toggleSettings(true)" class="w-full mt-1 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors text-left">
+          <span class="flex items-center gap-3"><i data-lucide="settings-2" class="w-4 h-4"></i><span>Cài đặt AI</span></span>
+          <span id="ai-status-dot" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-blush text-brand-muted">Mẫu</span>
+        </button>
       </div>
     </nav>
 
@@ -263,7 +336,7 @@
         <p class="text-[10px] text-brand-muted mt-0.5">Marketing Co-pilot</p>
       </div>
     </div>
-    <div class="flex items-center gap-2"><button onclick="toggleThemePanel()" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Đổi màu giao diện"><i data-lucide="palette" class="w-4 h-4"></i></button></div>
+    <div class="flex items-center gap-2"><button onclick="toggleSettings(true)" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Cài đặt AI và dữ liệu"><i data-lucide="settings-2" class="w-4 h-4"></i></button><button onclick="toggleThemePanel()" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Đổi màu giao diện"><i data-lucide="palette" class="w-4 h-4"></i></button></div>
   </header>
 
   <!-- Main Content Area -->
@@ -1122,6 +1195,8 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       onScriptTypeChange();
       initDecoration();
       renderAvatar();
+      renderAiStatus();
+      initCloud();
       const nm = new Date(); nm.setMonth(nm.getMonth() + 1);
       document.getElementById('ct-month').value = `${nm.getFullYear()}-${String(nm.getMonth() + 1).padStart(2, '0')}`;
     });
@@ -2482,6 +2557,632 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       localStorage.removeItem('dss_avatar');
       renderAvatar();
       showToast('Đã gỡ ảnh đại diện');
+    }
+
+    // ================= AI SETTINGS & CALLS =================
+    const AI_DEFAULT = { provider: 'demo', claudeKey: '', openaiKey: '', claudeModel: 'claude-opus-5-5', openaiModel: 'gpt-5' };
+    let aiDraftProvider = 'demo';
+
+    function getAi() {
+      try { return { ...AI_DEFAULT, ...(JSON.parse(localStorage.getItem('dss_ai')) || {}) }; } catch (e) { return { ...AI_DEFAULT }; }
+    }
+
+    function aiReady() {
+      const a = getAi();
+      return (a.provider === 'claude' && a.claudeKey) || (a.provider === 'openai' && a.openaiKey);
+    }
+
+    function aiLabel() {
+      const a = getAi();
+      if (!aiReady()) return 'Bản mẫu';
+      return a.provider === 'claude' ? ({ 'claude-opus-5-5': 'Claude Opus', 'claude-sonnet-5-5': 'Claude Sonnet', 'claude-haiku-5-5': 'Claude Haiku' }[a.claudeModel] || 'Claude') : 'ChatGPT';
+    }
+
+    function renderAiStatus() {
+      const dot = document.getElementById('ai-status-dot');
+      if (!dot) return;
+      const ready = aiReady();
+      dot.textContent = ready ? (getAi().provider === 'claude' ? 'Claude' : 'GPT') : 'Mẫu';
+      dot.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full ' + (ready ? 'bg-brand-rose text-white' : 'bg-brand-blush text-brand-muted');
+    }
+
+    function toggleSettings(show) {
+      const m = document.getElementById('settings-modal');
+      m.classList.toggle('hidden', !show);
+      if (show) {
+        const a = getAi();
+        setAiProvider(a.provider, true);
+        const cfg = localStorage.getItem('dss_fbconfig');
+        document.getElementById('fb-config-input').value = cfg || '';
+        renderSyncStatus();
+        toggleThemePanel(false);
+        lucide.createIcons();
+      }
+    }
+
+    function setAiProvider(p, fromLoad) {
+      aiDraftProvider = p;
+      const a = getAi();
+      document.querySelectorAll('.ai-prov').forEach(b => b.classList.toggle('pill-active', b.dataset.provider === p));
+      document.getElementById('ai-fields').classList.toggle('hidden', p === 'demo');
+      document.getElementById('ai-model-claude').classList.toggle('hidden', p !== 'claude');
+      document.getElementById('ai-model-openai').classList.toggle('hidden', p !== 'openai');
+      document.getElementById('ai-key').value = p === 'claude' ? a.claudeKey : p === 'openai' ? a.openaiKey : '';
+      document.getElementById('ai-model-claude').value = a.claudeModel;
+      document.getElementById('ai-model-openai').value = a.openaiModel;
+      document.getElementById('ai-key-hint').innerHTML = p === 'claude'
+        ? 'Tạo key tại <a class="text-brand-rose underline" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> (key bắt đầu bằng sk-ant-).'
+        : 'Tạo key tại <a class="text-brand-rose underline" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a> (key bắt đầu bằng sk-).';
+      if (p === 'demo' && !fromLoad) saveAiSettings();
+    }
+
+    function saveAiSettings(silent) {
+      const a = getAi();
+      a.provider = aiDraftProvider;
+      const key = document.getElementById('ai-key').value.trim();
+      if (aiDraftProvider === 'claude') { a.claudeKey = key; a.claudeModel = document.getElementById('ai-model-claude').value; }
+      if (aiDraftProvider === 'openai') { a.openaiKey = key; a.openaiModel = document.getElementById('ai-model-openai').value.trim() || 'gpt-5'; }
+      localStorage.setItem('dss_ai', JSON.stringify(a));
+      renderAiStatus();
+      if (!silent) showToast(aiDraftProvider === 'demo' ? 'Đã chuyển về bản mẫu' : (key ? 'Đã lưu cài đặt AI' : 'Hãy dán API key'));
+    }
+
+    async function testAi() {
+      saveAiSettings(true);
+      if (!aiReady()) { showToast('Hãy chọn Claude hoặc ChatGPT và dán API key'); return; }
+      const btn = document.getElementById('btn-test-ai');
+      btn.disabled = true;
+      try {
+        const text = await callAI('Bạn là trợ lý kiểm tra kết nối.', 'Trả lời đúng một câu ngắn bằng tiếng Việt: "Kết nối thành công, chào chị Sunny!"', 300);
+        showToast('✓ ' + text.slice(0, 80));
+      } catch (e) {
+        showToast(e.message);
+      }
+      btn.disabled = false;
+    }
+
+    async function callAI(system, user, maxTokens = 16000) {
+      const a = getAi();
+      if (a.provider === 'claude') {
+        const body = {
+          model: a.claudeModel,
+          max_tokens: maxTokens,
+          system,
+          messages: [{ role: 'user', content: user }],
+          output_config: { effort: 'medium' },
+        };
+        const headers = {
+          'content-type': 'application/json',
+          'x-api-key': a.claudeKey,
+          'anthropic-version': '2026-10-21',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        };
+        // Tự chuyển sang model dự phòng nếu bộ lọc an toàn từ chối nhầm (Opus / Sonnet)
+        if (a.claudeModel !== 'claude-haiku-5-5') {
+          body.fallbacks = 'default';
+          headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+        }
+        let res;
+        try {
+          res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(body) });
+        } catch (e) { throw new Error('Không kết nối được tới Claude, kiểm tra mạng'); }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(apiErrorText(res.status, data?.error?.message));
+        if (data.stop_reason === 'refusal') throw new Error('Claude từ chối yêu cầu này. Hãy diễn đạt lại nội dung.');
+        const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+        if (!text) throw new Error('AI không trả về nội dung, hãy thử lại');
+        if (data.stop_reason === 'max_tokens') showToast('Nội dung dài, AI dừng ở giới hạn độ dài');
+        return text;
+      }
+      if (a.provider === 'openai') {
+        let res;
+        try {
+          res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + a.openaiKey },
+            body: JSON.stringify({ model: a.openaiModel, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+          });
+        } catch (e) { throw new Error('Không kết nối được tới ChatGPT, kiểm tra mạng'); }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(apiErrorText(res.status, data?.error?.message));
+        const text = (data.choices?.[0]?.message?.content || '').trim();
+        if (!text) throw new Error('AI không trả về nội dung, hãy thử lại');
+        return text;
+      }
+      throw new Error('Chưa cài đặt AI');
+    }
+
+    function apiErrorText(status, msg) {
+      if (status === 401 || status === 403) return 'API key không đúng hoặc đã bị thu hồi';
+      if (status === 429) return 'AI đang quá tải hoặc hết hạn mức, thử lại sau ít phút';
+      if (status === 404) return 'Không tìm thấy model, kiểm tra lại tên model';
+      if (status === 402 || /credit|billing|quota/i.test(msg || '')) return 'Tài khoản AI hết tiền hoặc hết hạn mức';
+      return 'Lỗi AI (' + status + '): ' + (msg || 'không rõ');
+    }
+
+    function systemPrompt() {
+      let kb = {};
+      try { kb = JSON.parse(localStorage.getItem('dss_kb')) || {}; } catch (e) {}
+      const company = kb.company || document.getElementById('kb-company').value;
+      const tone = kb.tone || document.getElementById('kb-tone').value;
+      const products = kb.products || document.getElementById('kb-products').value;
+      return `Bạn là trợ lý riêng của Sunny Tran, Giám đốc Marketing công ty DSS Miền Nam (ngành camera giám sát và giải pháp an ninh, bán B2B và qua kênh đại lý, nhà thầu SI).
+
+HỒ SƠ CÔNG TY:
+${company}
+
+GIỌNG VĂN THƯƠNG HIỆU:
+${tone}
+
+DÒNG SẢN PHẨM CHỦ LỰC:
+${products}
+
+QUY TẮC:
+- Luôn viết tiếng Việt chuẩn, tự nhiên, đúng văn phong doanh nghiệp Việt Nam.
+- Không bịa số liệu, tên khách hàng hay thông số. Thiếu thông tin thì ghi [cần bổ sung: ...].
+- Trình bày bằng Markdown gọn: tiêu đề ##, gạch đầu dòng, **in đậm** ý chính, bảng khi cần so sánh.
+- Đi thẳng vào nội dung, không mở đầu bằng lời chào hay giải thích bạn sẽ làm gì.`;
+    }
+
+    // Markdown đơn giản -> HTML an toàn
+    function mdInline(s) {
+      return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>').replace(/`([^`]+)`/g, '<code class="px-1 rounded bg-brand-blush">$1</code>');
+    }
+
+    function mdToHtml(md) {
+      const lines = md.replace(/\r/g, '').split('\n');
+      let html = '', list = null, table = [];
+      const closeList = () => { if (list) { html += `</${list}>`; list = null; } };
+      const flushTable = () => {
+        if (!table.length) return;
+        const rows = table.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r)).map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+        html += '<div class="overflow-x-auto rounded-2xl border border-brand-border my-3"><table class="w-full text-xs">' + rows.map((r, i) => `<tr class="${i ? 'border-t border-brand-border/70' : 'bg-brand-roseLight/70 text-brand-roseDark'} align-top">${r.map(c => i ? `<td class="px-3 py-2">${mdInline(c)}</td>` : `<th class="text-left font-semibold px-3 py-2">${mdInline(c)}</th>`).join('')}</tr>`).join('') + '</table></div>';
+        table = [];
+      };
+      lines.forEach(line => {
+        if (/^\s*\|.*\|\s*$/.test(line)) { closeList(); table.push(line); return; }
+        flushTable();
+        let m;
+        if ((m = line.match(/^(#{1,4})\s+(.*)$/))) {
+          closeList();
+          const lvl = m[1].length;
+          html += lvl <= 2
+            ? `<h4 class="font-display font-bold text-base text-brand-slate mt-5 mb-2">${mdInline(m[2])}</h4>`
+            : `<h5 class="font-bold text-xs uppercase tracking-wider text-brand-rose mt-4 mb-1.5">${mdInline(m[2])}</h5>`;
+        } else if ((m = line.match(/^\s*[-*•+]\s+(.*)$/))) {
+          if (list !== 'ul') { closeList(); html += '<ul class="list-disc pl-5 space-y-1 my-2">'; list = 'ul'; }
+          html += `<li>${mdInline(m[1])}</li>`;
+        } else if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) {
+          if (list !== 'ol') { closeList(); html += '<ol class="list-decimal pl-5 space-y-1 my-2">'; list = 'ol'; }
+          html += `<li>${mdInline(m[1])}</li>`;
+        } else if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) {
+          closeList(); html += '<hr class="my-4 border-brand-border">';
+        } else if (!line.trim()) {
+          closeList();
+        } else {
+          closeList(); html += `<p class="my-2">${mdInline(line)}</p>`;
+        }
+      });
+      closeList(); flushTable();
+      return `<div class="text-sm leading-relaxed">${html}</div>`;
+    }
+
+    function stripMd(md) {
+      return md.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,4}\s+/gm, '').trim();
+    }
+
+    function aiBadge() {
+      return `<div class="flex items-center gap-1.5 text-[11px] text-brand-muted mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-rose"></i>Viết bởi ${aiLabel()} · hãy đọc lại trước khi gửi đi</div>`;
+    }
+
+    const val = id => (document.getElementById(id)?.value || '').trim();
+
+    // Mỗi công cụ: lấy dữ liệu nhập -> prompt -> hiển thị kết quả
+    const AI_TASKS = {
+      generateEventPlan: {
+        btn: 'btn-gen-event', label: 'Tạo khung kế hoạch', icon: 'sparkles', prefix: 'ev',
+        prompt: () => `Lên khung kế hoạch sự kiện/chiến dịch:
+- Tên: ${val('ev-name') || '[chưa đặt tên]'}
+- Mục tiêu trọng tâm: ${val('ev-goal')}
+- Khách hàng mục tiêu: ${val('ev-audience')}
+- Thời gian & địa điểm: ${val('ev-timeplace') || '[chưa có]'}
+- Ngân sách dự kiến: ${val('ev-budget') || '[chưa có]'}
+
+Gồm: 1) Mục tiêu đo được (KPI) và Key Message; 2) Cấu trúc chương trình theo khung giờ; 3) Timeline Trước – Trong – Sau (mốc T-21, T-14, T-7, T-1, ngày G, T+3); 4) Phân bổ ngân sách theo hạng mục (% và số tiền nếu có ngân sách); 5) Checklist giao việc cho team Marketing; 6) Rủi ro chính và phương án dự phòng.`,
+      },
+      generateEditedDraft: {
+        btn: 'btn-gen-editor', label: 'Biên tập & Góp ý ngay', icon: 'wand-sparkles', prefix: 'ed',
+        check: () => val('ed-input') ? '' : 'Hãy dán bản nháp hoặc bấm "Dùng thử bản nháp mẫu"',
+        prompt: () => `Biên tập bản nháp dưới đây của nhân viên theo chế độ "${selectedEditorMode}".
+
+BẢN NHÁP:
+"""
+${val('ed-input')}
+"""
+
+Trả về đúng 2 phần, ngăn cách bằng một dòng chỉ có ===GÓP Ý===
+Phần 1: bản đã biên tập hoàn chỉnh, sẵn sàng đăng/gửi (không kèm lời giải thích).
+Phần 2: đúng 3 gạch đầu dòng góp ý ngắn, cụ thể, giọng nhẹ nhàng mà rõ ràng, để Giám đốc gửi lại cho nhân viên rút kinh nghiệm.`,
+        render: text => {
+          const [draft, fb] = text.split(/^\s*===\s*GÓP Ý\s*===\s*$/m);
+          document.getElementById('ed-output').innerHTML = aiBadge() + mdToHtml(draft.trim());
+          document.getElementById('ed-output-raw').value = stripMd(draft);
+          document.getElementById('ed-feedback').innerHTML = mdToHtml((fb || 'Không có góp ý.').trim());
+          const actions = document.getElementById('ed-actions');
+          actions.classList.remove('hidden'); actions.classList.add('flex');
+        },
+      },
+      generatePartnerTemplates: {
+        btn: null, prefix: 'pt',
+        prompt: () => `Soạn "${val('pt-type')}" gửi ${val('pt-name') || 'Quý Đại lý & Đối tác'}.
+- Ngày giờ & địa điểm: ${val('pt-time') || '[chưa có]'}
+- Điểm nhấn / ưu đãi: ${val('pt-highlight') || '[chưa có]'}
+Người ký: Sunny Tran, Giám đốc Marketing, Công ty DSS Miền Nam.
+
+Trả về đúng 2 phần, ngăn cách bằng một dòng chỉ có ===ZALO===
+Phần 1: email/thư in ấn trang trọng, dòng đầu là "Tiêu đề: ...". Viết dạng văn bản thuần, không dùng Markdown.
+Phần 2: tin nhắn Zalo ngắn (dưới 80 từ), thân thiện, có emoji vừa phải, có lời kêu gọi phản hồi. Văn bản thuần.`,
+        render: text => {
+          const [email, zalo] = text.split(/^\s*===\s*ZALO\s*===\s*$/m);
+          document.getElementById('pt-output-email').textContent = stripMd(email);
+          document.getElementById('pt-output-zalo').textContent = stripMd(zalo || '');
+          showToast('AI đã soạn xong 2 phiên bản!');
+        },
+      },
+      generateReview: {
+        btn: 'btn-gen-review', label: 'Phản biện ngay', icon: 'scan-search', prefix: 'rv',
+        check: () => val('rv-input') ? '' : 'Hãy dán nội dung hoặc bấm "Dùng thử báo giá mẫu"',
+        prompt: () => `Đóng vai trợ lý phản biện sắc sảo, giúp Giám đốc chuẩn bị buổi họp duyệt tài liệu sau.
+Loại: ${val('rv-type')}. Ngân sách trần đã duyệt: ${val('rv-budget') || 'không nêu'}.
+
+NỘI DUNG:
+"""
+${val('rv-input')}
+"""
+
+Trả về theo đúng cấu trúc:
+## Nhận định nhanh
+Một câu: Có thể duyệt / Duyệt có điều kiện / Chưa nên duyệt, kèm lý do chính.
+## 5 ý chính
+## Điểm hổng & rủi ro
+(KPI, điều khoản thanh toán/nghiệm thu, VAT, timeline, phương án dự phòng, mức độ gắn với sản phẩm và mục tiêu bán hàng...)
+## Khoản chi nên hỏi lại
+Bảng: Hạng mục | Số tiền | % tổng | Vì sao cần hỏi. Tự cộng lại và chỉ ra nếu tổng không khớp hoặc vượt ngân sách trần.
+## Câu hỏi chất vấn trong buổi duyệt
+3–5 câu hỏi sắc bén, lịch sự, đi thẳng vào điểm yếu.`,
+      },
+      generateReport: {
+        btn: 'btn-gen-report', label: 'Viết Executive Summary', icon: 'presentation', prefix: 'rp',
+        check: () => val('rp-input') ? '' : 'Hãy dán số liệu hoặc bấm "Dùng thử số liệu mẫu"',
+        prompt: () => `Viết Executive Summary gửi Ban Giám đốc. Loại báo cáo: ${val('rp-type')}. Kỳ: ${val('rp-period') || '[chưa nêu]'}.
+
+SỐ LIỆU THÔ:
+"""
+${val('rp-input')}
+"""
+
+Cấu trúc:
+## Tóm tắt điều hành
+2–3 câu: bức tranh chung, bao nhiêu chỉ tiêu đạt, điểm nổi bật nhất và điểm đáng lo nhất.
+## Bảng KPI
+Chỉ số | Thực đạt | Mục tiêu | % đạt | Đánh giá (tự tính %, chỉ số chi phí thì thấp hơn là tốt).
+## Kết quả nổi bật
+## Điểm chưa đạt
+## Nguyên nhân
+Phân biệt rõ nguyên nhân team đã ghi nhận và giả thuyết cần xác nhận.
+## Đề xuất hành động kỳ tới
+Hành động cụ thể, có người/khung thời gian gợi ý.`,
+      },
+      generateCalendar: {
+        btn: 'btn-gen-calendar', label: 'Lập lịch nội dung', icon: 'calendar-heart', prefix: 'ct',
+        check: () => val('ct-month') ? '' : 'Hãy chọn tháng cần lập lịch',
+        prompt: () => {
+          const ch = [...document.querySelectorAll('#ct-channels input:checked')].map(c => c.value).join(', ') || 'Fanpage';
+          return `Lập Content Calendar cho tháng ${val('ct-month')} (định dạng năm-tháng), tần suất ${val('ct-freq')} bài/tuần, kênh: ${ch}.
+Chủ đề trọng tâm tháng: ${val('ct-focus') || '[tự đề xuất]'}.
+Chia đều 4 tuyến bài: Giới thiệu giải pháp, Case study thực tế, Mẹo kỹ thuật, Tin đại lý. Tính đúng ngày và thứ trong tháng, rải đều các tuần.
+
+Trả về:
+## Tổng quan
+1–2 câu và số bài mỗi tuyến.
+## Lịch chi tiết
+Một bảng Markdown: Ngày | Thứ | Tuyến bài | Ý tưởng / tiêu đề | Kênh | Định dạng
+Case study ghi rõ [cần khách hàng thật].`;
+        },
+        render: (text) => {
+          document.getElementById('ct-output').innerHTML = aiBadge() + mdToHtml(text);
+          // Bảng -> TSV để dán Google Sheets
+          const rows = text.split('\n').filter(l => /^\s*\|.*\|\s*$/.test(l) && !/^\s*\|?\s*:?-{2,}/.test(l))
+            .map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => stripMd(c.trim())).join('\t'));
+          document.getElementById('ct-output-raw').value = rows.length ? rows.join('\n') : stripMd(text);
+        },
+      },
+      generateScript: {
+        btn: 'btn-gen-script', label: 'Soạn kịch bản', icon: 'clapperboard', prefix: 'sc',
+        prompt: () => {
+          const type = document.getElementById('sc-type').selectedOptions[0].text;
+          const isVideo = ['review', 'install'].includes(val('sc-type'));
+          return `Soạn: ${type}.
+- ${document.getElementById('sc-subject-label').textContent}: ${val('sc-subject')}
+- Thời lượng: ${val('sc-duration')}
+- ${document.getElementById('sc-speaker-label').textContent}: ${val('sc-speaker')}
+- Điểm nhấn cần nói:
+${val('sc-points')}
+
+${isVideo
+  ? 'Video dọc 9:16. Trả về: ## Hook 3 giây đầu, ## Kịch bản (bảng: Thời điểm | Hình ảnh / cảnh quay | Lời thoại | Chữ trên màn hình), ## Caption kèm hashtag, ## Mẹo quay.'
+  : 'Trả về lời dẫn/lời phát biểu đầy đủ để đọc được ngay, chia theo từng phần có ghi thời lượng, độ dài khớp thời lượng (khoảng 120 từ/phút), xưng hô trang trọng đúng nghi thức sự kiện doanh nghiệp Việt Nam.'}`;
+        },
+      },
+      generateBrief: {
+        btn: 'btn-gen-brief', label: 'Viết brief giao việc', icon: 'send-horizontal', prefix: 'bf',
+        check: () => val('bf-notes') ? '' : 'Hãy gõ vài ý hoặc bấm "Dùng thử ghi chú mẫu"',
+        prompt: () => `Biến các ý cụt dưới đây thành brief giao việc để Giám đốc dán thẳng vào nhóm Zalo của team.
+- Tên việc: ${val('bf-project') || '[tự đặt]'}
+- Deadline chung: ${val('bf-deadline') || '[chưa có]'} (hôm nay là ${new Date().toLocaleDateString('vi-VN')})
+- Người giao xưng "${val('bf-pronoun')}", giọng ${val('bf-tone') === 'warm' ? 'ấm áp, động viên' : 'ngắn gọn, dứt khoát'}.
+
+Ý TƯỞNG:
+"""
+${val('bf-notes')}
+"""
+
+Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng ** hay #), có emoji làm tiêu đề mục: 📌 tên việc, 🎯 Mục tiêu, 📎 Thông tin cần biết, 👥 Phân công (mỗi người: @Tên, việc cụ thể, ⏰ hạn chót có thứ và ngày, ✅ tiêu chí nghiệm thu đo được), 🔁 Cách báo cáo tiến độ, lời cảm ơn ngắn. Mở rộng từ viết tắt (sp, ks, bg, ns...).`,
+        render: text => {
+          document.getElementById('bf-output').innerHTML = aiBadge() + `<div class="chat-bubble p-5 text-sm leading-relaxed whitespace-pre-line">${esc(text)}</div>`;
+          document.getElementById('bf-output-raw').value = text;
+        },
+      },
+    };
+
+    async function runAiTask(name) {
+      const t = AI_TASKS[name];
+      const msg = t.check && t.check();
+      if (msg) { showToast(msg); return; }
+      const btnEl = t.btn && document.getElementById(t.btn);
+      const ptBtn = !t.btn && document.querySelector('[onclick="generatePartnerTemplates()"]');
+      if (btnEl) setBusy(t.btn, true, `${aiLabel()} đang viết...`);
+      if (ptBtn) { ptBtn.disabled = true; ptBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${aiLabel()} đang viết...</span>`; lucide.createIcons(); }
+      try {
+        const text = await callAI(systemPrompt(), t.prompt());
+        if (t.render) t.render(text);
+        else showOutput(t.prefix, aiBadge() + mdToHtml(text), stripMd(text));
+        lucide.createIcons();
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        if (btnEl) setBusy(t.btn, false, t.label, t.icon);
+        if (ptBtn) { ptBtn.disabled = false; ptBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Tạo 2 phiên bản gửi ngay</span>`; lucide.createIcons(); }
+      }
+    }
+
+    // Khi đã cài AI thì mọi nút tạo nội dung dùng AI; chưa cài thì chạy bản mẫu như cũ
+    Object.keys(AI_TASKS).forEach(name => {
+      const demo = window[name];
+      window[name] = function (...args) {
+        if (args[0] === true || !aiReady()) return demo.apply(this, args);
+        return runAiTask(name);
+      };
+    });
+
+    // ================= SAO LƯU FILE =================
+    const BACKUP_SKIP = ['dss_ai', 'dss_fbconfig', 'dss_device'];
+
+    function collectLocalData() {
+      const out = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('dss_') && !['dss_fbconfig', 'dss_sync_meta'].includes(k)) out[k] = localStorage.getItem(k);
+      }
+      return out;
+    }
+
+    function exportBackup() {
+      const data = collectLocalData();
+      BACKUP_SKIP.forEach(k => delete data[k]);
+      const blob = new Blob([JSON.stringify({ app: 'dss-marketing-copilot', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dss-sao-luu-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast('Đã tải file sao lưu');
+    }
+
+    function importBackup(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.app !== 'dss-marketing-copilot' || typeof parsed.data !== 'object') throw new Error();
+          Object.entries(parsed.data).forEach(([k, v]) => { if (k.startsWith('dss_') && !BACKUP_SKIP.includes(k) && typeof v === 'string') localStorage.setItem(k, v); });
+          applyStateFromStorage();
+          showToast('Đã khôi phục dữ liệu từ file');
+        } catch (e) {
+          showToast('File không hợp lệ');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function applyStateFromStorage() {
+      try { reminders = JSON.parse(localStorage.getItem('dss_reminders')) || DEFAULT_REMINDERS; } catch (e) {}
+      try { savedItems = JSON.parse(localStorage.getItem('dss_saved_items')) || DEFAULT_SAVED; } catch (e) {}
+      document.documentElement.dataset.theme = localStorage.getItem('dss_theme') || 'rose';
+      renderReminders();
+      renderSavedLibrary();
+      loadKnowledgeBase();
+      renderAvatar();
+      initDecoration();
+      renderAiStatus();
+    }
+
+    // ================= ĐỒNG BỘ FIREBASE =================
+    // Điền firebaseConfig của project vào đây (không phải bí mật), hoặc dán trong Cài đặt
+    const FIREBASE_CONFIG = null;
+    const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const DEVICE_ID = (() => {
+      let id = localStorage.getItem('dss_device');
+      if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem('dss_device', id); }
+      return id;
+    })();
+    const cloud = { fb: null, user: null, ready: false, lastSync: null, error: '', pushTimer: null, applying: false, unsub: null };
+    const SYNC_EXCLUDE = ['dss_fbconfig', 'dss_device'];
+
+    function firebaseConfig() {
+      if (FIREBASE_CONFIG) return FIREBASE_CONFIG;
+      try { return JSON.parse(localStorage.getItem('dss_fbconfig')); } catch (e) { return null; }
+    }
+
+    function saveFirebaseConfig() {
+      let raw = document.getElementById('fb-config-input').value.trim();
+      if (!raw) { localStorage.removeItem('dss_fbconfig'); showToast('Đã xóa cấu hình Firebase'); renderSyncStatus(); return; }
+      // Chấp nhận cả đoạn "const firebaseConfig = {...};" copy từ Firebase console
+      raw = raw.replace(/^[^{]*/, '').replace(/;?\s*$/, '').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
+      try {
+        const cfg = JSON.parse(raw);
+        if (!cfg.apiKey || !cfg.projectId) throw new Error();
+        localStorage.setItem('dss_fbconfig', JSON.stringify(cfg));
+        showToast('Đã lưu cấu hình, đang kết nối Firebase...');
+        initCloud();
+      } catch (e) {
+        showToast('Cấu hình không hợp lệ');
+      }
+    }
+
+    async function initCloud() {
+      const cfg = firebaseConfig();
+      renderSyncStatus();
+      if (!cfg || cloud.fb) return;
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(FIREBASE_SDK + 'firebase-app.js'),
+          import(FIREBASE_SDK + 'firebase-auth.js'),
+          import(FIREBASE_SDK + 'firebase-firestore.js'),
+        ]);
+        const app = appMod.initializeApp(cfg);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        cloud.fb = { auth, db, authMod, fsMod };
+        authMod.getRedirectResult(auth).catch(() => {});
+        authMod.onAuthStateChanged(auth, user => {
+          cloud.user = user;
+          if (cloud.unsub) { cloud.unsub(); cloud.unsub = null; }
+          if (user) startCloudSync();
+          renderSyncStatus();
+        });
+      } catch (e) {
+        cloud.error = 'Không tải được Firebase: ' + e.message;
+        renderSyncStatus();
+      }
+    }
+
+    async function cloudSignIn() {
+      if (!cloud.fb) { showToast('Chưa cấu hình Firebase'); return; }
+      const { auth, authMod } = cloud.fb;
+      const provider = new authMod.GoogleAuthProvider();
+      try {
+        await authMod.signInWithPopup(auth, provider);
+      } catch (e) {
+        if (/popup-blocked|operation-not-supported/.test(e.code || '')) return authMod.signInWithRedirect(auth, provider);
+        if (e.code !== 'auth/popup-closed-by-user') showToast(e.code === 'auth/unauthorized-domain' ? 'Tên miền này chưa được khai báo trong Firebase' : 'Đăng nhập lỗi: ' + (e.code || e.message));
+      }
+    }
+
+    async function cloudSignOut() {
+      if (!cloud.fb) return;
+      await cloud.fb.authMod.signOut(cloud.fb.auth);
+      showToast('Đã đăng xuất. Dữ liệu vẫn còn trên máy này.');
+    }
+
+    function userDoc() {
+      return cloud.fb.fsMod.doc(cloud.fb.db, 'users', cloud.user.uid);
+    }
+
+    function startCloudSync() {
+      const { fsMod } = cloud.fb;
+      let first = true;
+      cloud.unsub = fsMod.onSnapshot(userDoc(), snap => {
+        if (snap.metadata.hasPendingWrites) return;
+        const remote = snap.exists() ? snap.data() : null;
+        if (first) {
+          first = false;
+          if (!remote || !remote.data) { cloudPushNow(); return; }
+          applyRemote(remote);
+          showToast('Đã tải dữ liệu từ tài khoản 🌸');
+          return;
+        }
+        if (remote && remote.device !== DEVICE_ID) applyRemote(remote);
+      }, err => {
+        cloud.error = err.code === 'permission-denied' ? 'Firestore từ chối truy cập, kiểm tra Security Rules' : err.message;
+        renderSyncStatus();
+      });
+    }
+
+    function applyRemote(remote) {
+      cloud.applying = true;
+      Object.entries(remote.data || {}).forEach(([k, v]) => {
+        if (k.startsWith('dss_') && !SYNC_EXCLUDE.includes(k) && typeof v === 'string') localStorage.setItem(k, v);
+      });
+      cloud.applying = false;
+      cloud.lastSync = new Date();
+      applyStateFromStorage();
+      renderSyncStatus();
+    }
+
+    function scheduleCloudPush() {
+      if (!cloud.user || cloud.applying) return;
+      clearTimeout(cloud.pushTimer);
+      cloud.pushTimer = setTimeout(() => cloudPushNow(), 1500);
+    }
+
+    async function cloudPushNow(manual) {
+      if (!cloud.user) return;
+      const data = collectLocalData();
+      SYNC_EXCLUDE.forEach(k => delete data[k]);
+      try {
+        await cloud.fb.fsMod.setDoc(userDoc(), { data, device: DEVICE_ID, updatedAt: cloud.fb.fsMod.serverTimestamp(), email: cloud.user.email || '' });
+        cloud.lastSync = new Date(); cloud.error = '';
+        if (manual) showToast('Đã đồng bộ lên tài khoản');
+      } catch (e) {
+        cloud.error = 'Đồng bộ lỗi: ' + (e.code || e.message);
+        if (manual) showToast(cloud.error);
+      }
+      renderSyncStatus();
+    }
+
+    // Mọi thay đổi dữ liệu dss_* trên máy sẽ tự đẩy lên Firebase
+    (function hookStorage() {
+      const origSet = Storage.prototype.setItem, origRemove = Storage.prototype.removeItem;
+      Storage.prototype.setItem = function (k, v) {
+        origSet.call(this, k, v);
+        if (this === window.localStorage && String(k).startsWith('dss_') && !SYNC_EXCLUDE.includes(k)) scheduleCloudPush();
+      };
+      Storage.prototype.removeItem = function (k) {
+        origRemove.call(this, k);
+        if (this === window.localStorage && String(k).startsWith('dss_') && !SYNC_EXCLUDE.includes(k)) scheduleCloudPush();
+      };
+    })();
+
+    function renderSyncStatus() {
+      const el = document.getElementById('sync-status');
+      if (!el) return;
+      const cfg = firebaseConfig();
+      const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+      document.getElementById('fb-config-box').open = !cfg && !FIREBASE_CONFIG;
+      if (!cfg) {
+        el.innerHTML = 'Chưa bật đồng bộ. Dữ liệu đang lưu trên trình duyệt của máy này.';
+        show('btn-login', false); show('btn-logout', false); show('btn-sync-now', false);
+      } else if (cloud.user) {
+        el.innerHTML = `Đã đăng nhập <strong class="text-brand-slate">${esc(cloud.user.email || cloud.user.displayName || '')}</strong>. Dữ liệu tự đồng bộ giữa các máy.${cloud.lastSync ? ` Lần cuối: ${cloud.lastSync.toLocaleTimeString('vi-VN')}.` : ''}${cloud.error ? `<br><span class="text-brand-roseDark">${esc(cloud.error)}</span>` : ''}`;
+        show('btn-login', false); show('btn-logout', true); show('btn-sync-now', true);
+      } else {
+        el.innerHTML = cloud.error ? `<span class="text-brand-roseDark">${esc(cloud.error)}</span>` : (cloud.fb ? 'Đăng nhập Google để đồng bộ dữ liệu giữa điện thoại và laptop.' : 'Đang kết nối Firebase...');
+        show('btn-login', !!cloud.fb); show('btn-logout', false); show('btn-sync-now', false);
+      }
     }
   </script>
 </body>
