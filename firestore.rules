@@ -1,9 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Mỗi người chỉ đọc/ghi được tài liệu của chính mình (dữ liệu + API key AI)
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    // Trang không cần đăng nhập: chỉ mở đúng một tài liệu có mã khó đoán.
+    // Key AI không được đồng bộ lên đây.
+    match /spaces/DRYcsjSnY-VqumuRfmuK {
+      allow read, write: if true;
     }
     match /{document=**} {
       allow read, write: if false;
