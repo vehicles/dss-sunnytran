@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trợ lý Marketing — DSS Miền Nam</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean Vietnamese typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#F8F9FA',
+              teal: '#0F4C5C',
+              tealDark: '#0A3540',
+              tealLight: '#EBF2F4',
+              gold: '#C89B3C',
+              goldLight: '#F9F3E5',
+              slate: '#1E293B',
+              muted: '#64748B',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8F9FA;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Fade animation for screen switches */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Active nav indicator */
+    .nav-item.active {
+      background-color: #EBF2F4;
+      color: #0F4C5C;
+      font-weight: 600;
+    }
+    .nav-item.active i {
+      color: #0F4C5C;
+    }
+    /* Mobile bottom nav active */
+    .mobile-nav-item.active {
+      color: #0F4C5C;
+    }
+    .mobile-nav-item.active .mobile-dot {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Sidebar Navigation (Desktop) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-white border-r border-brand-border z-30">
+    <!-- Brand Logo -->
+    <div class="px-6 py-6 border-b border-brand-border/70">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-teal flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-gold"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base text-brand-slate leading-tight">DSS Miền Nam</h1>
+          <p class="text-[11px] font-medium text-brand-muted uppercase tracking-wider">Marketing Co-pilot</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Tổng quan</span>
+      </button>
+      <button onclick="switchTab('event')" id="nav-event" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
+        <i data-lucide="calendar-range" class="w-4 h-4"></i>
+        <span>Sự kiện & Chiến dịch</span>
+      </button>
+      <button onclick="switchTab('editor')" id="nav-editor" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Biên tập bản nháp</span>
+      </button>
+      <button onclick="switchTab('partner')" id="nav-partner" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
+        <i data-lucide="mail-open" class="w-4 h-4"></i>
+        <span>Thư mời & Đại lý</span>
+      </button>
+      <div class="pt-3 mt-3 border-t border-brand-border/70">
+        <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="book-marked" class="w-4 h-4"></i>
+            <span>Kho tri thức & Đã lưu</span>
+          </span>
+          <span id="sidebar-saved-count" class="text-[11px] font-semibold bg-brand-tealLight text-brand-teal px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Demo Status Badge -->
+    <div class="p-4 border-t border-brand-border/70">
+      <div class="bg-brand-goldLight/60 border border-brand-gold/25 rounded-xl p-3">
+        <div class="flex items-center gap-2 text-xs font-semibold text-amber-800 mb-1">
+          <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+          Bản Demo Giao Diện
+        </div>
+        <p class="text-[11px] text-amber-900/75 leading-relaxed">
+          Sẵn sàng kết nối trực tiếp <strong>Claude API</strong> khi đưa vào vận hành.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-brand-border px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-brand-teal flex items-center justify-center text-white">
+        <i data-lucide="shield-check" class="w-4 h-4 text-brand-gold"></i>
+      </div>
+      <div>
+        <h1 class="font-display font-bold text-sm text-brand-slate leading-none">DSS Miền Nam</h1>
+        <p class="text-[10px] text-brand-muted mt-0.5">Marketing Co-pilot</p>
+      </div>
+    </div>
+    <span class="text-[10px] font-semibold bg-brand-goldLight text-amber-800 border border-brand-gold/30 px-2 py-1 rounded-full">Demo UI</span>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 md:ml-64 flex flex-col min-h-screen pb-20 md:pb-0">
+    <!-- Top Desktop Utility Bar -->
+    <div class="hidden md:flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur border-b border-brand-border/70 sticky top-0 z-20">
+      <div id="topbar-breadcrumb" class="text-sm font-medium text-brand-muted">
+        Không gian làm việc / <span class="text-brand-slate font-semibold" id="topbar-title">Tổng quan</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-xs text-brand-muted flex items-center gap-1.5" id="current-date-desktop">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          <span></span>
+        </span>
+        <div class="h-4 w-px bg-brand-border"></div>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-brand-teal text-white flex items-center justify-center text-xs font-semibold">
+            GĐ
+          </div>
+          <span class="text-xs font-semibold text-brand-slate">Giám đốc Marketing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Container for Views -->
+    <div class="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto">
+
+      <!-- ===================================== -->
+      <!-- VIEW 1: TỔNG QUAN (DASHBOARD)          -->
+      <!-- ===================================== -->
+      <section id="view-dashboard" class="fade-in space-y-6">
+        <!-- Welcome Banner -->
+        <div class="relative overflow-hidden rounded-2xl bg-brand-teal text-white p-6 sm:p-8 shadow-sm">
+          <div class="absolute right-0 top-0 -mt-8 -mr-8 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+          <div class="absolute right-12 bottom-0 w-32 h-32 rounded-full bg-brand-gold/15 blur-xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium text-brand-gold uppercase tracking-widest mb-2" id="greeting-time">Chào buổi sáng</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Giám đốc Marketing DSS Miền Nam</h2>
+              <p class="text-sm text-white/80 mt-2 max-w-xl leading-relaxed">
+                Không gian trợ lý AI cá nhân được thiết kế riêng để bạn lên khung sự kiện, duyệt nhanh bản nháp của team và soạn tài liệu đối tác/đại lý chỉ trong vài phút.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <button onclick="switchTab('event')" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-amber-600 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition-all">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Tạo kế hoạch mới
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Quick Action Cards -->
+        <div>
+          <h3 class="font-display text-sm font-bold text-brand-slate uppercase tracking-wider mb-3">3 Trợ lý chuyên biệt</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Card 1 -->
+            <button onclick="switchTab('event')" class="group text-left bg-white rounded-2xl p-5 border border-brand-border hover:border-brand-teal/50 hover:shadow-md transition-all">
+              <div class="w-11 h-11 rounded-xl bg-brand-tealLight text-brand-teal flex items-center justify-center mb-4 group-hover:bg-brand-teal group-hover:text-white transition-colors">
+                <i data-lucide="calendar-range" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-brand-slate mb-1.5">Lên khung Sự kiện / Chiến dịch</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">Tự động dựng Key Message, cấu trúc chương trình, timeline Trước – Trong – Sau và checklist giao team.</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-teal group-hover:translate-x-1 transition-transform">
+                Mở công cụ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+
+            <!-- Card 2 -->
+            <button onclick="switchTab('editor')" class="group text-left bg-white rounded-2xl p-5 border border-brand-border hover:border-brand-teal/50 hover:shadow-md transition-all">
+              <div class="w-11 h-11 rounded-xl bg-brand-goldLight text-amber-700 flex items-center justify-center mb-4 group-hover:bg-brand-gold group-hover:text-white transition-colors">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-brand-slate mb-1.5">Biên tập bản nháp của team</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">Chuẩn hóa giọng văn B2B, quy đổi thông số camera (WDR, ColorVu, AI...) thành lợi ích thực tế và góp ý cho nhân sự.</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-teal group-hover:translate-x-1 transition-transform">
+                Mở công cụ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+
+            <!-- Card 3 -->
+            <button onclick="switchTab('partner')" class="group text-left bg-white rounded-2xl p-5 border border-brand-border hover:border-brand-teal/50 hover:shadow-md transition-all">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-slate flex items-center justify-center mb-4 group-hover:bg-brand-teal group-hover:text-white transition-colors">
+                <i data-lucide="mail-open" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-brand-slate mb-1.5">Soạn thư mời & Tài liệu đại lý</h4>
+              <p class="text-xs text-brand-muted leading-relaxed">Tạo đồng thời 2 phiên bản: Email / In ấn trang trọng và tin nhắn Zalo ngắn gọn gửi đối tác, nhà thầu SI.</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-teal group-hover:translate-x-1 transition-transform">
+                Mở công cụ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Grid: Reminders & Recent Items -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Quick Reminders -->
+          <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-sm text-brand-slate flex items-center gap-2">
+                <i data-lucide="check-square" class="w-4 h-4 text-brand-teal"></i>
+                Chiến dịch & Mốc sắp tới
+              </h3>
+              <span class="text-[11px] font-medium text-brand-muted">Ghi chú nhanh</span>
+            </div>
+            <div id="reminders-list" class="space-y-2 flex-1 mb-4">
+              <!-- Populated by JS -->
+            </div>
+            <form onsubmit="addReminder(event)" class="flex gap-2">
+              <input id="new-reminder-input" type="text" placeholder="Thêm ghi chú công việc..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <button type="submit" class="px-3.5 py-2.5 bg-brand-tealLight hover:bg-brand-teal hover:text-white text-brand-teal text-xs font-semibold rounded-xl transition-colors">
+                Thêm
+              </button>
+            </form>
+          </div>
+
+          <!-- Recent Saved Library Items -->
+          <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-sm text-brand-slate flex items-center gap-2">
+                <i data-lucide="history" class="w-4 h-4 text-brand-gold"></i>
+                Vừa tạo gần đây
+              </h3>
+              <button onclick="switchTab('library')" class="text-xs font-semibold text-brand-teal hover:underline">Xem tất cả</button>
+            </div>
+            <div id="dashboard-recent-list" class="space-y-2.5 flex-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 2: SỰ KIỆN & CHIẾN DỊCH          -->
+      <!-- ===================================== -->
+      <section id="view-event" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Lên khung Sự kiện & Chiến dịch</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Nhập thông tin cốt lõi để tạo ngay đề cương hoàn chỉnh, sẵn sàng giao việc cho team Marketing.</p>
+          </div>
+          <button onclick="fillEventExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            Điền dữ liệu mẫu ngành Camera
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-brand-border p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tên sự kiện / chiến dịch</label>
+              <input id="ev-name" type="text" placeholder="VD: Hội thảo Giải pháp Camera AI & Tri ân Đại lý Q1" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Mục tiêu trọng tâm</label>
+              <select id="ev-goal" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+                <option value="Ra mắt dòng camera mới">Ra mắt dòng camera mới</option>
+                <option value="Tri ân đại lý miền Nam">Tri ân đại lý miền Nam</option>
+                <option value="Hội thảo giải pháp AI/B2B">Hội thảo giải pháp AI/B2B</option>
+                <option value="Chiến dịch theo mùa">Chiến dịch theo mùa</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Nhóm khách hàng mục tiêu</label>
+              <select id="ev-audience" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+                <option value="Đại lý & Nhà thầu SI">Đại lý & Nhà thầu SI</option>
+                <option value="Doanh nghiệp / Nhà xưởng">Doanh nghiệp / Nhà xưởng</option>
+                <option value="Hộ gia đình & Cửa hàng">Hộ gia đình & Cửa hàng</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Thời gian & Địa điểm dự kiến</label>
+              <input id="ev-timeplace" type="text" placeholder="VD: 15/01/2027 — TP.HCM (Trung tâm Hội nghị)" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ngân sách dự kiến</label>
+              <input id="ev-budget" type="text" placeholder="VD: 150.000.000 VNĐ" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+            </div>
+
+            <button onclick="generateEventPlan()" id="btn-gen-event" class="w-full mt-2 bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Tạo khung kế hoạch</span>
+            </button>
+          </div>
+
+          <!-- Right Output -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-brand-border flex flex-col min-h-[460px]">
+            <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="file-text" class="w-4 h-4 text-brand-teal"></i>
+                <span class="text-sm font-semibold text-brand-slate">Đề xuất khung kế hoạch</span>
+              </div>
+              <div id="ev-actions" class="hidden items-center gap-2">
+                <button onclick="copyContent('ev-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy toàn bộ
+                </button>
+                <button onclick="saveEventToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-gold hover:bg-amber-600 px-3 py-1.5 rounded-lg transition-colors">
+                  <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu vào thư viện
+                </button>
+              </div>
+            </div>
+            <div id="ev-output" class="p-6 flex-1 text-sm text-brand-slate leading-relaxed overflow-y-auto">
+              <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
+                <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-brand-border flex items-center justify-center mb-3">
+                  <i data-lucide="layout-list" class="w-6 h-6 text-slate-400"></i>
+                </div>
+                <p class="font-medium text-brand-slate text-sm">Chưa có khung kế hoạch</p>
+                <p class="text-xs mt-1 max-w-xs">Hãy điền thông tin bên trái hoặc nhấn <strong>"Điền dữ liệu mẫu ngành Camera"</strong> rồi bấm tạo.</p>
+              </div>
+            </div>
+            <textarea id="ev-output-raw" class="hidden"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 3: BIÊN TẬP BẢN NHÁP             -->
+      <!-- ===================================== -->
+      <section id="view-editor" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Biên tập bản nháp của team</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Chuẩn hóa nội dung thô từ nhân sự sang văn phong sắc bén, kèm góp ý cụ thể để bạn phản hồi lại team.</p>
+          </div>
+          <button onclick="fillEditorExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+            <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+            Dùng thử bản nháp mẫu
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Input -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-brand-border p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Dán bản nháp thô từ team</label>
+              <textarea id="ed-input" rows="8" placeholder="Dán bài PR, caption fanpage, nội dung giới thiệu camera hoặc thông báo từ nhân sự vào đây..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10 leading-relaxed resize-y"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-2">Chọn chế độ biên tập</label>
+              <div class="flex flex-wrap gap-2" id="ed-modes">
+                <button type="button" onclick="selectEditorMode(this, 'Làm sắc nét hơn')" class="mode-pill active text-xs font-semibold px-3 py-2 rounded-xl border border-brand-teal bg-brand-teal text-white transition-all">Làm sắc nét hơn</button>
+                <button type="button" onclick="selectEditorMode(this, 'Rút gọn cho Sếp/Đối tác')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-teal/50 transition-all">Rút gọn cho Sếp/Đối tác</button>
+                <button type="button" onclick="selectEditorMode(this, 'Giọng chuyên nghiệp B2B')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-teal/50 transition-all">Giọng chuyên nghiệp B2B</button>
+                <button type="button" onclick="selectEditorMode(this, 'Quy đổi kỹ thuật sang lợi ích')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-teal/50 transition-all">Quy đổi kỹ thuật sang lợi ích</button>
+              </div>
+            </div>
+
+            <button onclick="generateEditedDraft()" id="btn-gen-editor" class="w-full bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+              <span>Biên tập & Góp ý ngay</span>
+            </button>
+          </div>
+
+          <!-- Right Output (2 Cards) -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Card 1: Polished Draft -->
+            <div class="bg-white rounded-2xl border border-brand-border flex flex-col">
+              <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-teal"></i>
+                  <span class="text-sm font-semibold text-brand-slate">Bản đã biên tập hoàn chỉnh</span>
+                </div>
+                <div id="ed-actions" class="hidden items-center gap-2">
+                  <button onclick="copyContent('ed-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy bản biên tập
+                  </button>
+                  <button onclick="saveEditorToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-gold hover:bg-amber-600 px-3 py-1.5 rounded-lg transition-colors">
+                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu vào thư viện
+                  </button>
+                </div>
+              </div>
+              <div id="ed-output" class="p-6 text-sm text-brand-slate leading-relaxed min-h-[220px]">
+                <div class="flex flex-col items-center justify-center text-center py-10 text-brand-muted">
+                  <i data-lucide="pen-line" class="w-6 h-6 text-slate-300 mb-2"></i>
+                  <p class="text-xs">Kết quả biên tập sẽ hiển thị tại đây.</p>
+                </div>
+              </div>
+              <textarea id="ed-output-raw" class="hidden"></textarea>
+            </div>
+
+            <!-- Card 2: Feedback Notes for Team -->
+            <div class="bg-brand-goldLight/50 rounded-2xl border border-brand-gold/30 p-5">
+              <h4 class="font-display font-bold text-sm text-amber-900 flex items-center gap-2 mb-3">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-brand-gold"></i>
+                3 điểm đã cải thiện / Gợi ý phản hồi cho team
+              </h4>
+              <div id="ed-feedback" class="text-xs text-amber-950/85 space-y-2 leading-relaxed">
+                <p class="italic text-amber-900/60">Sau khi biên tập, hệ thống sẽ tóm tắt 3 nhận xét ngắn gọn để bạn copy gửi lại nhân sự.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 4: THƯ MỜI & ĐẠI LÝ              -->
+      <!-- ===================================== -->
+      <section id="view-partner" class="hidden fade-in space-y-5">
+        <div>
+          <h2 class="font-display text-xl font-bold text-brand-slate">Soạn thư mời & Tài liệu đại lý</h2>
+          <p class="text-xs text-brand-muted mt-0.5">Tự động sinh 2 phiên bản phù hợp ngữ cảnh: Email trang trọng để gửi chính thức và tin nhắn Zalo ngắn gọn để chăm sóc nhanh.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-brand-border p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Loại tài liệu</label>
+              <select id="pt-type" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+                <option value="Thư mời sự kiện">Thư mời sự kiện</option>
+                <option value="Thư ngỏ hợp tác">Thư ngỏ hợp tác</option>
+                <option value="Thông báo sản phẩm mới">Thông báo sản phẩm mới</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tên đối tác / Nhóm đại lý</label>
+              <input id="pt-name" type="text" placeholder="VD: Quý Đại lý & Nhà thầu SI khu vực TP.HCM" value="Quý Đại lý & Nhà thầu SI khu vực Miền Nam" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ngày giờ & Địa điểm</label>
+              <input id="pt-time" type="text" placeholder="VD: 08:30, Thứ Sáu ngày 22/01/2027 tại White Palace" value="08:30, Thứ Sáu ngày 22/01/2027 tại Trung tâm Hội nghị TP.HCM" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Điểm nhấn chính / Ưu đãi</label>
+              <textarea id="pt-highlight" rows="3" placeholder="VD: Trải nghiệm trực tiếp dòng camera AI mới nhất, công bố chính sách chiết khấu Quý 1 và quà tặng đặc biệt..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">Trải nghiệm trực tiếp giải pháp Camera AI giám sát an ninh mới nhất, công bố chính sách đồng hành đại lý Q1/2027 và chương trình bốc thăm trúng thưởng.</textarea>
+            </div>
+
+            <button onclick="generatePartnerTemplates()" class="w-full bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Tạo 2 phiên bản gửi ngay</span>
+            </button>
+          </div>
+
+          <!-- Right Tabbed Output -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-brand-border flex flex-col min-h-[440px]">
+            <div class="px-5 pt-4 border-b border-brand-border/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3">
+              <!-- Tabs -->
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchPartnerTab('email')" id="pt-tab-email" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all">
+                  Email / In ấn trang trọng
+                </button>
+                <button onclick="switchPartnerTab('zalo')" id="pt-tab-zalo" class="text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all">
+                  Tin nhắn Zalo ngắn gọn
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="copyPartnerActive()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy bản đang xem
+                </button>
+                <button onclick="savePartnerToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-gold hover:bg-amber-600 px-3 py-1.5 rounded-lg transition-colors">
+                  <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu vào thư viện
+                </button>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1">
+              <div id="pt-output-email" class="text-sm text-brand-slate leading-relaxed whitespace-pre-line"></div>
+              <div id="pt-output-zalo" class="hidden text-sm text-brand-slate leading-relaxed whitespace-pre-line bg-sky-50/60 border border-sky-100 rounded-xl p-5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 5: KHO TRI THỨC & ĐÃ LƯU         -->
+      <!-- ===================================== -->
+      <section id="view-library" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Kho tri thức DSS Miền Nam & Thư viện đã lưu</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Lưu trữ thông tin nền để Claude luôn viết đúng giọng thương hiệu, cùng toàn bộ tài liệu bạn đã lưu.</p>
+          </div>
+          <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start">
+            <button onclick="switchLibrarySubTab('kb')" id="lib-sub-kb" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all">Hồ sơ DSS Miền Nam</button>
+            <button onclick="switchLibrarySubTab('saved')" id="lib-sub-saved" class="text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all">Thư viện đã lưu (<span id="lib-saved-count">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Sub-tab 1: Knowledge Base -->
+        <div id="lib-panel-kb" class="space-y-4">
+          <div class="bg-brand-tealLight/70 border border-brand-teal/20 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-brand-tealDark">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-brand-teal"></i>
+            <p>Trong phiên bản kết nối thực tế, <strong>Claude API</strong> sẽ tự động đính kèm 3 khối dữ liệu nền này ở hậu trường mỗi khi bạn dùng 3 công cụ—bạn không bao giờ cần gõ lại thông tin công ty.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-brand-tealLight text-brand-teal flex items-center justify-center"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+                <h3 class="font-display font-bold text-sm text-brand-slate">Giới thiệu công ty</h3>
+              </div>
+              <textarea id="kb-company" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-teal flex-1">DSS Miền Nam là đơn vị uy tín chuyên cung cấp, phân phối thiết bị camera giám sát, thiết bị an ninh và giải pháp hình ảnh thông minh tại khu vực miền Nam. Đồng hành cùng mạng lưới đại lý, nhà thầu tích hợp hệ thống (SI) và khách hàng doanh nghiệp.</textarea>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-brand-goldLight text-amber-700 flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                <h3 class="font-display font-bold text-sm text-brand-slate">Giọng văn thương hiệu</h3>
+              </div>
+              <textarea id="kb-tone" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-teal flex-1">Chuyên nghiệp, tin cậy, sắc sảo và thực tế. Hạn chế sáo rỗng hay phóng đại quá mức. Luôn chuyển hóa thông số kỹ thuật phức tạp thành lợi ích vận hành rõ ràng cho từng nhóm khách hàng (Đại lý / Doanh nghiệp / Hộ gia đình).</textarea>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 text-brand-slate flex items-center justify-center"><i data-lucide="cctv" class="w-4 h-4"></i></span>
+                <h3 class="font-display font-bold text-sm text-brand-slate">Dòng sản phẩm chủ lực</h3>
+              </div>
+              <textarea id="kb-products" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-teal flex-1">- Camera AI nhận diện người/phương tiện thông minh
+- Camera giám sát có màu ban đêm (ColorVu/Starlight)
+- Đầu ghi hình NVR, lưu trữ chuyên dụng & phần mềm quản lý tập trung (VMS)
+- Giải pháp an ninh nhà xưởng, chuỗi cửa hàng & khu dân cư</textarea>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="saveKnowledgeBase(true)" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-brand-teal hover:bg-brand-tealDark text-white px-4 py-2.5 rounded-xl transition-colors">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> Lưu cập nhật hồ sơ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-tab 2: Saved Library -->
+        <div id="lib-panel-saved" class="hidden space-y-3">
+          <div id="saved-library-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Subtle Executive Dedication Footer -->
+    <footer class="mt-auto px-6 py-5 border-t border-brand-border/60 text-center">
+      <p class="text-xs text-brand-muted">
+        Dành riêng cho <span class="font-semibold text-brand-teal">Giám đốc Marketing</span> — Người luôn giữ lửa cho DSS Miền Nam
+      </p>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-brand-border z-30 flex items-center justify-around px-1 py-2">
+    <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="mobile-nav-item active flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Tổng quan</span>
+    </button>
+    <button onclick="switchTab('event')" id="mnav-event" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
+      <i data-lucide="calendar-range" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Sự kiện</span>
+    </button>
+    <button onclick="switchTab('editor')" id="mnav-editor" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
+      <i data-lucide="sparkles" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Biên tập</span>
+    </button>
+    <button onclick="switchTab('partner')" id="mnav-partner" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
+      <i data-lucide="mail-open" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Đại lý</span>
+    </button>
+    <button onclick="switchTab('library')" id="mnav-library" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
+      <i data-lucide="book-marked" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Đã lưu</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 transform translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-brand-slate text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <i data-lucide="check-circle" class="w-4 h-4 text-brand-gold"></i>
+      <span id="toast-message">Đã sao chép!</span>
+    </div>
+  </div>
+
+  <script>
+    // Initialize State
+    let selectedEditorMode = 'Làm sắc nét hơn';
+    let activePartnerTab = 'email';
+
+    const DEFAULT_REMINDERS = [
+      { id: 1, text: 'Chốt danh sách Đại lý VIP mời Hội thảo Giải pháp AI Q1', done: false },
+      { id: 2, text: 'Duyệt nội dung brochure dòng Camera ColorVu mới', done: false },
+      { id: 3, text: 'Gửi thông báo chính sách hỗ trợ trưng bày cho team Sales', done: true },
+    ];
+
+    const DEFAULT_SAVED = [
+      {
+        id: 101,
+        tag: 'Thư mời & Đại lý',
+        title: 'Thư mời Hội thảo Giải pháp An ninh AI Miền Nam',
+        date: 'Hôm nay',
+        content: 'Kính gửi Quý Đại lý & Nhà thầu SI khu vực Miền Nam,\n\nDSS Miền Nam trân trọng kính mời Quý đối tác tham dự Hội thảo Giải pháp Camera AI & Tri ân Đại lý Q1/2027 để cùng trải nghiệm trực tiếp những công nghệ giám sát tiên tiến nhất.'
+      }
+    ];
+
+    // Load from localStorage
+    let reminders = JSON.parse(localStorage.getItem('dss_reminders')) || DEFAULT_REMINDERS;
+    let savedItems = JSON.parse(localStorage.getItem('dss_saved_items')) || DEFAULT_SAVED;
+
+    // On Load
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setupDateAndGreeting();
+      renderReminders();
+      renderSavedLibrary();
+      loadKnowledgeBase();
+      generatePartnerTemplates(true); // Pre-render default template cleanly
+    });
+
+    // Dynamic Date & Greeting
+    function setupDateAndGreeting() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greet = 'Chào buổi sáng';
+      if (hour >= 12 && hour < 18) greet = 'Chào buổi chiều';
+      else if (hour >= 18) greet = 'Chào buổi tối';
+      document.getElementById('greeting-time').textContent = greet;
+
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateStr = now.toLocaleDateString('vi-VN', options);
+      const desktopDate = document.querySelector('#current-date-desktop span');
+      if (desktopDate) desktopDate.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+    }
+
+    // Navigation Switching
+    const VIEW_TITLES = {
+      dashboard: 'Tổng quan',
+      event: 'Sự kiện & Chiến dịch',
+      editor: 'Biên tập bản nháp',
+      partner: 'Thư mời & Đại lý',
+      library: 'Kho tri thức & Đã lưu'
+    };
+
+    function switchTab(tabId) {
+      // Hide all views
+      ['dashboard', 'event', 'editor', 'partner', 'library'].forEach(id => {
+        document.getElementById('view-' + id).classList.add('hidden');
+        const nav = document.getElementById('nav-' + id);
+        if (nav) nav.classList.remove('active');
+        const mnav = document.getElementById('mnav-' + id);
+        if (mnav) mnav.classList.remove('active');
+      });
+
+      // Show selected
+      const target = document.getElementById('view-' + tabId);
+      target.classList.remove('hidden');
+      const activeNav = document.getElementById('nav-' + tabId);
+      if (activeNav) activeNav.classList.add('active');
+      const activeMnav = document.getElementById('mnav-' + tabId);
+      if (activeMnav) activeMnav.classList.add('active');
+
+      document.getElementById('topbar-title').textContent = VIEW_TITLES[tabId];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Copy Helper (fallback safe for iframes)
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép!');
+      } catch (err) {
+        showToast('Không thể sao chép tự động');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyContent(elementId) {
+      const el = document.getElementById(elementId);
+      if (el && el.value) copyText(el.value);
+    }
+
+    // ================= REMINDERS =================
+    function renderReminders() {
+      const list = document.getElementById('reminders-list');
+      list.innerHTML = '';
+      if (reminders.length === 0) {
+        list.innerHTML = '<p class="text-xs text-brand-muted italic py-2">Chưa có ghi chú nào.</p>';
+        return;
+      }
+      reminders.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-brand-border/60';
+        div.innerHTML = `
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleReminder(${item.id})" class="w-4 h-4 rounded accent-brand-teal">
+            <span class="text-xs ${item.done ? 'line-through text-brand-muted' : 'text-brand-slate font-medium'}">${item.text}</span>
+          </label>
+          <button onclick="deleteReminder(${item.id})" class="text-slate-400 hover:text-red-500 p-1">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+        list.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    function addReminder(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-reminder-input');
+      const val = input.value.trim();
+      if (!val) return;
+      reminders.unshift({ id: Date.now(), text: val, done: false });
+      localStorage.setItem('dss_reminders', JSON.stringify(reminders));
+      input.value = '';
+      renderReminders();
+    }
+
+    function toggleReminder(id) {
+      reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r);
+      localStorage.setItem('dss_reminders', JSON.stringify(reminders));
+      renderReminders();
+    }
+
+    function deleteReminder(id) {
+      reminders = reminders.filter(r => r.id !== id);
+      localStorage.setItem('dss_reminders', JSON.stringify(reminders));
+      renderReminders();
+    }
+
+    // ================= MODULE 1: EVENT PLANNER =================
+    function fillEventExample() {
+      document.getElementById('ev-name').value = 'Hội thảo Giải pháp Camera AI & Tri ân Đại lý Q1/2027';
+      document.getElementById('ev-goal').value = 'Hội thảo giải pháp AI/B2B';
+      document.getElementById('ev-audience').value = 'Đại lý & Nhà thầu SI';
+      document.getElementById('ev-timeplace').value = '22/01/2027 — TP.HCM (Trung tâm Hội nghị)';
+      document.getElementById('ev-budget').value = '150.000.000 VNĐ';
+    }
+
+    function generateEventPlan() {
+      const name = document.getElementById('ev-name').value.trim() || 'Sự kiện Khách hàng DSS Miền Nam';
+      const goal = document.getElementById('ev-goal').value;
+      const audience = document.getElementById('ev-audience').value;
+      const timeplace = document.getElementById('ev-timeplace').value.trim() || 'Dự kiến trong quý tới — TP.HCM';
+      const budget = document.getElementById('ev-budget').value.trim() || '[Điền ngân sách dự kiến]';
+
+      const btn = document.getElementById('btn-gen-event');
+      const output = document.getElementById('ev-output');
+      const actions = document.getElementById('ev-actions');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang dựng khung kế hoạch...</span>`;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        const html = `
+          <div class="space-y-5">
+            <div class="pb-3 border-b border-brand-border/70">
+              <span class="inline-block text-[11px] font-semibold bg-brand-tealLight text-brand-teal px-2.5 py-0.5 rounded-full mb-2">${goal} • ${audience}</span>
+              <h3 class="font-display text-lg font-bold text-brand-slate">${name}</h3>
+              <p class="text-xs text-brand-muted mt-1">📍 ${timeplace} &nbsp;|&nbsp; 💰 Ngân sách dự kiến: ${budget}</p>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">1. Mục tiêu & Key Message</h4>
+              <p class="text-sm text-brand-slate bg-slate-50 p-3 rounded-xl border border-brand-border/60">
+                <strong>Thông điệp cốt lõi:</strong> "An ninh chủ động – Đồng hành bền vững cùng ${audience} miền Nam." Tập trung chứng minh hiệu quả thực tế của giải pháp camera DSS Miền Nam trong việc giảm thiểu rủi ro và tối ưu vận hành.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">2. Đề xuất cấu trúc chương trình</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm">
+                <li><strong>08:30 – 09:00:</strong> Đón khách, check-in & tham quan khu vực demo trực tiếp camera.</li>
+                <li><strong>09:00 – 09:30:</strong> Khai mạc & chia sẻ định hướng đồng hành của DSS Miền Nam.</li>
+                <li><strong>09:30 – 10:15:</strong> Trình diễn giải pháp thực tế (AI phân tích hành vi, quan sát ban đêm, quản trị tập trung).</li>
+                <li><strong>10:15 – 11:00:</strong> Công bố chính sách/chương trình ưu đãi & Hỏi đáp cùng kỹ sư.</li>
+                <li><strong>11:00 – 11:45:</strong> Bốc thăm may mắn, chụp hình lưu niệm & tiệc trưa kết nối.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">3. Timeline triển khai (Trước – Trong – Sau)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl border border-brand-border bg-white">
+                  <p class="font-bold text-brand-slate mb-1">Trước sự kiện (T-21 ngày)</p>
+                  <p class="text-brand-muted">Chốt địa điểm, thiết kế key visual, gửi thư mời & gọi xác nhận khách.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-brand-border bg-white">
+                  <p class="font-bold text-brand-slate mb-1">Trong sự kiện (Ngày G)</p>
+                  <p class="text-brand-muted">Kiểm tra thiết bị demo, điều phối MC, quay chụp tư liệu truyền thông.</p>
+                </div>
+                <div class="p-3 rounded-xl border border-brand-border bg-white">
+                  <p class="font-bold text-brand-slate mb-1">Sau sự kiện (T+3 ngày)</p>
+                  <p class="text-brand-muted">Gửi thư cảm ơn + tài liệu, đăng bài recap & bàn giao lead cho Sales.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">4. Checklist giao việc cho team Marketing</h4>
+              <ul class="space-y-1.5 text-xs">
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded border border-brand-border inline-block"></span> Thiết kế bộ nhận diện (Thư mời, Backdrop, Standee, Slide)</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded border border-brand-border inline-block"></span> Phối hợp kỹ thuật kiểm tra thiết bị demo trực tiếp trước 2 ngày</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded border border-brand-border inline-block"></span> Chuẩn bị quà tặng/tài liệu bán hàng (Sales kit) cho khách tham dự</li>
+              </ul>
+            </div>
+          </div>
+        `;
+
+        const rawText = `KHUNG KẾ HOẠCH: ${name}
+Mục tiêu: ${goal} | Đối tượng: ${audience}
+Thời gian & Địa điểm: ${timeplace}
+Ngân sách dự kiến: ${budget}
+
+1. Key Message: "An ninh chủ động – Đồng hành bền vững cùng ${audience} miền Nam."
+2. Cấu trúc chương trình: Đón khách & demo -> Khai mạc -> Trình diễn giải pháp thực tế -> Chính sách ưu đãi & Q&A -> Giao lưu & tiệc trưa.
+3. Timeline: Trước (T-21 ngày: chuẩn bị & mời khách) | Trong (Ngày G: vận hành & ghi hình) | Sau (T+3 ngày: cảm ơn, recap & bàn giao lead).
+4. Checklist team Marketing: Bộ ấn phẩm thiết kế, kịch bản MC, kiểm tra thiết bị demo, sales kit & quà tặng.`;
+
+        output.innerHTML = html;
+        document.getElementById('ev-output-raw').value = rawText;
+        actions.classList.remove('hidden');
+        actions.classList.add('flex');
+
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>Tạo khung kế hoạch</span>`;
+        lucide.createIcons();
+      }, 650);
+    }
+
+    function saveEventToLibrary() {
+      const title = document.getElementById('ev-name').value.trim() || 'Khung kế hoạch sự kiện mới';
+      const content = document.getElementById('ev-output-raw').value;
+      saveToLibrary('Sự kiện & Chiến dịch', title, content);
+    }
+
+    // ================= MODULE 2: DRAFT EDITOR =================
+    function selectEditorMode(btn, mode) {
+      selectedEditorMode = mode;
+      document.querySelectorAll('.mode-pill').forEach(p => {
+        p.classList.remove('active', 'bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold');
+        p.classList.add('bg-white', 'text-brand-slate', 'border-brand-border', 'font-medium');
+      });
+      btn.classList.add('active', 'bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold');
+      btn.classList.remove('bg-white', 'text-brand-slate', 'border-brand-border', 'font-medium');
+    }
+
+    function fillEditorExample() {
+      document.getElementById('ed-input').value =
+        'DSS Miền Nam mới về dòng camera mới có hỗ trợ WDR 120dB, công nghệ ColorVu ban đêm có màu, chuẩn chống nước IP67 và tính năng AI Human Detection phát hiện người cực chuẩn. Anh chị đại lý hay chủ xưởng nào cần lắp đặt chống trộm thì liên hệ ngay bên em tư vấn giá tốt nhé!';
+    }
+
+    function generateEditedDraft() {
+      const input = document.getElementById('ed-input').value.trim();
+      if (!input) {
+        showToast('Hãy dán bản nháp hoặc bấm "Dùng thử bản nháp mẫu"');
+        return;
+      }
+
+      const btn = document.getElementById('btn-gen-editor');
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang biên tập...</span>`;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        let polished = '';
+        if (selectedEditorMode === 'Rút gọn cho Sếp/Đối tác') {
+          polished = `DSS Miền Nam ra mắt giải pháp camera thế hệ mới: quan sát rõ màu ban đêm, chống chịu tốt ngoài trời và cảnh báo chính xác nhờ AI nhận diện người. Phù hợp triển khai cho nhà xưởng, kho bãi và dự án đòi hỏi độ ổn định cao. Quý đối tác vui lòng liên hệ để nhận tài liệu kỹ thuật & chính sách hợp tác.`;
+        } else if (selectedEditorMode === 'Quy đổi kỹ thuật sang lợi ích') {
+          polished = `An tâm giám sát 24/7 với dòng camera mới từ DSS Miền Nam:\n\n• Hình ảnh rõ nét cả khi ngược sáng gắt hoặc ban đêm tối đen (nhờ xử lý ánh sáng thông minh & ghi hình có màu ban đêm).\n• Bền bỉ ngoài trời nắng mưa quanh năm, giảm tối đa chi phí bảo trì.\n• Cảnh báo đúng người – giảm báo động giả từ vật nuôi hay lá cây nhờ AI nhận diện thông minh.\n\nGiải pháp tối ưu cho nhà xưởng, cửa hàng và công trình dân dụng. Liên hệ DSS Miền Nam để được tư vấn cấu hình phù hợp.`;
+        } else if (selectedEditorMode === 'Giọng chuyên nghiệp B2B') {
+          polished = `Kính gửi Quý Đối tác,\n\nDSS Miền Nam trân trọng giới thiệu dòng giải pháp camera an ninh thế hệ mới, đáp ứng tiêu chuẩn vận hành khắt khe cho doanh nghiệp và nhà xưởng. Thiết bị tích hợp xử lý ngược sáng WDR, quan sát có màu ban đêm, chuẩn bảo vệ ngoài trời IP67 và công nghệ AI nhận diện người nhằm nâng cao hiệu quả giám sát.\n\nLiên hệ đội ngũ tư vấn DSS Miền Nam để nhận báo giá dự án và tài liệu chi tiết.`;
+        } else {
+          // Làm sắc nét hơn
+          polished = `Nâng tầm giám sát an ninh cùng giải pháp camera thế hệ mới từ DSS Miền Nam.\n\nKhông chỉ ghi hình sắc nét ban ngày lẫn ban đêm, thiết bị còn vận hành bền bỉ ngoài trời và chủ động phân biệt người bằng AI — giúp bạn giảm báo động giả, kiểm soát rủi ro nhanh hơn và tối ưu chi phí vận hành.\n\nQuý đại lý và chủ doanh nghiệp liên hệ ngay DSS Miền Nam để trải nghiệm thực tế và nhận chính sách ưu đãi mới nhất.`;
+        }
+
+        const feedbackHtml = `
+          <ul class="list-disc pl-4 space-y-1.5">
+            <li><strong>Cắt bỏ văn nói & câu thừa:</strong> Thay thế các từ như "mới về", "cực chuẩn", "liên hệ bên em" sang cách diễn đạt chuyên nghiệp, đúng tầm thương hiệu phân phối.</li>
+            <li><strong>Chuyển hóa tính năng sang lợi ích:</strong> Giúp khách hàng hiểu ngay camera giải quyết nỗi đau gì (giảm báo động giả, bền bỉ ngoài trời, rõ nét ban đêm) thay vì chỉ đọc thông số.</li>
+            <li><strong>Tối ưu lời kêu gọi hành động (CTA):</strong> Kết câu rõ ràng, hướng đúng tệp đại lý / doanh nghiệp theo chế độ <em>"${selectedEditorMode}"</em>.</li>
+          </ul>
+        `;
+
+        document.getElementById('ed-output').innerHTML = `<div class="whitespace-pre-line">${polished}</div>`;
+        document.getElementById('ed-output-raw').value = polished;
+        document.getElementById('ed-feedback').innerHTML = feedbackHtml;
+
+        const actions = document.getElementById('ed-actions');
+        actions.classList.remove('hidden');
+        actions.classList.add('flex');
+
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="wand-sparkles" class="w-4 h-4"></i><span>Biên tập & Góp ý ngay</span>`;
+        lucide.createIcons();
+      }, 600);
+    }
+
+    function saveEditorToLibrary() {
+      const content = document.getElementById('ed-output-raw').value;
+      saveToLibrary('Biên tập bản nháp', `Bản biên tập (${selectedEditorMode})`, content);
+    }
+
+    // ================= MODULE 3: PARTNER INVITATIONS =================
+    function generatePartnerTemplates(silent = false) {
+      const type = document.getElementById('pt-type').value;
+      const name = document.getElementById('pt-name').value.trim() || 'Quý Đại lý & Đối tác';
+      const time = document.getElementById('pt-time').value.trim() || '[Ngày giờ & Địa điểm]';
+      const highlight = document.getElementById('pt-highlight').value.trim() || 'Trải nghiệm giải pháp mới và trao đổi cơ hội hợp tác.';
+
+      const emailText = `Tiêu đề: [DSS Miền Nam] ${type} — Trân trọng kính gửi ${name}
+
+Kính gửi ${name},
+
+Lời đầu tiên, DSS Miền Nam xin gửi lời chúc sức khỏe và lời chào trân trọng nhất đến Quý vị.
+
+Nhằm tăng cường kết nối và đồng hành phát triển bền vững tại khu vực miền Nam, chúng tôi trân trọng gửi tới Quý vị ${type.toLowerCase()} với thông tin như sau:
+
+• Thời gian & Địa điểm: ${time}
+• Điểm nhấn chính: ${highlight}
+
+Sự hiện diện và đồng hành của Quý vị là niềm vinh hạnh lớn đối với DSS Miền Nam. Kính mong Quý vị sắp xếp thời gian tham dự và phản hồi xác nhận để Ban Tổ Chức có sự đón tiếp chu đáo nhất.
+
+Trân trọng,
+Giám đốc Marketing
+Công ty DSS Miền Nam`;
+
+      const zaloText = `Dạ chào ${name} ạ,\n\nDSS Miền Nam trân trọng gửi tới Quý anh/chị thông tin ${type.toLowerCase()} sắp tới:\n⏰ ${time}\n✨ Điểm nhấn: ${highlight}\n\nRất mong được đón tiếp anh/chị đến tham dự và kết nối cùng team DSS Miền Nam. Anh/chị nhắn lại giúp em để bên em giữ chỗ chu đáo nhé ạ!`;
+
+      document.getElementById('pt-output-email').textContent = emailText;
+      document.getElementById('pt-output-zalo').textContent = zaloText;
+
+      if (!silent) showToast('Đã cập nhật 2 phiên bản!');
+    }
+
+    function switchPartnerTab(tab) {
+      activePartnerTab = tab;
+      const emailDiv = document.getElementById('pt-output-email');
+      const zaloDiv = document.getElementById('pt-output-zalo');
+      const tabEmail = document.getElementById('pt-tab-email');
+      const tabZalo = document.getElementById('pt-tab-zalo');
+
+      if (tab === 'email') {
+        emailDiv.classList.remove('hidden');
+        zaloDiv.classList.add('hidden');
+        tabEmail.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        tabZalo.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
+      } else {
+        emailDiv.classList.add('hidden');
+        zaloDiv.classList.remove('hidden');
+        tabZalo.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        tabEmail.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
+      }
+    }
+
+    function copyPartnerActive() {
+      const id = activePartnerTab === 'email' ? 'pt-output-email' : 'pt-output-zalo';
+      copyText(document.getElementById(id).textContent);
+    }
+
+    function savePartnerToLibrary() {
+      const type = document.getElementById('pt-type').value;
+      const name = document.getElementById('pt-name').value.trim();
+      const id = activePartnerTab === 'email' ? 'pt-output-email' : 'pt-output-zalo';
+      const label = activePartnerTab === 'email' ? 'Email' : 'Zalo';
+      saveToLibrary('Thư mời & Đại lý', `${type} (${label}) — ${name}`, document.getElementById(id).textContent);
+    }
+
+    // ================= MODULE 4: LIBRARY & KNOWLEDGE BASE =================
+    function switchLibrarySubTab(sub) {
+      const kbPanel = document.getElementById('lib-panel-kb');
+      const savedPanel = document.getElementById('lib-panel-saved');
+      const kbBtn = document.getElementById('lib-sub-kb');
+      const savedBtn = document.getElementById('lib-sub-saved');
+
+      if (sub === 'kb') {
+        kbPanel.classList.remove('hidden');
+        savedPanel.classList.add('hidden');
+        kbBtn.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        savedBtn.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
+      } else {
+        kbPanel.classList.add('hidden');
+        savedPanel.classList.remove('hidden');
+        savedBtn.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        kbBtn.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
+      }
+    }
+
+    function saveKnowledgeBase(notify = false) {
+      const kb = {
+        company: document.getElementById('kb-company').value,
+        tone: document.getElementById('kb-tone').value,
+        products: document.getElementById('kb-products').value,
+      };
+      localStorage.setItem('dss_kb', JSON.stringify(kb));
+      if (notify) showToast('Đã lưu cập nhật hồ sơ DSS Miền Nam!');
+    }
+
+    function loadKnowledgeBase() {
+      const stored = JSON.parse(localStorage.getItem('dss_kb'));
+      if (stored) {
+        if (stored.company) document.getElementById('kb-company').value = stored.company;
+        if (stored.tone) document.getElementById('kb-tone').value = stored.tone;
+        if (stored.products) document.getElementById('kb-products').value = stored.products;
+      }
+    }
+
+    function saveToLibrary(tag, title, content) {
+      const today = new Date().toLocaleDateString('vi-VN');
+      savedItems.unshift({ id: Date.now(), tag, title, date: today, content });
+      localStorage.setItem('dss_saved_items', JSON.stringify(savedItems));
+      renderSavedLibrary();
+      showToast('Đã lưu vào thư viện!');
+    }
+
+    function deleteSavedItem(id) {
+      savedItems = savedItems.filter(i => i.id !== id);
+      localStorage.setItem('dss_saved_items', JSON.stringify(savedItems));
+      renderSavedLibrary();
+      showToast('Đã xóa mục khỏi thư viện');
+    }
+
+    function renderSavedLibrary() {
+      const count = savedItems.length;
+      document.getElementById('sidebar-saved-count').textContent = count;
+      document.getElementById('lib-saved-count').textContent = count;
+
+      // Render Library Grid
+      const list = document.getElementById('saved-library-list');
+      list.innerHTML = '';
+      if (count === 0) {
+        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-brand-border p-10 text-center text-xs text-brand-muted">Chưa có tài liệu nào được lưu. Hãy tạo nội dung từ 3 công cụ và nhấn <strong>"Lưu vào thư viện"</strong>.</div>`;
+      } else {
+        savedItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl border border-brand-border p-5 flex flex-col justify-between gap-3';
+          const escaped = item.content.replace(/`/g, "'");
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-semibold bg-brand-tealLight text-brand-teal px-2.5 py-0.5 rounded-full">${item.tag}</span>
+                <span class="text-[11px] text-brand-muted">${item.date}</span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-brand-slate mb-1.5">${item.title}</h4>
+              <p class="text-xs text-brand-muted line-clamp-3 leading-relaxed">${item.content}</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-brand-border/60">
+              <button onclick="copySavedItem(${item.id})" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-2.5 py-1.5 rounded-lg transition-colors">
+                <i data-lucide="copy" class="w-3 h-3"></i> Copy
+              </button>
+              <button onclick="deleteSavedItem(${item.id})" class="inline-flex items-center gap-1 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 px-2.5 py-1.5 rounded-lg transition-colors">
+                <i data-lucide="trash-2" class="w-3 h-3"></i> Xóa
+              </button>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      // Render Dashboard Recent Preview (max 3)
+      const dashList = document.getElementById('dashboard-recent-list');
+      dashList.innerHTML = '';
+      if (count === 0) {
+        dashList.innerHTML = '<p class="text-xs text-brand-muted italic py-4 text-center">Chưa có nội dung nào vừa tạo.</p>';
+      } else {
+        savedItems.slice(0, 3).forEach(item => {
+          const row = document.createElement('button');
+          row.onclick = () => { switchTab('library'); switchLibrarySubTab('saved'); };
+          row.className = 'w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-brand-tealLight/50 border border-brand-border/60 transition-colors flex items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-brand-slate truncate">${item.title}</p>
+              <p class="text-[11px] text-brand-muted mt-0.5">${item.tag} • ${item.date}</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-brand-muted shrink-0"></i>
+          `;
+          dashList.appendChild(row);
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function copySavedItem(id) {
+      const item = savedItems.find(i => i.id === id);
+      if (item) copyText(item.content);
+    }
+  </script>
+</body>
+</html>
