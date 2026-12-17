@@ -13,6 +13,11 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
+    (function () {
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('dss_theme') || 'rose';
+      } catch (e) {}
+    })();
     tailwind.config = {
       theme: {
         extend: {
@@ -22,19 +27,19 @@
           },
           colors: {
             brand: {
-              bg: '#FFF8FA',
-              blush: '#FFF4F7',
-              petal: '#F7DDE6',
-              rose: '#B45676',
-              roseDark: '#93405E',
-              roseLight: '#FCEEF3',
-              lilac: '#8064A8',
-              lilacDark: '#654A8C',
-              lilacLight: '#F4EFFA',
-              peach: '#F6D7C8',
-              slate: '#4B3A44',
-              muted: '#8C7581',
-              border: '#F0DDE4',
+              bg: 'rgb(var(--c-bg) / <alpha-value>)',
+              blush: 'rgb(var(--c-blush) / <alpha-value>)',
+              petal: 'rgb(var(--c-petal) / <alpha-value>)',
+              rose: 'rgb(var(--c-rose) / <alpha-value>)',
+              roseDark: 'rgb(var(--c-roseDark) / <alpha-value>)',
+              roseLight: 'rgb(var(--c-roseLight) / <alpha-value>)',
+              lilac: 'rgb(var(--c-lilac) / <alpha-value>)',
+              lilacDark: 'rgb(var(--c-lilacDark) / <alpha-value>)',
+              lilacLight: 'rgb(var(--c-lilacLight) / <alpha-value>)',
+              peach: 'rgb(var(--c-peach) / <alpha-value>)',
+              slate: 'rgb(var(--c-slate) / <alpha-value>)',
+              muted: 'rgb(var(--c-muted) / <alpha-value>)',
+              border: 'rgb(var(--c-border) / <alpha-value>)',
             }
           }
         }
@@ -42,51 +47,131 @@
     }
   </script>
   <style>
+    :root, [data-theme="rose"] { --c-bg: 255 248 250; --c-blush: 255 244 247; --c-petal: 247 221 230; --c-rose: 180 86 118; --c-roseDark: 147 64 94; --c-roseLight: 252 238 243; --c-lilac: 128 100 168; --c-lilacDark: 101 74 140; --c-lilacLight: 244 239 250; --c-peach: 246 215 200; --c-slate: 75 58 68; --c-muted: 140 117 129; --c-border: 240 221 228; --c-mid: 163 92 142; }
+    [data-theme="lavender"] { --c-bg: 250 247 253; --c-blush: 246 241 251; --c-petal: 230 220 243; --c-rose: 126 91 166; --c-roseDark: 99 70 138; --c-roseLight: 243 238 250; --c-lilac: 161 82 127; --c-lilacDark: 131 63 102; --c-lilacLight: 251 239 245; --c-peach: 243 217 232; --c-slate: 67 57 79; --c-muted: 132 122 146; --c-border: 231 223 242; --c-mid: 154 90 148; }
+    [data-theme="peach"] { --c-bg: 255 249 245; --c-blush: 255 244 238; --c-petal: 248 223 211; --c-rose: 176 90 69; --c-roseDark: 142 68 51; --c-roseLight: 252 240 234; --c-lilac: 138 106 46; --c-lilacDark: 110 84 36; --c-lilacLight: 251 244 230; --c-peach: 249 220 196; --c-slate: 74 58 53; --c-muted: 143 122 114; --c-border: 242 225 216; --c-mid: 176 102 74; }
+    [data-theme="mint"] { --c-bg: 246 251 249; --c-blush: 240 248 245; --c-petal: 211 237 228; --c-rose: 47 125 109; --c-roseDark: 35 96 90; --c-roseLight: 234 246 242; --c-lilac: 180 86 118; --c-lilacDark: 147 64 94; --c-lilacLight: 252 238 243; --c-peach: 246 215 200; --c-slate: 51 68 63; --c-muted: 111 132 125; --c-border: 220 237 231; --c-mid: 91 138 134; }
+    [data-theme="sky"] { --c-bg: 247 250 254; --c-blush: 241 246 252; --c-petal: 216 229 245; --c-rose: 63 111 168; --c-roseDark: 47 86 135; --c-roseLight: 237 243 251; --c-lilac: 128 100 168; --c-lilacDark: 101 74 140; --c-lilacLight: 244 239 250; --c-peach: 246 215 200; --c-slate: 52 64 79; --c-muted: 117 128 143; --c-border: 223 232 243; --c-mid: 95 108 170; }
     body {
-      background-color: #FFF8FA;
+      background-color: rgb(var(--c-bg));
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(247, 221, 230, 0.55) 0, transparent 38%),
-        radial-gradient(circle at 92% 88%, rgba(232, 222, 246, 0.55) 0, transparent 40%);
+        radial-gradient(circle at 12% 8%, rgb(var(--c-petal) / 0.55) 0, transparent 38%),
+        radial-gradient(circle at 92% 88%, rgb(var(--c-lilacLight) / 0.9) 0, transparent 40%);
       background-attachment: fixed;
-      color: #4B3A44;
+      color: rgb(var(--c-slate));
       font-family: 'Be Vietnam Pro', sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease;
     }
     .font-display {
       font-family: 'Lora', 'Be Vietnam Pro', serif;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #EBC6D3; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #D79AB0; }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--c-rose) / 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-rose) / 0.5); }
     .fade-in { animation: fadeIn 0.3s ease-out forwards; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .nav-item.active {
-      background: linear-gradient(90deg, #FCEEF3 0%, #F7EEFB 100%);
-      color: #93405E;
+      background: linear-gradient(90deg, rgb(var(--c-roseLight)) 0%, rgb(var(--c-lilacLight)) 100%);
+      color: rgb(var(--c-roseDark));
       font-weight: 600;
     }
-    .nav-item.active i { color: #B45676; }
-    .mobile-nav-item.active { color: #B45676; }
+    .nav-item.active i { color: rgb(var(--c-rose)); }
+    .mobile-nav-item.active { color: rgb(var(--c-rose)); }
     .mobile-nav-item.active .mobile-dot { opacity: 1; }
     .nav-group-label {
       font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-      color: #C08AA0; font-weight: 600; padding: 0 14px; margin: 14px 0 6px;
+      color: rgb(var(--c-rose) / 0.7); font-weight: 600; padding: 0 14px; margin: 14px 0 6px;
     }
-    .soft-card { box-shadow: 0 1px 2px rgba(180, 86, 118, 0.04), 0 8px 24px -12px rgba(180, 86, 118, 0.12); }
+    .soft-card { box-shadow: 0 1px 2px rgb(var(--c-rose) / 0.04), 0 8px 24px -12px rgb(var(--c-rose) / 0.14); }
     .banner-floral {
-      background: linear-gradient(135deg, #B45676 0%, #A35C8E 45%, #8064A8 100%);
+      background: linear-gradient(135deg, rgb(var(--c-rose)) 0%, rgb(var(--c-mid)) 45%, rgb(var(--c-lilac)) 100%);
     }
-    .chat-bubble { background: #F4EFFA; border: 1px solid rgba(128, 100, 168, 0.18); border-radius: 18px 18px 18px 4px; }
-    .pill-active { background: #B45676 !important; color: #fff !important; border-color: #B45676 !important; font-weight: 600 !important; }
+    .chat-bubble { background: rgb(var(--c-lilacLight)); border: 1px solid rgb(var(--c-lilac) / 0.18); border-radius: 18px 18px 18px 4px; }
+    .pill-active { background: rgb(var(--c-rose)) !important; color: #fff !important; border-color: rgb(var(--c-rose)) !important; font-weight: 600 !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { scrollbar-width: none; }
+    /* Hoa nền & cánh hoa bay */
+    #deco-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; transition: opacity 0.4s ease; }
+    #deco-layer .flower { position: absolute; color: rgb(var(--c-rose)); }
+    #deco-layer .flower .core { fill: rgb(var(--c-lilac)); }
+    #deco-layer .flower.spin { animation: slowSpin 60s linear infinite; }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+    body.no-flowers #deco-layer .flower { display: none; }
+    #petal-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+    #petal-layer .fall {
+      position: absolute; top: -40px; width: 14px; height: 18px; border-radius: 80% 0 80% 0;
+      background: rgb(var(--c-rose) / 0.35);
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translate(0, -40px) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translate(120px, 105vh) rotate(540deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #petal-layer { display: none; }
+      #deco-layer .flower.spin { animation: none; }
+    }
+    .theme-swatch { width: 34px; height: 34px; border-radius: 9999px; box-shadow: inset 0 0 0 3px #fff; transition: transform 0.2s ease; }
+    .theme-option.active .theme-swatch { outline: 2px solid rgb(var(--c-slate)); outline-offset: 2px; }
+    .theme-option:hover .theme-swatch { transform: scale(1.08); }
+    .switch { width: 36px; height: 20px; border-radius: 9999px; background: rgb(var(--c-border)); position: relative; transition: background 0.2s; flex-shrink: 0; }
+    .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 9999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); transition: transform 0.2s; }
+    .switch.on { background: rgb(var(--c-rose)); }
+    .switch.on::after { transform: translateX(16px); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Hoa nền trang trí -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="flower-shape" viewBox="0 0 100 100">
+        <g fill="currentColor">
+          <ellipse cx="50" cy="24" rx="15" ry="24"/>
+          <ellipse cx="50" cy="24" rx="15" ry="24" transform="rotate(72 50 50)"/>
+          <ellipse cx="50" cy="24" rx="15" ry="24" transform="rotate(144 50 50)"/>
+          <ellipse cx="50" cy="24" rx="15" ry="24" transform="rotate(216 50 50)"/>
+          <ellipse cx="50" cy="24" rx="15" ry="24" transform="rotate(288 50 50)"/>
+        </g>
+        <circle class="core" cx="50" cy="50" r="11"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div id="deco-layer" aria-hidden="true">
+    <svg class="flower spin" style="right:-70px;top:70px;width:260px;height:260px;opacity:0.1" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+    <svg class="flower spin" style="left:calc(50% - 40px);bottom:-90px;width:240px;height:240px;opacity:0.08" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+    <svg class="flower " style="right:22%;top:42%;width:46px;height:46px;opacity:0.16" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+    <svg class="flower " style="right:6%;bottom:16%;width:70px;height:70px;opacity:0.13" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+    <svg class="flower " style="left:34%;top:18%;width:30px;height:30px;opacity:0.15" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+    <svg class="flower " style="left:280px;bottom:28%;width:38px;height:38px;opacity:0.14" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+    <svg class="flower spin" style="left:-60px;top:30%;width:150px;height:150px;opacity:0.08" viewBox="0 0 100 100"><use href="#flower-shape"/></svg>
+  </div>
+  <div id="petal-layer" aria-hidden="true"></div>
+
+  <!-- Bảng chọn giao diện -->
+  <div id="theme-panel" class="hidden fixed z-50 top-14 right-3 md:top-16 md:right-8 w-[300px] bg-white rounded-3xl border border-brand-border soft-card p-5 fade-in">
+    <div class="flex items-center justify-between mb-3">
+      <p class="font-display font-semibold text-brand-slate">Chọn màu giao diện</p>
+      <button onclick="toggleThemePanel(false)" class="text-brand-muted hover:text-brand-rose p-1" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="theme-options" class="grid grid-cols-5 gap-2 mb-4"></div>
+    <div class="space-y-2.5 pt-3 border-t border-brand-border/70">
+      <button onclick="toggleFlowers()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
+        <span class="flex items-center gap-2"><i data-lucide="flower-2" class="w-4 h-4 text-brand-rose"></i>Hoa nền</span>
+        <span id="sw-flowers" class="switch"></span>
+      </button>
+      <button onclick="togglePetals()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
+        <span class="flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4 text-brand-rose"></i>Cánh hoa bay nhẹ</span>
+        <span id="sw-petals" class="switch"></span>
+      </button>
+    </div>
+  </div>
 
   <!-- Sidebar Navigation (Desktop) -->
   <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-white border-r border-brand-border z-30">
@@ -105,26 +190,26 @@
 
     <!-- Navigation Links -->
     <nav class="flex-1 px-3 py-4 overflow-y-auto">
-      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
         <i data-lucide="flower-2" class="w-4 h-4"></i>
         <span>Tổng quan</span>
       </button>
 
       <p class="nav-group-label">Sáng tạo & Đối ngoại</p>
       <div class="space-y-1">
-        <button onclick="switchTab('event')" id="nav-event" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('event')" id="nav-event" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
           <span>Sự kiện & Chiến dịch</span>
         </button>
-        <button onclick="switchTab('content')" id="nav-content" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('content')" id="nav-content" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="clapperboard" class="w-4 h-4"></i>
           <span>Lịch nội dung & Kịch bản</span>
         </button>
-        <button onclick="switchTab('editor')" id="nav-editor" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('editor')" id="nav-editor" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span>Biên tập bản nháp</span>
         </button>
-        <button onclick="switchTab('partner')" id="nav-partner" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('partner')" id="nav-partner" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="mail-open" class="w-4 h-4"></i>
           <span>Thư mời & Đại lý</span>
         </button>
@@ -132,22 +217,22 @@
 
       <p class="nav-group-label">Điều hành & Quản trị</p>
       <div class="space-y-1">
-        <button onclick="switchTab('review')" id="nav-review" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('review')" id="nav-review" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="scan-search" class="w-4 h-4"></i>
-          <span>Phản biện <span>Phản biện & duyệt báo giá</span> duyệt báo giá</span>
+          <span>Phản biện báo giá</span>
         </button>
-        <button onclick="switchTab('report')" id="nav-report" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('report')" id="nav-report" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="presentation" class="w-4 h-4"></i>
           <span>Báo cáo Ban Giám đốc</span>
         </button>
-        <button onclick="switchTab('brief')" id="nav-brief" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('brief')" id="nav-brief" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="send-horizontal" class="w-4 h-4"></i>
           <span>Giao việc cho team</span>
         </button>
       </div>
 
       <div class="pt-3 mt-4 border-t border-brand-border/70">
-        <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full text-left flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="book-heart" class="w-4 h-4"></i>
             <span>Kho tri thức & Đã lưu</span>
@@ -182,7 +267,7 @@
         <p class="text-[10px] text-brand-muted mt-0.5">Marketing Co-pilot</p>
       </div>
     </div>
-    <span class="text-[10px] font-semibold bg-brand-lilacLight text-brand-lilacDark border border-brand-lilac/30 px-2 py-1 rounded-full">Demo UI</span>
+    <div class="flex items-center gap-2"><span class="text-[10px] font-semibold bg-brand-lilacLight text-brand-lilacDark border border-brand-lilac/30 px-2 py-1 rounded-full">Demo UI</span><button onclick="toggleThemePanel()" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Đổi màu giao diện"><i data-lucide="palette" class="w-4 h-4"></i></button></div>
   </header>
 
   <!-- Main Content Area -->
@@ -197,6 +282,10 @@
           <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
           <span></span>
         </span>
+        <div class="h-4 w-px bg-brand-border"></div>
+        <button onclick="toggleThemePanel()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-full transition-colors">
+          <i data-lucide="palette" class="w-3.5 h-3.5"></i> Đổi màu
+        </button>
         <div class="h-4 w-px bg-brand-border"></div>
         <div class="flex items-center gap-2">
           <div class="w-7 h-7 rounded-full bg-brand-rose text-white flex items-center justify-center text-xs font-semibold">
@@ -1028,6 +1117,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       loadKnowledgeBase();
       generatePartnerTemplates(true); // Pre-render default template cleanly
       onScriptTypeChange();
+      initDecoration();
       const nm = new Date(); nm.setMonth(nm.getMonth() + 1);
       document.getElementById('ct-month').value = `${nm.getFullYear()}-${String(nm.getMonth() + 1).padStart(2, '0')}`;
     });
@@ -2254,6 +2344,86 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
         showOutput('bf', html, raw);
         setBusy('btn-gen-brief', false, 'Viết brief giao việc', 'send-horizontal');
       }, 550);
+    }
+
+    // ================= THEME & DECORATION =================
+    const THEMES = [
+      { id: 'rose', name: 'Hồng phấn', a: '#B45676', b: '#8064A8' },
+      { id: 'lavender', name: 'Lavender', a: '#7E5BA6', b: '#A1527F' },
+      { id: 'peach', name: 'Đào ấm', a: '#B05A45', b: '#8A6A2E' },
+      { id: 'mint', name: 'Bạc hà', a: '#2F7D6D', b: '#B45676' },
+      { id: 'sky', name: 'Xanh trời', a: '#3F6FA8', b: '#8064A8' },
+    ];
+
+    function renderThemeOptions() {
+      const current = document.documentElement.dataset.theme || 'rose';
+      document.getElementById('theme-options').innerHTML = THEMES.map(t => `
+        <button onclick="setTheme('${t.id}')" class="theme-option ${t.id === current ? 'active' : ''} flex flex-col items-center gap-1.5" title="${t.name}">
+          <span class="theme-swatch" style="background: linear-gradient(135deg, ${t.a} 0%, ${t.a} 50%, ${t.b} 50%, ${t.b} 100%)"></span>
+          <span class="text-[10px] font-medium text-brand-muted leading-tight text-center">${t.name}</span>
+        </button>`).join('');
+    }
+
+    function setTheme(id) {
+      document.documentElement.dataset.theme = id;
+      localStorage.setItem('dss_theme', id);
+      renderThemeOptions();
+      const t = THEMES.find(x => x.id === id);
+      showToast('Đã đổi sang màu ' + t.name + ' 🌸');
+    }
+
+    function toggleThemePanel(force) {
+      const panel = document.getElementById('theme-panel');
+      const show = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !show);
+      if (show) { renderThemeOptions(); lucide.createIcons(); }
+    }
+
+    document.addEventListener('click', e => {
+      const panel = document.getElementById('theme-panel');
+      if (!panel || panel.classList.contains('hidden')) return;
+      if (!document.contains(e.target) || panel.contains(e.target) || e.target.closest('[onclick*="toggleThemePanel"]')) return;
+      panel.classList.add('hidden');
+    });
+
+    function applyFlowers(on) {
+      document.body.classList.toggle('no-flowers', !on);
+      document.getElementById('sw-flowers').classList.toggle('on', on);
+    }
+
+    function toggleFlowers() {
+      const on = document.body.classList.contains('no-flowers');
+      localStorage.setItem('dss_flowers', on ? '1' : '0');
+      applyFlowers(on);
+    }
+
+    function applyPetals(on) {
+      const layer = document.getElementById('petal-layer');
+      layer.innerHTML = '';
+      document.getElementById('sw-petals').classList.toggle('on', on);
+      if (!on) return;
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'fall';
+        const size = 10 + Math.random() * 10;
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.width = size + 'px';
+        p.style.height = (size * 1.25) + 'px';
+        p.style.animationDuration = (9 + Math.random() * 9) + 's';
+        p.style.animationDelay = (-Math.random() * 18) + 's';
+        layer.appendChild(p);
+      }
+    }
+
+    function togglePetals() {
+      const on = !document.getElementById('sw-petals').classList.contains('on');
+      localStorage.setItem('dss_petals', on ? '1' : '0');
+      applyPetals(on);
+    }
+
+    function initDecoration() {
+      applyFlowers(localStorage.getItem('dss_flowers') !== '0');
+      applyPetals(localStorage.getItem('dss_petals') === '1');
     }
   </script>
 </body>
