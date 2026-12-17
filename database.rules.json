@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "spaces": {
+      "DRYcsjSnY-VqumuRfmuK": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
