@@ -190,9 +190,7 @@
     <!-- Brand Logo -->
     <div class="px-6 py-6 border-b border-brand-border/70">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl banner-floral flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
-        </div>
+        <button onclick="pickAvatar()" title="Đổi ảnh đại diện" class="avatar-slot w-11 h-11 rounded-full banner-floral text-white text-sm font-display font-bold flex items-center justify-center overflow-hidden ring-2 ring-brand-roseLight shadow-sm shrink-0"></button>
         <div>
           <h1 class="font-display font-bold text-base text-brand-slate leading-tight">DSS Miền Nam</h1>
           <p class="text-[11px] font-medium text-brand-muted uppercase tracking-wider">Marketing Co-pilot</p>
@@ -254,32 +252,18 @@
       </div>
     </nav>
 
-    <!-- Demo Status Badge -->
-    <div class="p-4 border-t border-brand-border/70">
-      <div class="bg-brand-lilacLight/60 border border-brand-lilac/25 rounded-xl p-3">
-        <div class="flex items-center gap-2 text-xs font-semibold text-brand-lilacDark mb-1">
-          <span class="w-2 h-2 rounded-full bg-brand-lilac animate-pulse"></span>
-          Bản Demo Giao Diện
-        </div>
-        <p class="text-[11px] text-brand-lilacDark/75 leading-relaxed">
-          Sẵn sàng kết nối trực tiếp <strong>Claude API</strong> khi đưa vào vận hành.
-        </p>
-      </div>
-    </div>
   </aside>
 
   <!-- Mobile Top Header -->
   <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-brand-border px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-xl banner-floral flex items-center justify-center text-white">
-        <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
-      </div>
+      <button onclick="pickAvatar()" aria-label="Đổi ảnh đại diện" class="avatar-slot w-9 h-9 rounded-full banner-floral text-white text-xs font-display font-bold flex items-center justify-center overflow-hidden ring-2 ring-brand-roseLight shrink-0"></button>
       <div>
         <h1 class="font-display font-bold text-sm text-brand-slate leading-none">DSS Miền Nam</h1>
         <p class="text-[10px] text-brand-muted mt-0.5">Marketing Co-pilot</p>
       </div>
     </div>
-    <div class="flex items-center gap-2"><span class="text-[10px] font-semibold bg-brand-lilacLight text-brand-lilacDark border border-brand-lilac/30 px-2 py-1 rounded-full">Demo UI</span><button onclick="pickAvatar()" aria-label="Đổi ảnh đại diện" class="avatar-slot w-8 h-8 rounded-full bg-brand-rose text-white flex items-center justify-center text-[11px] font-semibold overflow-hidden ring-2 ring-brand-roseLight"></button><button onclick="toggleThemePanel()" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Đổi màu giao diện"><i data-lucide="palette" class="w-4 h-4"></i></button></div>
+    <div class="flex items-center gap-2"><button onclick="toggleThemePanel()" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Đổi màu giao diện"><i data-lucide="palette" class="w-4 h-4"></i></button></div>
   </header>
 
   <!-- Main Content Area -->
