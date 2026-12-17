@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trợ lý Marketing — DSS Miền Nam</title>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean Vietnamese typography -->
+  <!-- Google Fonts: Be Vietnam Pro (body) & Lora (headings) — mềm mại, hỗ trợ tiếng Việt tốt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -17,20 +17,24 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+            display: ['Lora', 'Be Vietnam Pro', 'serif'],
           },
           colors: {
             brand: {
-              bg: '#F8F9FA',
-              teal: '#0F4C5C',
-              tealDark: '#0A3540',
-              tealLight: '#EBF2F4',
-              gold: '#C89B3C',
-              goldLight: '#F9F3E5',
-              slate: '#1E293B',
-              muted: '#64748B',
-              border: '#E2E8F0',
+              bg: '#FFF8FA',
+              blush: '#FFF4F7',
+              petal: '#F7DDE6',
+              rose: '#B45676',
+              roseDark: '#93405E',
+              roseLight: '#FCEEF3',
+              lilac: '#8064A8',
+              lilacDark: '#654A8C',
+              lilacLight: '#F4EFFA',
+              peach: '#F6D7C8',
+              slate: '#4B3A44',
+              muted: '#8C7581',
+              border: '#F0DDE4',
             }
           }
         }
@@ -39,53 +43,47 @@
   </script>
   <style>
     body {
-      background-color: #F8F9FA;
-      color: #1E293B;
-      font-family: 'Inter', sans-serif;
+      background-color: #FFF8FA;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(247, 221, 230, 0.55) 0, transparent 38%),
+        radial-gradient(circle at 92% 88%, rgba(232, 222, 246, 0.55) 0, transparent 40%);
+      background-attachment: fixed;
+      color: #4B3A44;
+      font-family: 'Be Vietnam Pro', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-family: 'Lora', 'Be Vietnam Pro', serif;
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-    /* Fade animation for screen switches */
-    .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #EBC6D3; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D79AB0; }
+    .fade-in { animation: fadeIn 0.3s ease-out forwards; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Active nav indicator */
     .nav-item.active {
-      background-color: #EBF2F4;
-      color: #0F4C5C;
+      background: linear-gradient(90deg, #FCEEF3 0%, #F7EEFB 100%);
+      color: #93405E;
       font-weight: 600;
     }
-    .nav-item.active i {
-      color: #0F4C5C;
+    .nav-item.active i { color: #B45676; }
+    .mobile-nav-item.active { color: #B45676; }
+    .mobile-nav-item.active .mobile-dot { opacity: 1; }
+    .nav-group-label {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #C08AA0; font-weight: 600; padding: 0 14px; margin: 14px 0 6px;
     }
-    /* Mobile bottom nav active */
-    .mobile-nav-item.active {
-      color: #0F4C5C;
+    .soft-card { box-shadow: 0 1px 2px rgba(180, 86, 118, 0.04), 0 8px 24px -12px rgba(180, 86, 118, 0.12); }
+    .banner-floral {
+      background: linear-gradient(135deg, #B45676 0%, #A35C8E 45%, #8064A8 100%);
     }
-    .mobile-nav-item.active .mobile-dot {
-      opacity: 1;
-    }
+    .chat-bubble { background: #F4EFFA; border: 1px solid rgba(128, 100, 168, 0.18); border-radius: 18px 18px 18px 4px; }
+    .pill-active { background: #B45676 !important; color: #fff !important; border-color: #B45676 !important; font-weight: 600 !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
@@ -95,8 +93,8 @@
     <!-- Brand Logo -->
     <div class="px-6 py-6 border-b border-brand-border/70">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-brand-teal flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="shield-check" class="w-5 h-5 text-brand-gold"></i>
+        <div class="w-10 h-10 rounded-2xl banner-floral flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
         </div>
         <div>
           <h1 class="font-display font-bold text-base text-brand-slate leading-tight">DSS Miền Nam</h1>
@@ -106,42 +104,67 @@
     </div>
 
     <!-- Navigation Links -->
-    <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
-      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
-        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+    <nav class="flex-1 px-3 py-4 overflow-y-auto">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+        <i data-lucide="flower-2" class="w-4 h-4"></i>
         <span>Tổng quan</span>
       </button>
-      <button onclick="switchTab('event')" id="nav-event" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
-        <i data-lucide="calendar-range" class="w-4 h-4"></i>
-        <span>Sự kiện & Chiến dịch</span>
-      </button>
-      <button onclick="switchTab('editor')" id="nav-editor" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
-        <i data-lucide="sparkles" class="w-4 h-4"></i>
-        <span>Biên tập bản nháp</span>
-      </button>
-      <button onclick="switchTab('partner')" id="nav-partner" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
-        <i data-lucide="mail-open" class="w-4 h-4"></i>
-        <span>Thư mời & Đại lý</span>
-      </button>
-      <div class="pt-3 mt-3 border-t border-brand-border/70">
-        <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-slate-50 hover:text-brand-slate transition-colors">
+
+      <p class="nav-group-label">Sáng tạo & Đối ngoại</p>
+      <div class="space-y-1">
+        <button onclick="switchTab('event')" id="nav-event" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="calendar-range" class="w-4 h-4"></i>
+          <span>Sự kiện & Chiến dịch</span>
+        </button>
+        <button onclick="switchTab('content')" id="nav-content" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="clapperboard" class="w-4 h-4"></i>
+          <span>Lịch nội dung & Kịch bản</span>
+        </button>
+        <button onclick="switchTab('editor')" id="nav-editor" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Biên tập bản nháp</span>
+        </button>
+        <button onclick="switchTab('partner')" id="nav-partner" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="mail-open" class="w-4 h-4"></i>
+          <span>Thư mời & Đại lý</span>
+        </button>
+      </div>
+
+      <p class="nav-group-label">Điều hành & Quản trị</p>
+      <div class="space-y-1">
+        <button onclick="switchTab('review')" id="nav-review" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="scan-search" class="w-4 h-4"></i>
+          <span>Phản biện <span>Phản biện & duyệt báo giá</span> duyệt báo giá</span>
+        </button>
+        <button onclick="switchTab('report')" id="nav-report" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="presentation" class="w-4 h-4"></i>
+          <span>Báo cáo Ban Giám đốc</span>
+        </button>
+        <button onclick="switchTab('brief')" id="nav-brief" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
+          <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+          <span>Giao việc cho team</span>
+        </button>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-brand-border/70">
+        <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <span class="flex items-center gap-3">
-            <i data-lucide="book-marked" class="w-4 h-4"></i>
+            <i data-lucide="book-heart" class="w-4 h-4"></i>
             <span>Kho tri thức & Đã lưu</span>
           </span>
-          <span id="sidebar-saved-count" class="text-[11px] font-semibold bg-brand-tealLight text-brand-teal px-2 py-0.5 rounded-full">0</span>
+          <span id="sidebar-saved-count" class="text-[11px] font-semibold bg-brand-roseLight text-brand-rose px-2 py-0.5 rounded-full">0</span>
         </button>
       </div>
     </nav>
 
     <!-- Demo Status Badge -->
     <div class="p-4 border-t border-brand-border/70">
-      <div class="bg-brand-goldLight/60 border border-brand-gold/25 rounded-xl p-3">
-        <div class="flex items-center gap-2 text-xs font-semibold text-amber-800 mb-1">
-          <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+      <div class="bg-brand-lilacLight/60 border border-brand-lilac/25 rounded-xl p-3">
+        <div class="flex items-center gap-2 text-xs font-semibold text-brand-lilacDark mb-1">
+          <span class="w-2 h-2 rounded-full bg-brand-lilac animate-pulse"></span>
           Bản Demo Giao Diện
         </div>
-        <p class="text-[11px] text-amber-900/75 leading-relaxed">
+        <p class="text-[11px] text-brand-lilacDark/75 leading-relaxed">
           Sẵn sàng kết nối trực tiếp <strong>Claude API</strong> khi đưa vào vận hành.
         </p>
       </div>
@@ -151,15 +174,15 @@
   <!-- Mobile Top Header -->
   <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-brand-border px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-brand-teal flex items-center justify-center text-white">
-        <i data-lucide="shield-check" class="w-4 h-4 text-brand-gold"></i>
+      <div class="w-8 h-8 rounded-xl banner-floral flex items-center justify-center text-white">
+        <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
       </div>
       <div>
         <h1 class="font-display font-bold text-sm text-brand-slate leading-none">DSS Miền Nam</h1>
         <p class="text-[10px] text-brand-muted mt-0.5">Marketing Co-pilot</p>
       </div>
     </div>
-    <span class="text-[10px] font-semibold bg-brand-goldLight text-amber-800 border border-brand-gold/30 px-2 py-1 rounded-full">Demo UI</span>
+    <span class="text-[10px] font-semibold bg-brand-lilacLight text-brand-lilacDark border border-brand-lilac/30 px-2 py-1 rounded-full">Demo UI</span>
   </header>
 
   <!-- Main Content Area -->
@@ -176,7 +199,7 @@
         </span>
         <div class="h-4 w-px bg-brand-border"></div>
         <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-full bg-brand-teal text-white flex items-center justify-center text-xs font-semibold">
+          <div class="w-7 h-7 rounded-full bg-brand-rose text-white flex items-center justify-center text-xs font-semibold">
             GĐ
           </div>
           <span class="text-xs font-semibold text-brand-slate">Giám đốc Marketing</span>
@@ -192,75 +215,87 @@
       <!-- ===================================== -->
       <section id="view-dashboard" class="fade-in space-y-6">
         <!-- Welcome Banner -->
-        <div class="relative overflow-hidden rounded-2xl bg-brand-teal text-white p-6 sm:p-8 shadow-sm">
-          <div class="absolute right-0 top-0 -mt-8 -mr-8 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
-          <div class="absolute right-12 bottom-0 w-32 h-32 rounded-full bg-brand-gold/15 blur-xl pointer-events-none"></div>
+        <div class="relative overflow-hidden rounded-3xl banner-floral text-white p-6 sm:p-8 soft-card">
+          <div class="absolute -right-10 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+          <div class="absolute right-16 -bottom-10 w-40 h-40 rounded-full bg-brand-peach/30 blur-2xl pointer-events-none"></div>
+          <i data-lucide="flower-2" class="absolute right-6 top-6 w-24 h-24 text-white/10 pointer-events-none hidden sm:block"></i>
           <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <p class="text-xs font-medium text-brand-gold uppercase tracking-widest mb-2" id="greeting-time">Chào buổi sáng</p>
+              <p class="text-xs font-medium text-white/85 uppercase tracking-widest mb-2 flex items-center gap-1.5"><i data-lucide="sparkle" class="w-3.5 h-3.5"></i><span id="greeting-time">Chào buổi sáng</span></p>
               <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Giám đốc Marketing DSS Miền Nam</h2>
-              <p class="text-sm text-white/80 mt-2 max-w-xl leading-relaxed">
-                Không gian trợ lý AI cá nhân được thiết kế riêng để bạn lên khung sự kiện, duyệt nhanh bản nháp của team và soạn tài liệu đối tác/đại lý chỉ trong vài phút.
+              <p class="text-sm text-white/85 mt-2 max-w-xl leading-relaxed">
+                Một góc làm việc nhẹ nhàng dành riêng cho chị: lên khung sự kiện, phản biện báo giá, viết báo cáo cho Ban Giám đốc và giao việc cho team chỉ trong vài phút.
               </p>
             </div>
-            <div class="shrink-0">
-              <button onclick="switchTab('event')" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-amber-600 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition-all">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                Tạo kế hoạch mới
+            <div class="shrink-0 flex flex-col gap-2">
+              <button onclick="switchTab('review')" class="inline-flex items-center justify-center gap-2 bg-white text-brand-roseDark hover:bg-brand-roseLight font-semibold text-sm px-5 py-3 rounded-2xl shadow-sm transition-all">
+                <i data-lucide="scan-search" class="w-4 h-4"></i>
+                Duyệt một đề xuất
+              </button>
+              <button onclick="switchTab('brief')" class="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm px-5 py-3 rounded-2xl transition-all">
+                <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+                Giao việc nhanh
               </button>
             </div>
           </div>
         </div>
 
-        <!-- 3 Quick Action Cards -->
-        <div>
-          <h3 class="font-display text-sm font-bold text-brand-slate uppercase tracking-wider mb-3">3 Trợ lý chuyên biệt</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Card 1 -->
-            <button onclick="switchTab('event')" class="group text-left bg-white rounded-2xl p-5 border border-brand-border hover:border-brand-teal/50 hover:shadow-md transition-all">
-              <div class="w-11 h-11 rounded-xl bg-brand-tealLight text-brand-teal flex items-center justify-center mb-4 group-hover:bg-brand-teal group-hover:text-white transition-colors">
-                <i data-lucide="calendar-range" class="w-5 h-5"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-brand-slate mb-1.5">Lên khung Sự kiện / Chiến dịch</h4>
-              <p class="text-xs text-brand-muted leading-relaxed">Tự động dựng Key Message, cấu trúc chương trình, timeline Trước – Trong – Sau và checklist giao team.</p>
-              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-teal group-hover:translate-x-1 transition-transform">
-                Mở công cụ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </button>
-
-            <!-- Card 2 -->
-            <button onclick="switchTab('editor')" class="group text-left bg-white rounded-2xl p-5 border border-brand-border hover:border-brand-teal/50 hover:shadow-md transition-all">
-              <div class="w-11 h-11 rounded-xl bg-brand-goldLight text-amber-700 flex items-center justify-center mb-4 group-hover:bg-brand-gold group-hover:text-white transition-colors">
-                <i data-lucide="sparkles" class="w-5 h-5"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-brand-slate mb-1.5">Biên tập bản nháp của team</h4>
-              <p class="text-xs text-brand-muted leading-relaxed">Chuẩn hóa giọng văn B2B, quy đổi thông số camera (WDR, ColorVu, AI...) thành lợi ích thực tế và góp ý cho nhân sự.</p>
-              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-teal group-hover:translate-x-1 transition-transform">
-                Mở công cụ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </button>
-
-            <!-- Card 3 -->
-            <button onclick="switchTab('partner')" class="group text-left bg-white rounded-2xl p-5 border border-brand-border hover:border-brand-teal/50 hover:shadow-md transition-all">
-              <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-slate flex items-center justify-center mb-4 group-hover:bg-brand-teal group-hover:text-white transition-colors">
-                <i data-lucide="mail-open" class="w-5 h-5"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-brand-slate mb-1.5">Soạn thư mời & Tài liệu đại lý</h4>
-              <p class="text-xs text-brand-muted leading-relaxed">Tạo đồng thời 2 phiên bản: Email / In ấn trang trọng và tin nhắn Zalo ngắn gọn gửi đối tác, nhà thầu SI.</p>
-              <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-teal group-hover:translate-x-1 transition-transform">
-                Mở công cụ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </button>
+        <!-- Quick Action Cards -->
+        <div class="space-y-5">
+          <div>
+            <h3 class="font-display text-base font-semibold text-brand-slate mb-3 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-rose"></i>Sáng tạo & Đối ngoại</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button onclick="switchTab('event')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="calendar-range" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Lên khung Sự kiện / Chiến dịch</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Key Message, cấu trúc chương trình, timeline Trước – Trong – Sau và checklist giao team.</p>
+              </button>
+              <button onclick="switchTab('content')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-lilacLight text-brand-lilac flex items-center justify-center mb-4 group-hover:bg-brand-lilac group-hover:text-white transition-colors"><i data-lucide="clapperboard" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Lịch nội dung & Kịch bản</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Content Calendar chia đều 4 tuyến bài, kịch bản video ngắn, MC khai trương và lời phát biểu lãnh đạo.</p>
+              </button>
+              <button onclick="switchTab('editor')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Biên tập bản nháp của team</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Chuẩn hóa giọng văn B2B, quy đổi thông số camera thành lợi ích thực tế và góp ý cho nhân sự.</p>
+              </button>
+              <button onclick="switchTab('partner')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-lilacLight text-brand-lilac flex items-center justify-center mb-4 group-hover:bg-brand-lilac group-hover:text-white transition-colors"><i data-lucide="mail-open" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Thư mời & Tài liệu đại lý</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Hai phiên bản cùng lúc: Email trang trọng và tin nhắn Zalo ngắn gọn gửi đại lý, nhà thầu SI.</p>
+              </button>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-semibold text-brand-slate mb-3 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-brand-lilac"></i>Điều hành & Quản trị</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button onclick="switchTab('review')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="scan-search" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Phản biện đề xuất & báo giá</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Tóm tắt 5 ý chính, chỉ ra lỗ hổng, khoản chi cần hỏi lại và câu hỏi sắc bén cho buổi họp duyệt.</p>
+              </button>
+              <button onclick="switchTab('report')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-lilacLight text-brand-lilac flex items-center justify-center mb-4 group-hover:bg-brand-lilac group-hover:text-white transition-colors"><i data-lucide="presentation" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Executive Summary cho BGĐ</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Biến số liệu thô thành báo cáo gọn: kết quả nổi bật, điểm chưa đạt, nguyên nhân và hành động tháng sau.</p>
+              </button>
+              <button onclick="switchTab('brief')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
+                <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="send-horizontal" class="w-5 h-5"></i></div>
+                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Giao việc cho team</h4>
+                <p class="text-xs text-brand-muted leading-relaxed">Vài ý cụt ngủn thành brief chuẩn: mục tiêu, việc từng bạn, deadline, tiêu chí nghiệm thu. Dán thẳng vào Zalo.</p>
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- Bottom Grid: Reminders & Recent Items -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- Quick Reminders -->
-          <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+          <div class="bg-white rounded-3xl border border-brand-border soft-card p-5 flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-display font-bold text-sm text-brand-slate flex items-center gap-2">
-                <i data-lucide="check-square" class="w-4 h-4 text-brand-teal"></i>
+                <i data-lucide="check-square" class="w-4 h-4 text-brand-rose"></i>
                 Chiến dịch & Mốc sắp tới
               </h3>
               <span class="text-[11px] font-medium text-brand-muted">Ghi chú nhanh</span>
@@ -269,21 +304,21 @@
               <!-- Populated by JS -->
             </div>
             <form onsubmit="addReminder(event)" class="flex gap-2">
-              <input id="new-reminder-input" type="text" placeholder="Thêm ghi chú công việc..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
-              <button type="submit" class="px-3.5 py-2.5 bg-brand-tealLight hover:bg-brand-teal hover:text-white text-brand-teal text-xs font-semibold rounded-xl transition-colors">
+              <input id="new-reminder-input" type="text" placeholder="Thêm ghi chú công việc..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+              <button type="submit" class="px-3.5 py-2.5 bg-brand-roseLight hover:bg-brand-rose hover:text-white text-brand-rose text-xs font-semibold rounded-xl transition-colors">
                 Thêm
               </button>
             </form>
           </div>
 
           <!-- Recent Saved Library Items -->
-          <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+          <div class="bg-white rounded-3xl border border-brand-border soft-card p-5 flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-display font-bold text-sm text-brand-slate flex items-center gap-2">
-                <i data-lucide="history" class="w-4 h-4 text-brand-gold"></i>
+                <i data-lucide="history" class="w-4 h-4 text-brand-lilac"></i>
                 Vừa tạo gần đây
               </h3>
-              <button onclick="switchTab('library')" class="text-xs font-semibold text-brand-teal hover:underline">Xem tất cả</button>
+              <button onclick="switchTab('library')" class="text-xs font-semibold text-brand-rose hover:underline">Xem tất cả</button>
             </div>
             <div id="dashboard-recent-list" class="space-y-2.5 flex-1">
               <!-- Populated by JS -->
@@ -301,7 +336,7 @@
             <h2 class="font-display text-xl font-bold text-brand-slate">Lên khung Sự kiện & Chiến dịch</h2>
             <p class="text-xs text-brand-muted mt-0.5">Nhập thông tin cốt lõi để tạo ngay đề cương hoàn chỉnh, sẵn sàng giao việc cho team Marketing.</p>
           </div>
-          <button onclick="fillEventExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+          <button onclick="fillEventExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-3.5 py-2 rounded-xl transition-colors">
             <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
             Điền dữ liệu mẫu ngành Camera
           </button>
@@ -309,15 +344,15 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left Form -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-brand-border p-5 space-y-4">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tên sự kiện / chiến dịch</label>
-              <input id="ev-name" type="text" placeholder="VD: Hội thảo Giải pháp Camera AI & Tri ân Đại lý Q1" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <input id="ev-name" type="text" placeholder="VD: Hội thảo Giải pháp Camera AI & Tri ân Đại lý Q1" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Mục tiêu trọng tâm</label>
-              <select id="ev-goal" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <select id="ev-goal" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
                 <option value="Ra mắt dòng camera mới">Ra mắt dòng camera mới</option>
                 <option value="Tri ân đại lý miền Nam">Tri ân đại lý miền Nam</option>
                 <option value="Hội thảo giải pháp AI/B2B">Hội thảo giải pháp AI/B2B</option>
@@ -327,7 +362,7 @@
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Nhóm khách hàng mục tiêu</label>
-              <select id="ev-audience" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <select id="ev-audience" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
                 <option value="Đại lý & Nhà thầu SI">Đại lý & Nhà thầu SI</option>
                 <option value="Doanh nghiệp / Nhà xưởng">Doanh nghiệp / Nhà xưởng</option>
                 <option value="Hộ gia đình & Cửa hàng">Hộ gia đình & Cửa hàng</option>
@@ -336,40 +371,40 @@
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Thời gian & Địa điểm dự kiến</label>
-              <input id="ev-timeplace" type="text" placeholder="VD: 15/01/2027 — TP.HCM (Trung tâm Hội nghị)" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <input id="ev-timeplace" type="text" placeholder="VD: 15/01/2027 — TP.HCM (Trung tâm Hội nghị)" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ngân sách dự kiến</label>
-              <input id="ev-budget" type="text" placeholder="VD: 150.000.000 VNĐ" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <input id="ev-budget" type="text" placeholder="VD: 150.000.000 VNĐ" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
             </div>
 
-            <button onclick="generateEventPlan()" id="btn-gen-event" class="w-full mt-2 bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+            <button onclick="generateEventPlan()" id="btn-gen-event" class="w-full mt-2 bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span>Tạo khung kế hoạch</span>
             </button>
           </div>
 
           <!-- Right Output -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-brand-border flex flex-col min-h-[460px]">
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[460px]">
             <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <i data-lucide="file-text" class="w-4 h-4 text-brand-teal"></i>
+                <i data-lucide="file-text" class="w-4 h-4 text-brand-rose"></i>
                 <span class="text-sm font-semibold text-brand-slate">Đề xuất khung kế hoạch</span>
               </div>
               <div id="ev-actions" class="hidden items-center gap-2">
-                <button onclick="copyContent('ev-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                <button onclick="copyContent('ev-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy toàn bộ
                 </button>
-                <button onclick="saveEventToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-gold hover:bg-amber-600 px-3 py-1.5 rounded-lg transition-colors">
+                <button onclick="saveEventToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors">
                   <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu vào thư viện
                 </button>
               </div>
             </div>
             <div id="ev-output" class="p-6 flex-1 text-sm text-brand-slate leading-relaxed overflow-y-auto">
               <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
-                <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-brand-border flex items-center justify-center mb-3">
-                  <i data-lucide="layout-list" class="w-6 h-6 text-slate-400"></i>
+                <div class="w-14 h-14 rounded-2xl bg-brand-blush border border-brand-border flex items-center justify-center mb-3">
+                  <i data-lucide="layout-list" class="w-6 h-6 text-brand-rose/40"></i>
                 </div>
                 <p class="font-medium text-brand-slate text-sm">Chưa có khung kế hoạch</p>
                 <p class="text-xs mt-1 max-w-xs">Hãy điền thông tin bên trái hoặc nhấn <strong>"Điền dữ liệu mẫu ngành Camera"</strong> rồi bấm tạo.</p>
@@ -389,7 +424,7 @@
             <h2 class="font-display text-xl font-bold text-brand-slate">Biên tập bản nháp của team</h2>
             <p class="text-xs text-brand-muted mt-0.5">Chuẩn hóa nội dung thô từ nhân sự sang văn phong sắc bén, kèm góp ý cụ thể để bạn phản hồi lại team.</p>
           </div>
-          <button onclick="fillEditorExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+          <button onclick="fillEditorExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-3.5 py-2 rounded-xl transition-colors">
             <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
             Dùng thử bản nháp mẫu
           </button>
@@ -397,23 +432,23 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left Input -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-brand-border p-5 space-y-4">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Dán bản nháp thô từ team</label>
-              <textarea id="ed-input" rows="8" placeholder="Dán bài PR, caption fanpage, nội dung giới thiệu camera hoặc thông báo từ nhân sự vào đây..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10 leading-relaxed resize-y"></textarea>
+              <textarea id="ed-input" rows="8" placeholder="Dán bài PR, caption fanpage, nội dung giới thiệu camera hoặc thông báo từ nhân sự vào đây..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-2">Chọn chế độ biên tập</label>
               <div class="flex flex-wrap gap-2" id="ed-modes">
-                <button type="button" onclick="selectEditorMode(this, 'Làm sắc nét hơn')" class="mode-pill active text-xs font-semibold px-3 py-2 rounded-xl border border-brand-teal bg-brand-teal text-white transition-all">Làm sắc nét hơn</button>
-                <button type="button" onclick="selectEditorMode(this, 'Rút gọn cho Sếp/Đối tác')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-teal/50 transition-all">Rút gọn cho Sếp/Đối tác</button>
-                <button type="button" onclick="selectEditorMode(this, 'Giọng chuyên nghiệp B2B')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-teal/50 transition-all">Giọng chuyên nghiệp B2B</button>
-                <button type="button" onclick="selectEditorMode(this, 'Quy đổi kỹ thuật sang lợi ích')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-teal/50 transition-all">Quy đổi kỹ thuật sang lợi ích</button>
+                <button type="button" onclick="selectEditorMode(this, 'Làm sắc nét hơn')" class="mode-pill active text-xs font-semibold px-3 py-2 rounded-xl border border-brand-rose bg-brand-rose text-white transition-all">Làm sắc nét hơn</button>
+                <button type="button" onclick="selectEditorMode(this, 'Rút gọn cho Sếp/Đối tác')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-rose/50 transition-all">Rút gọn cho Sếp/Đối tác</button>
+                <button type="button" onclick="selectEditorMode(this, 'Giọng chuyên nghiệp B2B')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-rose/50 transition-all">Giọng chuyên nghiệp B2B</button>
+                <button type="button" onclick="selectEditorMode(this, 'Quy đổi kỹ thuật sang lợi ích')" class="mode-pill text-xs font-medium px-3 py-2 rounded-xl border border-brand-border bg-white text-brand-slate hover:border-brand-rose/50 transition-all">Quy đổi kỹ thuật sang lợi ích</button>
               </div>
             </div>
 
-            <button onclick="generateEditedDraft()" id="btn-gen-editor" class="w-full bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+            <button onclick="generateEditedDraft()" id="btn-gen-editor" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
               <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
               <span>Biên tập & Góp ý ngay</span>
             </button>
@@ -422,24 +457,24 @@
           <!-- Right Output (2 Cards) -->
           <div class="lg:col-span-7 space-y-4">
             <!-- Card 1: Polished Draft -->
-            <div class="bg-white rounded-2xl border border-brand-border flex flex-col">
+            <div class="bg-white rounded-3xl border border-brand-border soft-card flex flex-col">
               <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-teal"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-rose"></i>
                   <span class="text-sm font-semibold text-brand-slate">Bản đã biên tập hoàn chỉnh</span>
                 </div>
                 <div id="ed-actions" class="hidden items-center gap-2">
-                  <button onclick="copyContent('ed-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                  <button onclick="copyContent('ed-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy bản biên tập
                   </button>
-                  <button onclick="saveEditorToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-gold hover:bg-amber-600 px-3 py-1.5 rounded-lg transition-colors">
+                  <button onclick="saveEditorToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors">
                     <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu vào thư viện
                   </button>
                 </div>
               </div>
               <div id="ed-output" class="p-6 text-sm text-brand-slate leading-relaxed min-h-[220px]">
                 <div class="flex flex-col items-center justify-center text-center py-10 text-brand-muted">
-                  <i data-lucide="pen-line" class="w-6 h-6 text-slate-300 mb-2"></i>
+                  <i data-lucide="pen-line" class="w-6 h-6 text-brand-rose/40 mb-2"></i>
                   <p class="text-xs">Kết quả biên tập sẽ hiển thị tại đây.</p>
                 </div>
               </div>
@@ -447,13 +482,13 @@
             </div>
 
             <!-- Card 2: Feedback Notes for Team -->
-            <div class="bg-brand-goldLight/50 rounded-2xl border border-brand-gold/30 p-5">
-              <h4 class="font-display font-bold text-sm text-amber-900 flex items-center gap-2 mb-3">
-                <i data-lucide="message-square-quote" class="w-4 h-4 text-brand-gold"></i>
+            <div class="bg-brand-lilacLight/50 rounded-2xl border border-brand-lilac/30 p-5">
+              <h4 class="font-display font-bold text-sm text-brand-lilacDark flex items-center gap-2 mb-3">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-brand-lilac"></i>
                 3 điểm đã cải thiện / Gợi ý phản hồi cho team
               </h4>
-              <div id="ed-feedback" class="text-xs text-amber-950/85 space-y-2 leading-relaxed">
-                <p class="italic text-amber-900/60">Sau khi biên tập, hệ thống sẽ tóm tắt 3 nhận xét ngắn gọn để bạn copy gửi lại nhân sự.</p>
+              <div id="ed-feedback" class="text-xs text-brand-slate/85 space-y-2 leading-relaxed">
+                <p class="italic text-brand-lilacDark/60">Sau khi biên tập, hệ thống sẽ tóm tắt 3 nhận xét ngắn gọn để bạn copy gửi lại nhân sự.</p>
               </div>
             </div>
           </div>
@@ -471,10 +506,10 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left Form -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-brand-border p-5 space-y-4">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Loại tài liệu</label>
-              <select id="pt-type" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <select id="pt-type" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
                 <option value="Thư mời sự kiện">Thư mời sự kiện</option>
                 <option value="Thư ngỏ hợp tác">Thư ngỏ hợp tác</option>
                 <option value="Thông báo sản phẩm mới">Thông báo sản phẩm mới</option>
@@ -483,31 +518,31 @@
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tên đối tác / Nhóm đại lý</label>
-              <input id="pt-name" type="text" placeholder="VD: Quý Đại lý & Nhà thầu SI khu vực TP.HCM" value="Quý Đại lý & Nhà thầu SI khu vực Miền Nam" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <input id="pt-name" type="text" placeholder="VD: Quý Đại lý & Nhà thầu SI khu vực TP.HCM" value="Quý Đại lý & Nhà thầu SI khu vực Miền Nam" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ngày giờ & Địa điểm</label>
-              <input id="pt-time" type="text" placeholder="VD: 08:30, Thứ Sáu ngày 22/01/2027 tại White Palace" value="08:30, Thứ Sáu ngày 22/01/2027 tại Trung tâm Hội nghị TP.HCM" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">
+              <input id="pt-time" type="text" placeholder="VD: 08:30, Thứ Sáu ngày 22/01/2027 tại White Palace" value="08:30, Thứ Sáu ngày 22/01/2027 tại Trung tâm Hội nghị TP.HCM" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Điểm nhấn chính / Ưu đãi</label>
-              <textarea id="pt-highlight" rows="3" placeholder="VD: Trải nghiệm trực tiếp dòng camera AI mới nhất, công bố chính sách chiết khấu Quý 1 và quà tặng đặc biệt..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/10">Trải nghiệm trực tiếp giải pháp Camera AI giám sát an ninh mới nhất, công bố chính sách đồng hành đại lý Q1/2027 và chương trình bốc thăm trúng thưởng.</textarea>
+              <textarea id="pt-highlight" rows="3" placeholder="VD: Trải nghiệm trực tiếp dòng camera AI mới nhất, công bố chính sách chiết khấu Quý 1 và quà tặng đặc biệt..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">Trải nghiệm trực tiếp giải pháp Camera AI giám sát an ninh mới nhất, công bố chính sách đồng hành đại lý Q1/2027 và chương trình bốc thăm trúng thưởng.</textarea>
             </div>
 
-            <button onclick="generatePartnerTemplates()" class="w-full bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+            <button onclick="generatePartnerTemplates()" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span>Tạo 2 phiên bản gửi ngay</span>
             </button>
           </div>
 
           <!-- Right Tabbed Output -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-brand-border flex flex-col min-h-[440px]">
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[440px]">
             <div class="px-5 pt-4 border-b border-brand-border/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3">
               <!-- Tabs -->
-              <div class="inline-flex bg-slate-100 p-1 rounded-xl">
-                <button onclick="switchPartnerTab('email')" id="pt-tab-email" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all">
+              <div class="inline-flex bg-brand-roseLight p-1 rounded-xl">
+                <button onclick="switchPartnerTab('email')" id="pt-tab-email" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all">
                   Email / In ấn trang trọng
                 </button>
                 <button onclick="switchPartnerTab('zalo')" id="pt-tab-zalo" class="text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all">
@@ -515,10 +550,10 @@
                 </button>
               </div>
               <div class="flex items-center gap-2">
-                <button onclick="copyPartnerActive()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                <button onclick="copyPartnerActive()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy bản đang xem
                 </button>
-                <button onclick="savePartnerToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-gold hover:bg-amber-600 px-3 py-1.5 rounded-lg transition-colors">
+                <button onclick="savePartnerToLibrary()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors">
                   <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu vào thư viện
                 </button>
               </div>
@@ -526,8 +561,339 @@
 
             <div class="p-6 flex-1">
               <div id="pt-output-email" class="text-sm text-brand-slate leading-relaxed whitespace-pre-line"></div>
-              <div id="pt-output-zalo" class="hidden text-sm text-brand-slate leading-relaxed whitespace-pre-line bg-sky-50/60 border border-sky-100 rounded-xl p-5"></div>
+              <div id="pt-output-zalo" class="hidden text-sm text-brand-slate leading-relaxed whitespace-pre-line bg-brand-lilacLight/60 border border-brand-lilac/20 rounded-xl p-5"></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW: PHẢN BIỆN ĐỀ XUẤT / BÁO GIÁ      -->
+      <!-- ===================================== -->
+      <section id="view-review" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Phản biện đề xuất & báo giá</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Dán proposal, báo giá hay kế hoạch truyền thông từ team, agency hoặc đơn vị thi công. Trợ lý phản biện đọc giúp chị trước buổi họp duyệt.</p>
+          </div>
+          <button onclick="fillReviewExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Dùng thử báo giá mẫu
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Loại tài liệu</label>
+                <select id="rv-type" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+                  <option>Báo giá sự kiện / thi công</option>
+                  <option>Proposal của agency</option>
+                  <option>Kế hoạch truyền thông</option>
+                  <option>Đề xuất của team nội bộ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ngân sách trần đã duyệt</label>
+                <input id="rv-budget" type="text" placeholder="VD: 350tr (không bắt buộc)" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Dán nội dung đề xuất / báo giá</label>
+              <textarea id="rv-input" rows="13" placeholder="Dán nguyên văn nội dung, mỗi hạng mục chi phí một dòng là tốt nhất (VD: Sân khấu, LED: 65.000.000đ)..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+            </div>
+            <button onclick="generateReview()" id="btn-gen-review" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="scan-search" class="w-4 h-4"></i><span>Phản biện ngay</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[460px]">
+            <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-4 h-4 text-brand-rose"></i>
+                <span class="text-sm font-semibold text-brand-slate">Ghi chú phản biện cho buổi duyệt</span>
+              </div>
+              <div id="rv-actions" class="hidden items-center gap-2">
+                <button onclick="copyContent('rv-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy</button>
+                <button onclick="saveModuleToLibrary('rv')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu</button>
+              </div>
+            </div>
+            <div id="rv-output" class="p-6 flex-1 text-sm text-brand-slate leading-relaxed">
+              <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
+                <div class="w-14 h-14 rounded-2xl bg-brand-blush border border-brand-border flex items-center justify-center mb-3"><i data-lucide="file-search" class="w-6 h-6 text-brand-rose/50"></i></div>
+                <p class="font-medium text-brand-slate text-sm">Chưa có tài liệu để phản biện</p>
+                <p class="text-xs mt-1 max-w-xs">Dán nội dung bên trái hoặc bấm <strong>"Dùng thử báo giá mẫu"</strong>.</p>
+              </div>
+            </div>
+            <textarea id="rv-output-raw" class="hidden"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW: BÁO CÁO BAN GIÁM ĐỐC              -->
+      <!-- ===================================== -->
+      <section id="view-report" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Executive Summary gửi Ban Giám đốc</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Dán số liệu thô từ các kênh, mỗi chỉ số một dòng theo dạng <em>Tên chỉ số: thực đạt / KPI</em>. Trợ lý tự tính % đạt và viết thành nhận định.</p>
+          </div>
+          <button onclick="fillReportExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Dùng thử số liệu mẫu
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Loại báo cáo</label>
+                <select id="rp-type" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+                  <option value="tháng">Báo cáo tháng</option>
+                  <option value="quý">Báo cáo quý</option>
+                  <option value="sự kiện">Sau sự kiện</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Kỳ / Tên sự kiện</label>
+                <input id="rp-period" type="text" placeholder="VD: Tháng 11/2026" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Số liệu thô & ghi chú</label>
+              <textarea id="rp-input" rows="12" placeholder="Lead mới: 286 / KPI 350&#10;Reach fanpage: 412.000 (KPI 300.000)&#10;Chi phí quảng cáo: 78tr / ngân sách 90tr&#10;Ghi chú: team thiếu 1 bạn content..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+            </div>
+            <button onclick="generateReport()" id="btn-gen-report" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="presentation" class="w-4 h-4"></i><span>Viết Executive Summary</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[460px]">
+            <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="file-bar-chart" class="w-4 h-4 text-brand-rose"></i>
+                <span class="text-sm font-semibold text-brand-slate">Executive Summary</span>
+              </div>
+              <div id="rp-actions" class="hidden items-center gap-2">
+                <button onclick="copyContent('rp-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy gửi BGĐ</button>
+                <button onclick="saveModuleToLibrary('rp')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu</button>
+              </div>
+            </div>
+            <div id="rp-output" class="p-6 flex-1 text-sm text-brand-slate leading-relaxed">
+              <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
+                <div class="w-14 h-14 rounded-2xl bg-brand-blush border border-brand-border flex items-center justify-center mb-3"><i data-lucide="bar-chart-3" class="w-6 h-6 text-brand-rose/50"></i></div>
+                <p class="font-medium text-brand-slate text-sm">Chưa có số liệu</p>
+                <p class="text-xs mt-1 max-w-xs">Dán gạch đầu dòng hoặc bảng số liệu, hoặc bấm <strong>"Dùng thử số liệu mẫu"</strong>.</p>
+              </div>
+            </div>
+            <textarea id="rp-output-raw" class="hidden"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW: LỊCH NỘI DUNG & KỊCH BẢN          -->
+      <!-- ===================================== -->
+      <section id="view-content" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Lịch nội dung & Kịch bản</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Lên Content Calendar cả tháng chia đều 4 tuyến bài, hoặc soạn nhanh kịch bản video, MC và lời phát biểu lãnh đạo.</p>
+          </div>
+          <div class="inline-flex bg-brand-petal/70 p-1 rounded-xl self-start">
+            <button onclick="switchContentSubTab('calendar')" id="ct-sub-calendar" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all">Content Calendar</button>
+            <button onclick="switchContentSubTab('script')" id="ct-sub-script" class="text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all">Kịch bản Video / MC / Phát biểu</button>
+          </div>
+        </div>
+
+        <!-- Sub: Calendar -->
+        <div id="ct-panel-calendar" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tháng</label>
+                <input id="ct-month" type="month" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tần suất</label>
+                <select id="ct-freq" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+                  <option value="2">2 bài / tuần</option>
+                  <option value="3" selected>3 bài / tuần</option>
+                  <option value="4">4 bài / tuần</option>
+                  <option value="5">5 bài / tuần</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Chủ đề trọng tâm của tháng</label>
+              <input id="ct-focus" type="text" value="Camera AI cho nhà xưởng mùa cao điểm cuối năm" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-2">Kênh đăng</label>
+              <div class="grid grid-cols-2 gap-2 text-xs" id="ct-channels">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-border cursor-pointer"><input type="checkbox" value="Fanpage" checked class="accent-brand-rose"> Fanpage</label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-border cursor-pointer"><input type="checkbox" value="TikTok / Reels" checked class="accent-brand-rose"> TikTok / Reels</label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-border cursor-pointer"><input type="checkbox" value="Zalo OA" checked class="accent-brand-rose"> Zalo OA</label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-border cursor-pointer"><input type="checkbox" value="Website / LinkedIn" class="accent-brand-rose"> Website / LinkedIn</label>
+              </div>
+            </div>
+            <button onclick="generateCalendar()" id="btn-gen-calendar" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="calendar-heart" class="w-4 h-4"></i><span>Lập lịch nội dung</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[460px]">
+            <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="calendar-days" class="w-4 h-4 text-brand-rose"></i>
+                <span class="text-sm font-semibold text-brand-slate">Content Calendar</span>
+              </div>
+              <div id="ct-actions" class="hidden items-center gap-2">
+                <button onclick="copyContent('ct-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors" title="Dán thẳng vào Google Sheets / Excel"><i data-lucide="sheet" class="w-3.5 h-3.5"></i> Copy sang Sheets</button>
+                <button onclick="saveModuleToLibrary('ct')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu</button>
+              </div>
+            </div>
+            <div id="ct-output" class="p-5 flex-1 text-sm text-brand-slate leading-relaxed overflow-x-auto">
+              <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
+                <div class="w-14 h-14 rounded-2xl bg-brand-blush border border-brand-border flex items-center justify-center mb-3"><i data-lucide="calendar-heart" class="w-6 h-6 text-brand-rose/50"></i></div>
+                <p class="font-medium text-brand-slate text-sm">Chưa có lịch nội dung</p>
+                <p class="text-xs mt-1 max-w-xs">Chọn tháng, tần suất, kênh đăng rồi bấm <strong>"Lập lịch nội dung"</strong>.</p>
+              </div>
+            </div>
+            <textarea id="ct-output-raw" class="hidden"></textarea>
+          </div>
+        </div>
+
+        <!-- Sub: Script -->
+        <div id="ct-panel-script" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Loại kịch bản</label>
+              <select id="sc-type" onchange="onScriptTypeChange()" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+                <option value="review">Video ngắn review camera (TikTok / Reels / Shorts)</option>
+                <option value="install">Video hướng dẫn lắp đặt</option>
+                <option value="mc">Kịch bản MC lễ khai trương / sự kiện</option>
+                <option value="speech">Lời phát biểu lãnh đạo tại hội nghị khách hàng</option>
+              </select>
+            </div>
+            <div>
+              <label id="sc-subject-label" class="block text-xs font-semibold text-brand-slate mb-1.5">Sản phẩm</label>
+              <input id="sc-subject" type="text" value="Camera AI ColorVu 4MP ngoài trời" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Thời lượng</label>
+                <select id="sc-duration" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10"></select>
+              </div>
+              <div>
+                <label id="sc-speaker-label" class="block text-xs font-semibold text-brand-slate mb-1.5">Người dẫn / Nhân vật</label>
+                <input id="sc-speaker" type="text" value="Kỹ thuật viên DSS" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Điểm nhấn cần nói (mỗi dòng một ý)</label>
+              <textarea id="sc-points" rows="4" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed">Ban đêm vẫn có màu, không cần đèn hồng ngoại
+AI phân biệt người và xe, giảm báo động giả
+Chống nước IP67, bền nắng mưa miền Nam</textarea>
+            </div>
+            <button onclick="generateScript()" id="btn-gen-script" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i><span>Soạn kịch bản</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[460px]">
+            <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="film" class="w-4 h-4 text-brand-rose"></i>
+                <span class="text-sm font-semibold text-brand-slate">Kịch bản</span>
+              </div>
+              <div id="sc-actions" class="hidden items-center gap-2">
+                <button onclick="copyContent('sc-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy</button>
+                <button onclick="saveModuleToLibrary('sc')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu</button>
+              </div>
+            </div>
+            <div id="sc-output" class="p-6 flex-1 text-sm text-brand-slate leading-relaxed">
+              <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
+                <div class="w-14 h-14 rounded-2xl bg-brand-blush border border-brand-border flex items-center justify-center mb-3"><i data-lucide="clapperboard" class="w-6 h-6 text-brand-rose/50"></i></div>
+                <p class="font-medium text-brand-slate text-sm">Chưa có kịch bản</p>
+                <p class="text-xs mt-1 max-w-xs">Chọn loại kịch bản, điền điểm nhấn rồi bấm <strong>"Soạn kịch bản"</strong>.</p>
+              </div>
+            </div>
+            <textarea id="sc-output-raw" class="hidden"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW: GIAO VIỆC CHO TEAM               -->
+      <!-- ===================================== -->
+      <section id="view-brief" class="hidden fade-in space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Giao việc cho team</h2>
+            <p class="text-xs text-brand-muted mt-0.5">Gõ vài ý cụt ngủn, mỗi dòng một ý. Dòng nào có dạng <em>Tên: việc</em> sẽ thành đầu việc của bạn đó. Kết quả dán thẳng vào nhóm Zalo.</p>
+          </div>
+          <button onclick="fillBriefExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-3.5 py-2 rounded-xl transition-colors">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Dùng thử ghi chú mẫu
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-brand-border soft-card p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tên việc / dự án</label>
+              <input id="bf-project" type="text" placeholder="VD: Hội thảo Camera AI Cần Thơ" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ý tưởng trong đầu (gõ cụt cũng được)</label>
+              <textarea id="bf-notes" rows="9" placeholder="mục tiêu 120 đại lý&#10;Linh: thiết kế thư mời, xong t6&#10;Nam: gọi mời đại lý..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Deadline chung</label>
+                <input id="bf-deadline" type="date" class="w-full text-sm px-2.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Xưng hô</label>
+                <select id="bf-pronoun" class="w-full text-sm px-2.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+                  <option value="chị">Chị</option>
+                  <option value="anh">Anh</option>
+                  <option value="mình">Mình</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-brand-slate mb-1.5">Giọng</label>
+                <select id="bf-tone" class="w-full text-sm px-2.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10">
+                  <option value="warm">Ấm áp</option>
+                  <option value="firm">Dứt khoát</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="generateBrief()" id="btn-gen-brief" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="send-horizontal" class="w-4 h-4"></i><span>Viết brief giao việc</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border soft-card flex flex-col min-h-[460px]">
+            <div class="px-5 py-3.5 border-b border-brand-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="messages-square" class="w-4 h-4 text-brand-rose"></i>
+                <span class="text-sm font-semibold text-brand-slate">Brief sẵn sàng dán vào nhóm chat</span>
+              </div>
+              <div id="bf-actions" class="hidden items-center gap-2">
+                <button onclick="copyContent('bf-output-raw')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-slate bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy dán Zalo</button>
+                <button onclick="saveModuleToLibrary('bf')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-lilac hover:bg-brand-lilacDark px-3 py-1.5 rounded-lg transition-colors"><i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu</button>
+              </div>
+            </div>
+            <div id="bf-output" class="p-6 flex-1 text-sm text-brand-slate leading-relaxed">
+              <div class="h-full flex flex-col items-center justify-center text-center py-16 text-brand-muted">
+                <div class="w-14 h-14 rounded-2xl bg-brand-blush border border-brand-border flex items-center justify-center mb-3"><i data-lucide="message-circle-heart" class="w-6 h-6 text-brand-rose/50"></i></div>
+                <p class="font-medium text-brand-slate text-sm">Chưa có brief</p>
+                <p class="text-xs mt-1 max-w-xs">Gõ vài ý bên trái hoặc bấm <strong>"Dùng thử ghi chú mẫu"</strong>.</p>
+              </div>
+            </div>
+            <textarea id="bf-output-raw" class="hidden"></textarea>
           </div>
         </div>
       </section>
@@ -541,49 +907,49 @@
             <h2 class="font-display text-xl font-bold text-brand-slate">Kho tri thức DSS Miền Nam & Thư viện đã lưu</h2>
             <p class="text-xs text-brand-muted mt-0.5">Lưu trữ thông tin nền để Claude luôn viết đúng giọng thương hiệu, cùng toàn bộ tài liệu bạn đã lưu.</p>
           </div>
-          <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start">
-            <button onclick="switchLibrarySubTab('kb')" id="lib-sub-kb" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all">Hồ sơ DSS Miền Nam</button>
+          <div class="inline-flex bg-brand-petal/70 p-1 rounded-xl self-start">
+            <button onclick="switchLibrarySubTab('kb')" id="lib-sub-kb" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all">Hồ sơ DSS Miền Nam</button>
             <button onclick="switchLibrarySubTab('saved')" id="lib-sub-saved" class="text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all">Thư viện đã lưu (<span id="lib-saved-count">0</span>)</button>
           </div>
         </div>
 
         <!-- Sub-tab 1: Knowledge Base -->
         <div id="lib-panel-kb" class="space-y-4">
-          <div class="bg-brand-tealLight/70 border border-brand-teal/20 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-brand-tealDark">
-            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-brand-teal"></i>
-            <p>Trong phiên bản kết nối thực tế, <strong>Claude API</strong> sẽ tự động đính kèm 3 khối dữ liệu nền này ở hậu trường mỗi khi bạn dùng 3 công cụ—bạn không bao giờ cần gõ lại thông tin công ty.</p>
+          <div class="bg-brand-roseLight/70 border border-brand-rose/20 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-brand-roseDark">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-brand-rose"></i>
+            <p>Trong phiên bản kết nối thực tế, <strong>Claude API</strong> sẽ tự động đính kèm 3 khối dữ liệu nền này ở hậu trường mỗi khi chị dùng bất kỳ công cụ nào—bạn không bao giờ cần gõ lại thông tin công ty.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+            <div class="bg-white rounded-3xl border border-brand-border soft-card p-5 flex flex-col">
               <div class="flex items-center gap-2 mb-3">
-                <span class="w-8 h-8 rounded-lg bg-brand-tealLight text-brand-teal flex items-center justify-center"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+                <span class="w-8 h-8 rounded-lg bg-brand-roseLight text-brand-rose flex items-center justify-center"><i data-lucide="building-2" class="w-4 h-4"></i></span>
                 <h3 class="font-display font-bold text-sm text-brand-slate">Giới thiệu công ty</h3>
               </div>
-              <textarea id="kb-company" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-teal flex-1">DSS Miền Nam là đơn vị uy tín chuyên cung cấp, phân phối thiết bị camera giám sát, thiết bị an ninh và giải pháp hình ảnh thông minh tại khu vực miền Nam. Đồng hành cùng mạng lưới đại lý, nhà thầu tích hợp hệ thống (SI) và khách hàng doanh nghiệp.</textarea>
+              <textarea id="kb-company" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-rose flex-1">DSS Miền Nam là đơn vị uy tín chuyên cung cấp, phân phối thiết bị camera giám sát, thiết bị an ninh và giải pháp hình ảnh thông minh tại khu vực miền Nam. Đồng hành cùng mạng lưới đại lý, nhà thầu tích hợp hệ thống (SI) và khách hàng doanh nghiệp.</textarea>
             </div>
 
-            <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+            <div class="bg-white rounded-3xl border border-brand-border soft-card p-5 flex flex-col">
               <div class="flex items-center gap-2 mb-3">
-                <span class="w-8 h-8 rounded-lg bg-brand-goldLight text-amber-700 flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                <span class="w-8 h-8 rounded-lg bg-brand-lilacLight text-brand-lilacDark flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
                 <h3 class="font-display font-bold text-sm text-brand-slate">Giọng văn thương hiệu</h3>
               </div>
-              <textarea id="kb-tone" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-teal flex-1">Chuyên nghiệp, tin cậy, sắc sảo và thực tế. Hạn chế sáo rỗng hay phóng đại quá mức. Luôn chuyển hóa thông số kỹ thuật phức tạp thành lợi ích vận hành rõ ràng cho từng nhóm khách hàng (Đại lý / Doanh nghiệp / Hộ gia đình).</textarea>
+              <textarea id="kb-tone" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-rose flex-1">Chuyên nghiệp, tin cậy, sắc sảo và thực tế. Hạn chế sáo rỗng hay phóng đại quá mức. Luôn chuyển hóa thông số kỹ thuật phức tạp thành lợi ích vận hành rõ ràng cho từng nhóm khách hàng (Đại lý / Doanh nghiệp / Hộ gia đình).</textarea>
             </div>
 
-            <div class="bg-white rounded-2xl border border-brand-border p-5 flex flex-col">
+            <div class="bg-white rounded-3xl border border-brand-border soft-card p-5 flex flex-col">
               <div class="flex items-center gap-2 mb-3">
-                <span class="w-8 h-8 rounded-lg bg-slate-100 text-brand-slate flex items-center justify-center"><i data-lucide="cctv" class="w-4 h-4"></i></span>
+                <span class="w-8 h-8 rounded-lg bg-brand-roseLight text-brand-slate flex items-center justify-center"><i data-lucide="cctv" class="w-4 h-4"></i></span>
                 <h3 class="font-display font-bold text-sm text-brand-slate">Dòng sản phẩm chủ lực</h3>
               </div>
-              <textarea id="kb-products" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-teal flex-1">- Camera AI nhận diện người/phương tiện thông minh
+              <textarea id="kb-products" rows="6" onchange="saveKnowledgeBase()" class="w-full text-xs text-brand-slate leading-relaxed border border-brand-border rounded-xl p-3 focus:outline-none focus:border-brand-rose flex-1">- Camera AI nhận diện người/phương tiện thông minh
 - Camera giám sát có màu ban đêm (ColorVu/Starlight)
 - Đầu ghi hình NVR, lưu trữ chuyên dụng & phần mềm quản lý tập trung (VMS)
 - Giải pháp an ninh nhà xưởng, chuỗi cửa hàng & khu dân cư</textarea>
             </div>
           </div>
           <div class="flex justify-end">
-            <button onclick="saveKnowledgeBase(true)" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-brand-teal hover:bg-brand-tealDark text-white px-4 py-2.5 rounded-xl transition-colors">
+            <button onclick="saveKnowledgeBase(true)" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-2.5 rounded-xl transition-colors">
               <i data-lucide="save" class="w-3.5 h-3.5"></i> Lưu cập nhật hồ sơ
             </button>
           </div>
@@ -602,39 +968,28 @@
     <!-- Subtle Executive Dedication Footer -->
     <footer class="mt-auto px-6 py-5 border-t border-brand-border/60 text-center">
       <p class="text-xs text-brand-muted">
-        Dành riêng cho <span class="font-semibold text-brand-teal">Giám đốc Marketing</span> — Người luôn giữ lửa cho DSS Miền Nam
+        Dành riêng cho <span class="font-semibold text-brand-rose">Giám đốc Marketing</span>, người luôn giữ lửa cho DSS Miền Nam <span class="text-brand-rose">♡</span>
       </p>
     </footer>
   </main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-brand-border z-30 flex items-center justify-around px-1 py-2">
-    <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="mobile-nav-item active flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
-      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Tổng quan</span>
-    </button>
-    <button onclick="switchTab('event')" id="mnav-event" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
-      <i data-lucide="calendar-range" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Sự kiện</span>
-    </button>
-    <button onclick="switchTab('editor')" id="mnav-editor" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
-      <i data-lucide="sparkles" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Biên tập</span>
-    </button>
-    <button onclick="switchTab('partner')" id="mnav-partner" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
-      <i data-lucide="mail-open" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Đại lý</span>
-    </button>
-    <button onclick="switchTab('library')" id="mnav-library" class="mobile-nav-item flex flex-col items-center gap-1 px-2 py-1 text-brand-muted">
-      <i data-lucide="book-marked" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Đã lưu</span>
-    </button>
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-brand-border z-30 flex items-center gap-1 px-2 py-2 overflow-x-auto no-scrollbar">
+    <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="mobile-nav-item active shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="flower-2" class="w-5 h-5"></i><span class="text-[10px] font-medium">Tổng quan</span></button>
+    <button onclick="switchTab('review')" id="mnav-review" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="scan-search" class="w-5 h-5"></i><span class="text-[10px] font-medium">Phản biện</span></button>
+    <button onclick="switchTab('report')" id="mnav-report" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="presentation" class="w-5 h-5"></i><span class="text-[10px] font-medium">Báo cáo</span></button>
+    <button onclick="switchTab('brief')" id="mnav-brief" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="send-horizontal" class="w-5 h-5"></i><span class="text-[10px] font-medium">Giao việc</span></button>
+    <button onclick="switchTab('content')" id="mnav-content" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="clapperboard" class="w-5 h-5"></i><span class="text-[10px] font-medium">Nội dung</span></button>
+    <button onclick="switchTab('event')" id="mnav-event" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="calendar-range" class="w-5 h-5"></i><span class="text-[10px] font-medium">Sự kiện</span></button>
+    <button onclick="switchTab('editor')" id="mnav-editor" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-medium">Biên tập</span></button>
+    <button onclick="switchTab('partner')" id="mnav-partner" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="mail-open" class="w-5 h-5"></i><span class="text-[10px] font-medium">Đại lý</span></button>
+    <button onclick="switchTab('library')" id="mnav-library" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="book-heart" class="w-5 h-5"></i><span class="text-[10px] font-medium">Đã lưu</span></button>
   </nav>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 transform translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
     <div class="bg-brand-slate text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-      <i data-lucide="check-circle" class="w-4 h-4 text-brand-gold"></i>
+      <i data-lucide="check-circle" class="w-4 h-4 text-brand-peach"></i>
       <span id="toast-message">Đã sao chép!</span>
     </div>
   </div>
@@ -672,6 +1027,9 @@
       renderSavedLibrary();
       loadKnowledgeBase();
       generatePartnerTemplates(true); // Pre-render default template cleanly
+      onScriptTypeChange();
+      const nm = new Date(); nm.setMonth(nm.getMonth() + 1);
+      document.getElementById('ct-month').value = `${nm.getFullYear()}-${String(nm.getMonth() + 1).padStart(2, '0')}`;
     });
 
     // Dynamic Date & Greeting
@@ -695,12 +1053,16 @@
       event: 'Sự kiện & Chiến dịch',
       editor: 'Biên tập bản nháp',
       partner: 'Thư mời & Đại lý',
+      review: 'Phản biện đề xuất & báo giá',
+      report: 'Báo cáo Ban Giám đốc',
+      content: 'Lịch nội dung & Kịch bản',
+      brief: 'Giao việc cho team',
       library: 'Kho tri thức & Đã lưu'
     };
 
     function switchTab(tabId) {
       // Hide all views
-      ['dashboard', 'event', 'editor', 'partner', 'library'].forEach(id => {
+      ['dashboard', 'event', 'content', 'editor', 'partner', 'review', 'report', 'brief', 'library'].forEach(id => {
         document.getElementById('view-' + id).classList.add('hidden');
         const nav = document.getElementById('nav-' + id);
         if (nav) nav.classList.remove('active');
@@ -763,13 +1125,13 @@
       }
       reminders.forEach(item => {
         const div = document.createElement('div');
-        div.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-brand-border/60';
+        div.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-brand-blush border border-brand-border/60';
         div.innerHTML = `
           <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleReminder(${item.id})" class="w-4 h-4 rounded accent-brand-teal">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleReminder(${item.id})" class="w-4 h-4 rounded accent-brand-rose">
             <span class="text-xs ${item.done ? 'line-through text-brand-muted' : 'text-brand-slate font-medium'}">${item.text}</span>
           </label>
-          <button onclick="deleteReminder(${item.id})" class="text-slate-400 hover:text-red-500 p-1">
+          <button onclick="deleteReminder(${item.id})" class="text-brand-rose/40 hover:text-red-500 p-1">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
         `;
@@ -829,20 +1191,20 @@
         const html = `
           <div class="space-y-5">
             <div class="pb-3 border-b border-brand-border/70">
-              <span class="inline-block text-[11px] font-semibold bg-brand-tealLight text-brand-teal px-2.5 py-0.5 rounded-full mb-2">${goal} • ${audience}</span>
+              <span class="inline-block text-[11px] font-semibold bg-brand-roseLight text-brand-rose px-2.5 py-0.5 rounded-full mb-2">${goal} • ${audience}</span>
               <h3 class="font-display text-lg font-bold text-brand-slate">${name}</h3>
               <p class="text-xs text-brand-muted mt-1">📍 ${timeplace} &nbsp;|&nbsp; 💰 Ngân sách dự kiến: ${budget}</p>
             </div>
 
             <div>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">1. Mục tiêu & Key Message</h4>
-              <p class="text-sm text-brand-slate bg-slate-50 p-3 rounded-xl border border-brand-border/60">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-rose mb-1.5">1. Mục tiêu & Key Message</h4>
+              <p class="text-sm text-brand-slate bg-brand-blush p-3 rounded-xl border border-brand-border/60">
                 <strong>Thông điệp cốt lõi:</strong> "An ninh chủ động – Đồng hành bền vững cùng ${audience} miền Nam." Tập trung chứng minh hiệu quả thực tế của giải pháp camera DSS Miền Nam trong việc giảm thiểu rủi ro và tối ưu vận hành.
               </p>
             </div>
 
             <div>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">2. Đề xuất cấu trúc chương trình</h4>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-rose mb-1.5">2. Đề xuất cấu trúc chương trình</h4>
               <ul class="list-disc pl-5 space-y-1 text-sm">
                 <li><strong>08:30 – 09:00:</strong> Đón khách, check-in & tham quan khu vực demo trực tiếp camera.</li>
                 <li><strong>09:00 – 09:30:</strong> Khai mạc & chia sẻ định hướng đồng hành của DSS Miền Nam.</li>
@@ -853,7 +1215,7 @@
             </div>
 
             <div>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">3. Timeline triển khai (Trước – Trong – Sau)</h4>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-rose mb-1.5">3. Timeline triển khai (Trước – Trong – Sau)</h4>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                 <div class="p-3 rounded-xl border border-brand-border bg-white">
                   <p class="font-bold text-brand-slate mb-1">Trước sự kiện (T-21 ngày)</p>
@@ -871,7 +1233,7 @@
             </div>
 
             <div>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-teal mb-1.5">4. Checklist giao việc cho team Marketing</h4>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-brand-rose mb-1.5">4. Checklist giao việc cho team Marketing</h4>
               <ul class="space-y-1.5 text-xs">
                 <li class="flex items-center gap-2"><span class="w-4 h-4 rounded border border-brand-border inline-block"></span> Thiết kế bộ nhận diện (Thư mời, Backdrop, Standee, Slide)</li>
                 <li class="flex items-center gap-2"><span class="w-4 h-4 rounded border border-brand-border inline-block"></span> Phối hợp kỹ thuật kiểm tra thiết bị demo trực tiếp trước 2 ngày</li>
@@ -912,10 +1274,10 @@ Ngân sách dự kiến: ${budget}
     function selectEditorMode(btn, mode) {
       selectedEditorMode = mode;
       document.querySelectorAll('.mode-pill').forEach(p => {
-        p.classList.remove('active', 'bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold');
+        p.classList.remove('active', 'bg-brand-rose', 'text-white', 'border-brand-rose', 'font-semibold');
         p.classList.add('bg-white', 'text-brand-slate', 'border-brand-border', 'font-medium');
       });
-      btn.classList.add('active', 'bg-brand-teal', 'text-white', 'border-brand-teal', 'font-semibold');
+      btn.classList.add('active', 'bg-brand-rose', 'text-white', 'border-brand-rose', 'font-semibold');
       btn.classList.remove('bg-white', 'text-brand-slate', 'border-brand-border', 'font-medium');
     }
 
@@ -1018,12 +1380,12 @@ Công ty DSS Miền Nam`;
       if (tab === 'email') {
         emailDiv.classList.remove('hidden');
         zaloDiv.classList.add('hidden');
-        tabEmail.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        tabEmail.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all';
         tabZalo.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
       } else {
         emailDiv.classList.add('hidden');
         zaloDiv.classList.remove('hidden');
-        tabZalo.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        tabZalo.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all';
         tabEmail.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
       }
     }
@@ -1051,12 +1413,12 @@ Công ty DSS Miền Nam`;
       if (sub === 'kb') {
         kbPanel.classList.remove('hidden');
         savedPanel.classList.add('hidden');
-        kbBtn.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        kbBtn.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all';
         savedBtn.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
       } else {
         kbPanel.classList.add('hidden');
         savedPanel.classList.remove('hidden');
-        savedBtn.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-teal shadow-sm transition-all';
+        savedBtn.className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all';
         kbBtn.className = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
       }
     }
@@ -1104,23 +1466,23 @@ Công ty DSS Miền Nam`;
       const list = document.getElementById('saved-library-list');
       list.innerHTML = '';
       if (count === 0) {
-        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-brand-border p-10 text-center text-xs text-brand-muted">Chưa có tài liệu nào được lưu. Hãy tạo nội dung từ 3 công cụ và nhấn <strong>"Lưu vào thư viện"</strong>.</div>`;
+        list.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-brand-border soft-card p-10 text-center text-xs text-brand-muted">Chưa có tài liệu nào được lưu. Hãy tạo nội dung từ các công cụ và nhấn <strong>"Lưu vào thư viện"</strong>.</div>`;
       } else {
         savedItems.forEach(item => {
           const card = document.createElement('div');
-          card.className = 'bg-white rounded-2xl border border-brand-border p-5 flex flex-col justify-between gap-3';
+          card.className = 'bg-white rounded-3xl border border-brand-border soft-card p-5 flex flex-col justify-between gap-3';
           const escaped = item.content.replace(/`/g, "'");
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-semibold bg-brand-tealLight text-brand-teal px-2.5 py-0.5 rounded-full">${item.tag}</span>
+                <span class="text-[10px] font-semibold bg-brand-roseLight text-brand-rose px-2.5 py-0.5 rounded-full">${item.tag}</span>
                 <span class="text-[11px] text-brand-muted">${item.date}</span>
               </div>
               <h4 class="font-display font-bold text-sm text-brand-slate mb-1.5">${item.title}</h4>
               <p class="text-xs text-brand-muted line-clamp-3 leading-relaxed">${item.content}</p>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-brand-border/60">
-              <button onclick="copySavedItem(${item.id})" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-2.5 py-1.5 rounded-lg transition-colors">
+              <button onclick="copySavedItem(${item.id})" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-2.5 py-1.5 rounded-lg transition-colors">
                 <i data-lucide="copy" class="w-3 h-3"></i> Copy
               </button>
               <button onclick="deleteSavedItem(${item.id})" class="inline-flex items-center gap-1 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 px-2.5 py-1.5 rounded-lg transition-colors">
@@ -1141,7 +1503,7 @@ Công ty DSS Miền Nam`;
         savedItems.slice(0, 3).forEach(item => {
           const row = document.createElement('button');
           row.onclick = () => { switchTab('library'); switchLibrarySubTab('saved'); };
-          row.className = 'w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-brand-tealLight/50 border border-brand-border/60 transition-colors flex items-center justify-between gap-3';
+          row.className = 'w-full text-left p-3 rounded-xl bg-brand-blush hover:bg-brand-roseLight/50 border border-brand-border/60 transition-colors flex items-center justify-between gap-3';
           row.innerHTML = `
             <div class="min-w-0">
               <p class="text-xs font-semibold text-brand-slate truncate">${item.title}</p>
@@ -1158,6 +1520,740 @@ Công ty DSS Miền Nam`;
     function copySavedItem(id) {
       const item = savedItems.find(i => i.id === id);
       if (item) copyText(item.content);
+    }
+
+    // ================= SHARED HELPERS (new modules) =================
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function setBusy(btnId, busy, label, icon) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = busy;
+      btn.innerHTML = busy
+        ? `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${label}</span>`
+        : `<i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span>`;
+      lucide.createIcons();
+    }
+
+    function showOutput(prefix, html, raw) {
+      document.getElementById(prefix + '-output').innerHTML = html;
+      document.getElementById(prefix + '-output-raw').value = raw;
+      const actions = document.getElementById(prefix + '-actions');
+      actions.classList.remove('hidden');
+      actions.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function sectionTitle(n, text, color = 'text-brand-rose') {
+      return `<h4 class="font-bold text-xs uppercase tracking-wider ${color} mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-roseLight text-brand-rose text-[10px] flex items-center justify-center">${n}</span>${text}</h4>`;
+    }
+
+    // Parse Vietnamese number formats: "412.000", "6,4 tỷ", "78tr", "65.000.000đ", "1,2tr", "500k"
+    function parseVN(raw) {
+      if (raw == null) return null;
+      const m = String(raw).toLowerCase().match(/(\d[\d.,]*)\s*(tỷ|ty|triệu|trieu|tr|k|nghìn|ngàn|%)?/);
+      if (!m) return null;
+      let numStr = m[1].replace(/[.,]$/, '');
+      const hasDot = numStr.includes('.'), hasComma = numStr.includes(',');
+      if (hasDot && hasComma) {
+        numStr = numStr.replace(/\./g, '').replace(',', '.');
+      } else if (hasDot) {
+        numStr = /^\d{1,3}(\.\d{3})+$/.test(numStr) ? numStr.replace(/\./g, '') : numStr;
+      } else if (hasComma) {
+        numStr = /^\d{1,3}(,\d{3})+$/.test(numStr) ? numStr.replace(/,/g, '') : numStr.replace(',', '.');
+      }
+      let val = parseFloat(numStr);
+      if (isNaN(val)) return null;
+      const unit = m[2] || '';
+      if (unit === 'tỷ' || unit === 'ty') val *= 1e9;
+      else if (unit.startsWith('tr')) val *= 1e6;
+      else if (unit === 'k' || unit === 'nghìn' || unit === 'ngàn') val *= 1e3;
+      return { value: val, unit, isPercent: unit === '%' };
+    }
+
+    function fmtMoney(v) {
+      if (v >= 1e9) return (Math.round(v / 1e7) / 100).toLocaleString('vi-VN') + ' tỷ';
+      if (v >= 1e6) return (Math.round(v / 1e5) / 10).toLocaleString('vi-VN') + ' triệu';
+      return Math.round(v).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function fmtNum(v) {
+      if (v >= 1e9) return (Math.round(v / 1e7) / 100).toLocaleString('vi-VN') + ' tỷ';
+      if (v >= 1e6 && v % 1e5 === 0) return (v / 1e6).toLocaleString('vi-VN') + ' triệu';
+      return (Math.round(v * 10) / 10).toLocaleString('vi-VN');
+    }
+
+    function splitLines(text) {
+      return text.split(/\r?\n/).map(l => l.replace(/^[\s\-–•*+>]+/, '').trim()).filter(Boolean);
+    }
+
+    function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    function lcFirst(s) { return s && !/^[A-ZĐ]{2}/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+
+    function saveModuleToLibrary(prefix) {
+      const map = {
+        rv: ['Phản biện đề xuất', () => 'Phản biện: ' + (splitLines(document.getElementById('rv-input').value)[0] || 'Đề xuất mới').slice(0, 70)],
+        rp: ['Báo cáo BGĐ', () => 'Executive Summary ' + (document.getElementById('rp-period').value.trim() || 'mới')],
+        ct: ['Lịch nội dung', () => 'Content Calendar ' + (document.getElementById('ct-month').value || '')],
+        sc: ['Kịch bản', () => document.getElementById('sc-type').selectedOptions[0].text.split('(')[0].trim() + ' — ' + (document.getElementById('sc-subject').value.trim() || '')],
+        bf: ['Giao việc', () => 'Brief: ' + (document.getElementById('bf-project').value.trim() || 'Việc mới')],
+      };
+      const [tag, titleFn] = map[prefix];
+      saveToLibrary(tag, titleFn(), document.getElementById(prefix + '-output-raw').value);
+    }
+
+    // ================= MODULE: DIRECTOR REVIEW =================
+    function fillReviewExample() {
+      document.getElementById('rv-type').value = 'Báo giá sự kiện / thi công';
+      document.getElementById('rv-budget').value = '350tr';
+      document.getElementById('rv-input').value =
+`BÁO GIÁ TỔ CHỨC HỘI NGHỊ KHÁCH HÀNG DSS MIỀN NAM 2027
+Đơn vị đề xuất: Công ty Sự kiện ABC
+Quy mô: 200 khách (đại lý, nhà thầu SI), 1 buổi sáng tại khách sạn 5 sao Quận 1
+Mục tiêu: tạo ấn tượng mạnh, tăng độ nhận diện thương hiệu
+
+1. Thuê hội trường + tiệc buffet trưa 200 khách: 140.000.000đ
+2. Sân khấu, backdrop, màn hình LED 6x3m: 65.000.000đ
+3. Âm thanh ánh sáng trọn gói: 38.000.000đ
+4. MC chuyên nghiệp + ca sĩ khách mời: 45.000.000đ
+5. Quà tặng khách mời (200 phần): 60.000.000đ
+6. Quay phim, chụp ảnh, dựng clip recap: 18.000.000đ
+7. Chi phí phát sinh, dự phòng: 25.000.000đ
+8. Phí quản lý dự án (15%): 58.000.000đ
+Tổng cộng: 449.000.000đ (chưa bao gồm VAT)
+
+Thời gian chuẩn bị: 3 tuần
+Thanh toán: tạm ứng 70% khi ký hợp đồng, 30% sau sự kiện`;
+    }
+
+    const MONEY_RE = /(\d[\d.,]*)\s*(đ|₫|vnđ|vnd|đồng|tr\b|triệu|tỷ|k\b)/i;
+
+    function extractCostItems(lines) {
+      const items = []; let declaredTotal = null;
+      lines.forEach(line => {
+        const lower = line.toLowerCase();
+        if (/%\s*\)?\s*$/.test(line) && !MONEY_RE.test(line)) return;
+        let m = line.match(MONEY_RE);
+        if (!m) {
+          const big = line.match(/(\d{1,3}(?:[.,]\d{3}){2,})/);
+          if (!big) return;
+          m = [big[0], big[1], ''];
+        }
+        const parsed = parseVN(m[1] + (m[2] && /tr|triệu|tỷ|k/i.test(m[2]) ? m[2] : ''));
+        if (!parsed || parsed.value < 100000) return;
+        const label = line.slice(0, line.indexOf(m[1])).replace(/^\s*\d+[.)]\s*/, '').replace(/[:\-–=]+\s*$/, '').trim() || line;
+        if (/tổng|total|cộng/.test(lower)) { declaredTotal = parsed.value; return; }
+        if (/ngân sách|budget/.test(lower) && !/\d+[.)]\s/.test(line)) return;
+        items.push({ label, amount: parsed.value, line });
+      });
+      return { items, declaredTotal };
+    }
+
+    function generateReview() {
+      const text = document.getElementById('rv-input').value.trim();
+      if (!text) { showToast('Hãy dán nội dung hoặc bấm "Dùng thử báo giá mẫu"'); return; }
+      const docType = document.getElementById('rv-type').value;
+      const budgetCap = parseVN(document.getElementById('rv-budget').value);
+      setBusy('btn-gen-review', true, 'Đang đọc kỹ tài liệu...');
+
+      setTimeout(() => {
+        const lines = splitLines(text);
+        const lower = text.toLowerCase();
+        const { items, declaredTotal } = extractCostItems(lines);
+        const sum = items.reduce((a, b) => a + b.amount, 0);
+        const total = declaredTotal || sum;
+        const headMatch = lower.match(/(\d{2,5})\s*(khách|người|phần|đại lý|pax)/);
+        const headcount = headMatch ? parseInt(headMatch[1], 10) : null;
+        const isEvent = /sự kiện|hội nghị|hội thảo|khai trương|tiệc|event/.test(lower) || docType.includes('sự kiện');
+
+        // ---- 5 key points
+        const keyPoints = [];
+        keyPoints.push(`<strong>Nội dung:</strong> ${esc(lines[0].slice(0, 140))} (${esc(docType.toLowerCase())}).`);
+        const metaLines = lines.filter(l => /^(quy mô|mục tiêu|đối tượng|thời gian|địa điểm|kênh|phạm vi|đơn vị)/i.test(l)).slice(0, 2);
+        metaLines.forEach(l => keyPoints.push(esc(l)));
+        if (items.length) {
+          const top = [...items].sort((a, b) => b.amount - a.amount).slice(0, 3);
+          keyPoints.push(`<strong>Tổng chi phí ${fmtMoney(total)}</strong>${/chưa.{0,12}vat/.test(lower) ? ' (chưa VAT)' : ''}, gồm ${items.length} hạng mục; lớn nhất: ${top.map(t => `${esc(t.label)} (${fmtMoney(t.amount)})`).join(', ')}.`);
+        }
+        const termLine = lines.find(l => /thanh toán|tạm ứng|tiến độ|timeline|chuẩn bị/i.test(l) && !metaLines.includes(l));
+        if (termLine) keyPoints.push(esc(termLine));
+        const leftovers = lines.slice(1).filter(l => !items.some(i => i.line === l) && !metaLines.includes(l) && l !== termLine && l.length > 25);
+        while (keyPoints.length < 5 && leftovers.length) keyPoints.push(esc(leftovers.shift()));
+        while (keyPoints.length < 5) keyPoints.push('Tài liệu chưa nêu đủ thông tin để tóm tắt thêm — yêu cầu bên gửi bổ sung phần mục tiêu, timeline và cách đo hiệu quả.');
+
+        // ---- Gaps & risks
+        const gaps = [];
+        if (!/kpi|lead|chỉ tiêu|chuyển đổi|đo lường|tỷ lệ|đăng ký|doanh số|roi/.test(lower))
+          gaps.push({ t: 'Mục tiêu định tính, không có KPI đo được', d: 'Chỉ nói "tăng nhận diện, tạo ấn tượng" thì sau sự kiện không có cơ sở đánh giá thành công hay thất bại.', q: 'Sau chương trình, mình sẽ đo thành công bằng con số nào (số lead, đơn đặt hàng tại chỗ, đại lý đăng ký mới)?' });
+        if (/chưa.{0,15}(vat|thuế)/.test(lower))
+          gaps.push({ t: 'Giá chưa gồm VAT', d: `Tổng thực chi sẽ cao hơn con số trên giấy (khoảng ${fmtMoney(total * 1.08)} – ${fmtMoney(total * 1.1)} với VAT 8–10%).`, q: 'Báo giá cuối cùng đã gồm VAT chưa? Bên mình xuất hóa đơn đầy đủ cho từng hạng mục chứ?' });
+        else if (items.length && !/vat|thuế/.test(lower))
+          gaps.push({ t: 'Không ghi rõ VAT', d: 'Chưa rõ giá đã gồm thuế hay chưa, dễ phát sinh tranh cãi khi quyết toán.', q: 'Giá này đã gồm VAT chưa?' });
+        const adv = lower.match(/(tạm ứng|đặt cọc|ứng trước)[^\d]{0,20}(\d{1,3})\s*%/);
+        if (adv && parseInt(adv[2], 10) > 50)
+          gaps.push({ t: `Tạm ứng ${adv[2]}% là cao`, d: 'Bên mình chịu rủi ro lớn nếu nhà cung cấp làm không đạt. Nên chia nhiều đợt gắn với mốc nghiệm thu.', q: `Có thể giảm tạm ứng xuống 30–50% và chia đợt theo mốc nghiệm thu được không?` });
+        if (!/nghiệm thu|tiêu chí|bàn giao|cam kết|phạt/.test(lower))
+          gaps.push({ t: 'Thiếu điều khoản nghiệm thu & cam kết chất lượng', d: 'Không có tiêu chí nghiệm thu, không có điều khoản phạt khi làm sai/trễ.', q: 'Nếu hạng mục nào không đúng như thiết kế đã duyệt hoặc trễ giờ, bên mình xử lý và chịu trách nhiệm thế nào?' });
+        if (!/timeline|tiến độ|lịch trình|mốc|t-\d|\d{1,2}\/\d{1,2}/.test(lower))
+          gaps.push({ t: 'Không có timeline triển khai chi tiết', d: 'Chỉ có tổng thời gian, không có mốc duyệt thiết kế, chạy thử, tổng duyệt.', q: 'Cho chị xin timeline từng tuần: ngày nào duyệt thiết kế, ngày nào chạy thử kỹ thuật, ngày nào tổng duyệt?' });
+        if (!/phương án|kế hoạch b|rủi ro|backup|mưa/.test(lower))
+          gaps.push({ t: 'Chưa có phương án dự phòng', d: 'Không nói gì về sự cố kỹ thuật, khách đến ít/nhiều hơn dự kiến hay thay đổi lịch.', q: 'Nếu mất điện, LED lỗi hoặc số khách thực tế chênh 20%, phương án xử lý và chi phí thay đổi ra sao?' });
+        if (isEvent && !/demo|trải nghiệm|trưng bày|sản phẩm|camera|giải pháp/.test(lines.slice(1).join(' ').toLowerCase()))
+          gaps.push({ t: 'Chưa gắn với sản phẩm / giải pháp camera', d: 'Toàn bộ ngân sách dồn vào hậu cần và giải trí, chưa có khu demo hay phần trình diễn giải pháp, dễ thành tiệc tri ân thuần túy.', q: 'Khu trải nghiệm sản phẩm và phần trình diễn giải pháp nằm ở đâu trong chương trình và ngân sách?' });
+        if (isEvent && !/lead|data|đăng ký|form|qr|check-in/.test(lower))
+          gaps.push({ t: 'Không có cơ chế thu thập lead', d: 'Không có check-in QR, form đăng ký hay phiếu đặt hàng, nên khó bàn giao khách tiềm năng cho Sales sau sự kiện.', q: 'Mình thu thông tin khách và nhu cầu dự án bằng cách nào để chuyển cho Sales ngay trong tuần?' });
+        if (/quay|chụp|video|clip|thiết kế/.test(lower) && !/bản quyền|file gốc|bàn giao file|raw/.test(lower))
+          gaps.push({ t: 'Chưa rõ quyền sở hữu sản phẩm sáng tạo', d: 'Hình ảnh, video, file thiết kế có được bàn giao file gốc và toàn quyền sử dụng không?', q: 'Bên mình có bàn giao file gốc (raw, file thiết kế) và cho DSS toàn quyền sử dụng về sau không?' });
+
+        // ---- Cost flags
+        const flags = [];
+        items.forEach(it => {
+          const l = it.label.toLowerCase();
+          const share = total ? it.amount / total * 100 : 0;
+          const reasons = [];
+          if (/phát sinh|dự phòng|(^|\s)khác(\s|$)|chi phí chung|linh tinh/.test(l)) reasons.push('Khoản "phát sinh / dự phòng" không có diễn giải: chỉ chi khi có chứng từ, cần bên mình duyệt trước');
+          if (/quản lý|management|agency fee|phí dịch vụ/.test(l)) {
+            const pm = it.label.match(/(\d{1,2})\s*%/);
+            reasons.push(pm ? `Phí quản lý ${pm[1]}%: đề nghị đàm phán, và hỏi rõ phí tính trên tổng nào (có tính trên cả khoản dự phòng không?)` : 'Phí quản lý chưa nêu tỷ lệ và cơ sở tính');
+          }
+          if (/trọn gói|package|combo/.test(l)) reasons.push('Ghi "trọn gói" nên không so được giá: yêu cầu bóc tách thiết bị, số lượng, đơn giá');
+          if (/ca sĩ|nghệ sĩ|hoa hậu|kol|người nổi tiếng|biểu diễn|vũ đoàn/.test(l)) reasons.push('Hạng mục giải trí: cân nhắc lợi ích thật với khách B2B, có thể thay bằng phần trình diễn giải pháp');
+          if (headcount && /quà|buffet|tiệc|ăn|suất|in ấn/.test(l)) reasons.push(`Quy ra khoảng ${fmtMoney(it.amount / headcount)}/khách: xin đơn giá chi tiết và 2–3 mẫu để so sánh`);
+          if (share >= 25) reasons.push(`Chiếm ${Math.round(share)}% tổng chi phí: nên có thêm 2–3 báo giá đối chứng`);
+          if (reasons.length) flags.push({ ...it, share, reasons });
+        });
+        if (declaredTotal && sum && Math.abs(declaredTotal - sum) > 1000)
+          gaps.push({ t: 'Tổng cộng không khớp các hạng mục', d: `Cộng các dòng được ${fmtMoney(sum)} nhưng tổng ghi ${fmtMoney(declaredTotal)} (lệch ${fmtMoney(Math.abs(declaredTotal - sum))}).`, q: 'Vì sao tổng cộng lệch với tổng các hạng mục?' });
+        let overBudget = null;
+        if (budgetCap && total) {
+          const capV = budgetCap.value;
+          if (total > capV) overBudget = `Vượt ngân sách đã duyệt ${fmtMoney(total - capV)} (${Math.round((total / capV - 1) * 100)}%).`;
+        }
+
+        // ---- Questions
+        const questions = [];
+        if (overBudget) questions.push(`Phương án nào giữ trong ngân sách ${fmtMoney(budgetCap.value)}? Mình cắt hạng mục nào mà không ảnh hưởng mục tiêu chính?`);
+        flags.slice().sort((a, b) => b.amount - a.amount).slice(0, 2).forEach(f => {
+          questions.push(`Hạng mục "${f.label}" ${fmtMoney(f.amount)}: bên mình gửi bảng bóc tách đơn giá và 1 phương án tiết kiệm hơn được không?`);
+        });
+        gaps.forEach(g => { if (questions.length < 5) questions.push(g.q); });
+        while (questions.length < 3) questions.push('Nếu chỉ được giữ 3 hạng mục quan trọng nhất cho mục tiêu, bên mình sẽ giữ những gì và vì sao?');
+
+        const score = gaps.length + flags.length + (overBudget ? 2 : 0);
+        const verdict = score <= 2 ? { t: 'Có thể duyệt', c: 'bg-emerald-50 text-emerald-700 border-emerald-200', i: 'check-circle-2' }
+          : score <= 6 ? { t: 'Duyệt có điều kiện: cần làm rõ trước khi ký', c: 'bg-brand-lilacLight text-brand-lilacDark border-brand-lilac/30', i: 'alert-circle' }
+          : { t: 'Chưa nên duyệt: yêu cầu chỉnh sửa và gửi lại', c: 'bg-brand-roseLight text-brand-roseDark border-brand-rose/30', i: 'x-circle' };
+
+        const statTiles = items.length ? `
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-2xl bg-brand-blush border border-brand-border"><p class="text-[11px] text-brand-muted">Tổng đề xuất</p><p class="font-display font-bold text-lg text-brand-slate">${fmtMoney(total)}</p></div>
+            <div class="p-3 rounded-2xl bg-brand-blush border border-brand-border"><p class="text-[11px] text-brand-muted">${headcount ? 'Chi phí / khách' : 'Số hạng mục'}</p><p class="font-display font-bold text-lg text-brand-slate">${headcount ? fmtMoney(total / headcount) : items.length}</p></div>
+            <div class="p-3 rounded-2xl ${overBudget ? 'bg-brand-roseLight border-brand-rose/30' : 'bg-brand-blush border-brand-border'} border"><p class="text-[11px] text-brand-muted">So với ngân sách</p><p class="font-display font-bold text-lg ${overBudget ? 'text-brand-roseDark' : 'text-brand-slate'}">${budgetCap ? Math.round(total / budgetCap.value * 100) + '%' : '—'}</p></div>
+          </div>` : '';
+
+        const html = `
+          <div class="space-y-5">
+            <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border ${verdict.c} text-xs font-semibold"><i data-lucide="${verdict.i}" class="w-4 h-4"></i>Nhận định nhanh: ${verdict.t}</div>
+            ${statTiles}
+            ${overBudget ? `<p class="text-xs font-semibold text-brand-roseDark bg-brand-roseLight border border-brand-rose/20 rounded-xl px-3 py-2">⚠ ${overBudget}</p>` : ''}
+            <div>${sectionTitle(1, '5 ý chính')}
+              <ol class="list-decimal pl-5 space-y-1.5 text-sm">${keyPoints.slice(0, 5).map(k => `<li>${k}</li>`).join('')}</ol>
+            </div>
+            <div>${sectionTitle(2, 'Điểm hổng & rủi ro')}
+              <div class="space-y-2">${gaps.length ? gaps.map(g => `<div class="p-3 rounded-2xl bg-brand-blush border border-brand-border/70"><p class="font-semibold text-sm text-brand-slate">${g.t}</p><p class="text-xs text-brand-muted mt-0.5">${g.d}</p></div>`).join('') : '<p class="text-xs text-brand-muted">Không thấy lỗ hổng lớn về cấu trúc tài liệu.</p>'}</div>
+            </div>
+            <div>${sectionTitle(3, 'Khoản chi nên hỏi lại')}
+              ${flags.length ? `<div class="overflow-x-auto rounded-2xl border border-brand-border"><table class="w-full text-xs"><thead class="bg-brand-roseLight/70 text-brand-roseDark"><tr><th class="text-left font-semibold px-3 py-2">Hạng mục</th><th class="text-right font-semibold px-3 py-2 whitespace-nowrap">Số tiền</th><th class="text-left font-semibold px-3 py-2">Vì sao cần hỏi</th></tr></thead><tbody>${flags.map(f => `<tr class="border-t border-brand-border/70 align-top"><td class="px-3 py-2 font-medium">${esc(f.label)}</td><td class="px-3 py-2 text-right whitespace-nowrap">${fmtMoney(f.amount)}<br><span class="text-brand-muted">${Math.round(f.share)}%</span></td><td class="px-3 py-2 text-brand-muted">${f.reasons.map(r => '• ' + esc(r)).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`
+                : `<p class="text-xs text-brand-muted">${items.length ? 'Các hạng mục đều có diễn giải tương đối rõ.' : 'Không tìm thấy dòng chi phí nào. Mẹo: để mỗi hạng mục một dòng kèm số tiền (VD: "Sân khấu: 65.000.000đ").'}</p>`}
+            </div>
+            <div>${sectionTitle(4, 'Câu hỏi để chất vấn trong buổi duyệt')}
+              <div class="space-y-2">${questions.slice(0, 5).map((q, i) => `<div class="flex gap-3 p-3 rounded-2xl bg-brand-lilacLight/70 border border-brand-lilac/15"><span class="font-display font-bold text-brand-lilac">${i + 1}</span><p class="text-sm">${esc(q)}</p></div>`).join('')}</div>
+            </div>
+          </div>`;
+
+        const raw = `PHẢN BIỆN: ${lines[0]}
+Nhận định nhanh: ${verdict.t}${items.length ? `\nTổng đề xuất: ${fmtMoney(total)}${budgetCap ? ` | Ngân sách duyệt: ${fmtMoney(budgetCap.value)}` : ''}` : ''}${overBudget ? '\n⚠ ' + overBudget : ''}
+
+1. 5 Ý CHÍNH
+${keyPoints.slice(0, 5).map((k, i) => `${i + 1}. ${k.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')}`).join('\n')}
+
+2. ĐIỂM HỔNG & RỦI RO
+${gaps.map(g => `- ${g.t}: ${g.d}`).join('\n') || '- Không thấy lỗ hổng lớn.'}
+
+3. KHOẢN CHI NÊN HỎI LẠI
+${flags.map(f => `- ${f.label} (${fmtMoney(f.amount)}, ${Math.round(f.share)}%): ${f.reasons.join('; ')}`).join('\n') || '- Không có.'}
+
+4. CÂU HỎI CHẤT VẤN
+${questions.slice(0, 5).map((q, i) => `${i + 1}. ${q}`).join('\n')}`;
+
+        showOutput('rv', html, raw);
+        setBusy('btn-gen-review', false, 'Phản biện ngay', 'scan-search');
+      }, 650);
+    }
+
+    // ================= MODULE: EXECUTIVE SUMMARY =================
+    function fillReportExample() {
+      document.getElementById('rp-type').value = 'tháng';
+      document.getElementById('rp-period').value = 'Tháng 11/2026';
+      document.getElementById('rp-input').value =
+`Lead mới từ website + fanpage: 286 / KPI 350
+Reach fanpage: 412.000 (KPI 300.000)
+Tương tác TikTok: 18.500 / KPI 25.000
+Đại lý mới ký hợp đồng: 9 / KPI 8
+Khách dự Hội thảo Camera AI Cần Thơ: 126 / mời 150
+Doanh số kênh đại lý: 6,4 tỷ (KPI 6 tỷ)
+Chi phí quảng cáo: 78tr / ngân sách 90tr
+Lead chuyển Sales: 142, chốt đơn 38
+Ghi chú: tháng 11 mưa nhiều; team thiếu 1 bạn content; ads TikTok chạy trễ 1 tuần`;
+    }
+
+    const CAUSE_HINTS = [
+      { re: /lead|form|đăng ký/, cause: 'Phễu thu lead: form dài, landing page chậm hoặc thông điệp quảng cáo chưa đủ cụ thể theo ngành', action: 'Rút gọn form còn 3 trường, A/B test 2 thông điệp theo ngành (nhà xưởng / cửa hàng), theo dõi chi phí mỗi lead hằng tuần' },
+      { re: /tiktok|video|reels|tương tác|view/, cause: 'Tần suất video thấp và 3 giây đầu chưa đủ cuốn', action: 'Tăng lên 3 video/tuần, mỗi video mở đầu bằng cảnh thật (ban đêm, trộm đột nhập), tái sử dụng clip demo từ kỹ thuật' },
+      { re: /reach|tiếp cận|fanpage|follow/, cause: 'Nội dung tự nhiên giảm phân phối, phụ thuộc quảng cáo', action: 'Tăng tỷ trọng case study và video ngắn, mời đại lý chia sẻ bài để mở rộng tiếp cận' },
+      { re: /khách|tham dự|hội thảo|sự kiện|check-in/, cause: 'Tỷ lệ xác nhận tham dự chưa được nhắc lại sát ngày', action: 'Gọi xác nhận 2 lần (T-3 và T-1), gửi Zalo nhắc kèm bản đồ, có quà check-in sớm' },
+      { re: /doanh số|doanh thu|đơn|chốt/, cause: 'Lead bàn giao cho Sales chưa được chăm sóc kịp thời', action: 'Thống nhất SLA với Sales: gọi lead trong 24 giờ, họp rà soát pipeline hằng tuần' },
+      { re: /đại lý|đối tác|partner/, cause: 'Chính sách và bộ tài liệu cho đại lý mới chưa đủ hấp dẫn', action: 'Đóng gói "Starter kit đại lý" (bảng giá, POSM, đào tạo kỹ thuật) và chương trình thưởng 90 ngày đầu' },
+    ];
+
+    function parseMetric(line) {
+      const m = line.match(/^(.+?)[:：]\s*(.+)$/);
+      if (!m) return null;
+      const label = m[1].trim(), rest = m[2];
+      if (/^(ghi chú|nguyên nhân|lưu ý|note)/i.test(label)) return null;
+      const nums = [...rest.matchAll(/(\d[\d.,]*\s*(?:tỷ|triệu|tr|k|%)?)/gi)].map(x => x[1].trim());
+      if (!nums.length) return null;
+      const actual = parseVN(nums[0]);
+      const hasTarget = /\/|\(|kpi|mục tiêu|target|ngân sách|kế hoạch|mời|so với/i.test(rest) && nums.length >= 2;
+      let target = hasTarget ? parseVN(nums[1]) : null;
+      if (target && actual && target.unit === '' && /tỷ|tr|triệu/.test(actual.unit)) target = parseVN(nums[1] + ' ' + actual.unit);
+      const isCost = /chi phí|ngân sách|cpl|cpa|cost|chi tiêu/i.test(label);
+      return { label, actual, target, isCost, rawActual: nums[0], rawTarget: hasTarget ? nums[1] : null, rest };
+    }
+
+    function generateReport() {
+      const text = document.getElementById('rp-input').value.trim();
+      if (!text) { showToast('Hãy dán số liệu hoặc bấm "Dùng thử số liệu mẫu"'); return; }
+      const type = document.getElementById('rp-type').value;
+      const period = document.getElementById('rp-period').value.trim() || (type === 'sự kiện' ? 'sự kiện vừa qua' : type + ' này');
+      setBusy('btn-gen-report', true, 'Đang tổng hợp số liệu...');
+
+      setTimeout(() => {
+        const lines = splitLines(text);
+        const metrics = [], extras = [], notes = [];
+        lines.forEach(l => {
+          if (/^(ghi chú|nguyên nhân|lưu ý|note)/i.test(l)) { notes.push(...l.replace(/^[^:：]+[:：]/, '').split(/[;,]/).map(s => s.trim()).filter(Boolean)); return; }
+          const pm = parseMetric(l);
+          if (pm && pm.target && pm.actual && pm.target.value > 0) {
+            pm.pct = pm.actual.value / pm.target.value * 100;
+            pm.good = pm.isCost ? pm.pct <= 100 : pm.pct >= 100;
+            metrics.push(pm);
+          } else if (pm) extras.push(l);
+          else notes.push(l);
+        });
+
+        const wins = metrics.filter(m => m.good).sort((a, b) => (b.isCost ? 0 : b.pct) - (a.isCost ? 0 : a.pct));
+        const misses = metrics.filter(m => !m.good).sort((a, b) => a.pct - b.pct);
+        const describe = m => {
+          if (m.isCost) return m.good ? `${m.label}: dùng ${Math.round(m.pct)}% ngân sách (${m.rawActual}/${m.rawTarget}), tiết kiệm ${fmtNum(m.target.value - m.actual.value)}` : `${m.label}: vượt ngân sách ${Math.round(m.pct - 100)}% (${m.rawActual}/${m.rawTarget})`;
+          if (m.good) return `${m.label}: đạt ${m.rawActual}, vượt ${Math.round(m.pct - 100)}% chỉ tiêu (${m.rawTarget})`;
+          return `${m.label}: đạt ${m.rawActual}/${m.rawTarget} (${Math.round(m.pct)}%), còn thiếu ${fmtNum(m.target.value - m.actual.value)}`;
+        };
+
+        const kpiMetrics = metrics.filter(m => !m.isCost);
+        const kpiHit = kpiMetrics.filter(m => m.good).length;
+        const bestWin = wins.find(m => !m.isCost);
+        const headline = metrics.length
+          ? `${cap(period)}: đạt ${kpiHit}/${kpiMetrics.length} chỉ tiêu chính.${bestWin ? ` Nổi bật nhất là ${lcFirst(bestWin.label)} (${Math.round(bestWin.pct)}% KPI).` : ''}${misses[0] ? ` Cần tập trung cải thiện ${lcFirst(misses[0].label)} (mới đạt ${Math.round(misses[0].pct)}%).` : ' Toàn bộ chỉ tiêu đều về đích.'}`
+          : `${cap(period)}: chưa nhận diện được cặp số "thực đạt / KPI" nào. Hãy ghi theo dạng "Lead mới: 286 / KPI 350" để có nhận định chính xác.`;
+
+        const causes = [];
+        notes.forEach(n => causes.push({ text: cap(n), source: 'team ghi nhận' }));
+        misses.forEach(m => {
+          const hint = CAUSE_HINTS.find(h => h.re.test(m.label.toLowerCase()));
+          if (hint && !causes.some(c => c.text === hint.cause)) causes.push({ text: `${m.label}: ${hint.cause}`, source: 'giả thuyết cần team xác nhận' });
+        });
+
+        const actions = [];
+        misses.forEach(m => {
+          const hint = CAUSE_HINTS.find(h => h.re.test(m.label.toLowerCase()));
+          actions.push(hint ? `${m.label}: ${hint.action}.` : `${m.label}: giao người phụ trách lập kế hoạch bù ${fmtNum(m.target.value - m.actual.value)} trong kỳ tới, báo cáo tiến độ hằng tuần.`);
+        });
+        if (bestWin) actions.push(`Nhân rộng điều đang hiệu quả ở "${bestWin.label}": phân tích nội dung/kênh làm tốt nhất và tăng ngân sách có kiểm soát.`);
+        if (notes.some(n => /thiếu.{0,15}(người|nhân sự|bạn|content)/i.test(n))) actions.push('Nhân sự: bổ sung 1 vị trí content (tuyển hoặc thuê freelancer) để giữ tần suất đăng bài.');
+        if (!actions.length) actions.push('Giữ nhịp triển khai hiện tại, đặt KPI kỳ tới cao hơn 10–15% cho các chỉ số đã vượt.');
+
+        const bar = m => {
+          const w = Math.min(100, Math.round(m.pct));
+          const color = m.good ? 'bg-brand-rose' : 'bg-brand-lilac/60';
+          return `<div class="py-2"><div class="flex justify-between text-xs mb-1"><span class="font-medium">${esc(m.label)}</span><span class="${m.good ? 'text-brand-rose font-semibold' : 'text-brand-muted'}">${Math.round(m.pct)}%${m.isCost ? ' ngân sách' : ''}</span></div><div class="h-2 rounded-full bg-brand-roseLight overflow-hidden"><div class="h-full rounded-full ${color}" style="width:${w}%"></div></div></div>`;
+        };
+
+        const html = `
+          <div class="space-y-5">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-brand-roseLight to-brand-lilacLight border border-brand-border">
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-brand-rose mb-1">Executive Summary · Báo cáo ${esc(type)}</p>
+              <p class="font-display text-base font-semibold text-brand-slate leading-snug">${esc(headline)}</p>
+            </div>
+            ${metrics.length ? `<div class="rounded-2xl border border-brand-border p-4">${metrics.map(bar).join('')}</div>` : ''}
+            <div>${sectionTitle(1, 'Kết quả nổi bật')}
+              <ul class="space-y-1.5 text-sm">${wins.length ? wins.map(m => `<li class="flex gap-2"><span class="text-brand-rose">✿</span><span>${esc(describe(m))}.</span></li>`).join('') : '<li class="text-brand-muted text-xs">Chưa có chỉ tiêu nào vượt KPI trong kỳ này.</li>'}
+              ${extras.map(e => `<li class="flex gap-2 text-brand-muted"><span>·</span><span>${esc(e)}</span></li>`).join('')}</ul>
+            </div>
+            <div>${sectionTitle(2, 'Điểm chưa đạt')}
+              <ul class="space-y-1.5 text-sm">${misses.length ? misses.map(m => `<li class="flex gap-2"><span class="text-brand-lilac">◆</span><span>${esc(describe(m))}.</span></li>`).join('') : '<li class="text-brand-muted text-xs">Không có chỉ tiêu nào hụt.</li>'}</ul>
+            </div>
+            <div>${sectionTitle(3, 'Nguyên nhân')}
+              <ul class="space-y-1.5 text-sm">${causes.length ? causes.map(c => `<li>• ${esc(c.text)} <span class="text-[11px] text-brand-muted italic">(${c.source})</span></li>`).join('') : '<li class="text-brand-muted text-xs">Chưa có ghi chú nguyên nhân. Thêm dòng "Ghi chú: ..." để báo cáo đầy đủ hơn.</li>'}</ul>
+            </div>
+            <div>${sectionTitle(4, type === 'sự kiện' ? 'Đề xuất cho sự kiện tiếp theo' : 'Hành động ' + (type === 'quý' ? 'quý' : 'tháng') + ' sau')}
+              <ol class="list-decimal pl-5 space-y-1.5 text-sm">${actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol>
+            </div>
+          </div>`;
+
+        const raw = `EXECUTIVE SUMMARY — ${period.toUpperCase()}
+${headline}
+
+1. KẾT QUẢ NỔI BẬT
+${wins.map(m => '- ' + describe(m) + '.').join('\n') || '- Chưa có chỉ tiêu vượt KPI.'}${extras.length ? '\n' + extras.map(e => '- ' + e).join('\n') : ''}
+
+2. ĐIỂM CHƯA ĐẠT
+${misses.map(m => '- ' + describe(m) + '.').join('\n') || '- Không có.'}
+
+3. NGUYÊN NHÂN
+${causes.map(c => `- ${c.text} (${c.source})`).join('\n') || '- Đang tổng hợp.'}
+
+4. ${type === 'sự kiện' ? 'ĐỀ XUẤT CHO SỰ KIỆN TIẾP THEO' : 'HÀNH ĐỘNG ' + (type === 'quý' ? 'QUÝ' : 'THÁNG') + ' SAU'}
+${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
+
+        showOutput('rp', html, raw);
+        setBusy('btn-gen-report', false, 'Viết Executive Summary', 'presentation');
+      }, 650);
+    }
+
+    // ================= MODULE: CONTENT CALENDAR & SCRIPTS =================
+    function switchContentSubTab(sub) {
+      const on = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all';
+      const off = 'text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all';
+      document.getElementById('ct-panel-calendar').classList.toggle('hidden', sub !== 'calendar');
+      document.getElementById('ct-panel-script').classList.toggle('hidden', sub !== 'script');
+      document.getElementById('ct-sub-calendar').className = sub === 'calendar' ? on : off;
+      document.getElementById('ct-sub-script').className = sub === 'script' ? on : off;
+    }
+
+    const PILLARS = [
+      { key: 'Giới thiệu giải pháp', color: 'bg-brand-roseLight text-brand-roseDark', prefer: ['Fanpage', 'Website / LinkedIn'], ideas: [
+        'Chủ đề tháng "{focus}": 3 lớp bảo vệ khách hàng cần biết',
+        'Camera ColorVu: nhìn rõ màu ban đêm, không cần đèn hồng ngoại',
+        'Quản lý tập trung cả chuỗi cửa hàng trên 1 màn hình với phần mềm VMS',
+        'AI phân biệt người và xe: bớt báo động giả do lá cây, vật nuôi',
+        'Combo camera + đầu ghi gọn nhẹ cho cửa hàng bán lẻ',
+        'Giám sát cổng ra vào khu dân cư: camera kết nối với bảo vệ',
+        'Chống trộm kho bãi mùa cao điểm cuối năm',
+        'Camera analog hay IP: khi nào nên nâng cấp?' ] },
+      { key: 'Case study thực tế', color: 'bg-brand-lilacLight text-brand-lilacDark', prefer: ['Fanpage', 'Website / LinkedIn', 'TikTok / Reels'], ideas: [
+        'Nhà xưởng Bình Dương: bài toán thất thoát và cách camera AI giải quyết',
+        'Chuỗi cửa hàng TP.HCM quản lý nhiều chi nhánh qua 1 ứng dụng',
+        'Trước & sau: kho hàng Long An nâng cấp camera ban đêm',
+        'Đại lý Cần Thơ triển khai dự án camera cho trường học',
+        'Khách hàng nói gì sau 1 năm sử dụng hệ thống DSS',
+        'Case study theo chủ đề "{focus}": bài toán, giải pháp, kết quả',
+        'Nhà thầu SI chia sẻ kinh nghiệm thi công dự án lớn',
+        'Khu dân cư Đồng Nai: giải bài toán giám sát cổng và bãi xe' ] },
+      { key: 'Mẹo kỹ thuật', color: 'bg-brand-peach/60 text-brand-roseDark', prefer: ['TikTok / Reels', 'Fanpage'], ideas: [
+        '3 lỗi lắp camera khiến hình bị ngược sáng',
+        'Chọn ổ cứng đầu ghi theo số ngày cần lưu trữ',
+        'Đi dây PoE đúng chuẩn: khoảng cách tối đa là bao nhiêu?',
+        'Cài vùng cảnh báo AI để không bị báo động giả',
+        'Vệ sinh camera ngoài trời mùa mưa đúng cách',
+        'Ống kính 2.8mm hay 4mm: chọn sao cho đúng góc nhìn?',
+        '4 dấu hiệu camera bị truy cập trái phép & cách đổi mật khẩu',
+        'Xem lại camera trên điện thoại nhanh trong 30 giây' ] },
+      { key: 'Tin đại lý', color: 'bg-emerald-50 text-emerald-700', prefer: ['Zalo OA', 'Fanpage'], ideas: [
+        'Chính sách đồng hành đại lý {month}',
+        'Vinh danh đại lý xuất sắc của tháng',
+        'Lịch đào tạo kỹ thuật miễn phí cho đại lý',
+        'Hàng mới về kho phục vụ chủ đề "{focus}"',
+        'Chương trình hỗ trợ trưng bày & POSM tại cửa hàng',
+        'Chào mừng đại lý mới gia nhập hệ thống DSS Miền Nam',
+        'Thông báo lịch giao hàng & hỗ trợ kỹ thuật cuối tháng',
+        'Mini game tri ân đại lý' ] },
+    ];
+    const FORMAT_BY_CHANNEL = { 'Fanpage': 'Bài ảnh / album + caption', 'TikTok / Reels': 'Video dọc 30–45 giây', 'Zalo OA': 'Tin OA + banner', 'Website / LinkedIn': 'Bài viết chuyên sâu' };
+    const POST_DAYS = { 2: [2, 5], 3: [1, 3, 5], 4: [1, 2, 4, 6], 5: [1, 2, 3, 4, 5] };
+    const DOW = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+    function generateCalendar() {
+      const monthVal = document.getElementById('ct-month').value;
+      if (!monthVal) { showToast('Hãy chọn tháng cần lập lịch'); return; }
+      const [y, mo] = monthVal.split('-').map(Number);
+      const freq = parseInt(document.getElementById('ct-freq').value, 10);
+      const focusRaw = document.getElementById('ct-focus').value.trim() || 'giải pháp an ninh thông minh';
+      const channels = [...document.querySelectorAll('#ct-channels input:checked')].map(c => c.value);
+      if (!channels.length) { showToast('Chọn ít nhất một kênh đăng'); return; }
+      setBusy('btn-gen-calendar', true, 'Đang xếp lịch...');
+
+      setTimeout(() => {
+        const days = new Date(y, mo, 0).getDate();
+        const rows = []; const counts = PILLARS.map(() => 0); const ideaIdx = PILLARS.map(() => 0); const chanIdx = PILLARS.map(() => 0);
+        let n = 0;
+        for (let d = 1; d <= days; d++) {
+          const date = new Date(y, mo - 1, d);
+          if (!POST_DAYS[freq].includes(date.getDay())) continue;
+          const pi = n % PILLARS.length; n++;
+          const p = PILLARS[pi];
+          const prefer = p.prefer.filter(c => channels.includes(c));
+          const pool = prefer.length ? prefer : channels;
+          const channel = pool[chanIdx[pi]++ % pool.length];
+          const idea = p.ideas[ideaIdx[pi]++ % p.ideas.length].replace('{focus}', focusRaw).replace('{month}', `tháng ${mo}`);
+          counts[pi]++;
+          rows.push({ date: `${String(d).padStart(2, '0')}/${String(mo).padStart(2, '0')}`, dow: DOW[date.getDay()], pillar: p, idea, channel, format: FORMAT_BY_CHANNEL[channel] });
+        }
+
+        const html = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-brand-muted">Tháng ${mo}/${y} · ${rows.length} bài · trọng tâm: <strong class="text-brand-slate">${esc(focusRaw)}</strong></span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${PILLARS.map((p, i) => `<div class="rounded-2xl px-3 py-2 ${p.color}"><p class="text-[11px] font-medium opacity-80">${p.key}</p><p class="font-display font-bold text-lg">${counts[i]} bài</p></div>`).join('')}
+            </div>
+            <div class="rounded-2xl border border-brand-border overflow-hidden">
+              <table class="w-full text-xs">
+                <thead class="bg-brand-roseLight/70 text-brand-roseDark"><tr>
+                  <th class="text-left font-semibold px-3 py-2 whitespace-nowrap">Ngày</th>
+                  <th class="text-left font-semibold px-3 py-2">Tuyến bài</th>
+                  <th class="text-left font-semibold px-3 py-2">Ý tưởng</th>
+                  <th class="text-left font-semibold px-3 py-2 whitespace-nowrap">Kênh · Định dạng</th>
+                </tr></thead>
+                <tbody>${rows.map(r => `<tr class="border-t border-brand-border/70 align-top">
+                  <td class="px-3 py-2 whitespace-nowrap"><span class="font-semibold">${r.date}</span><br><span class="text-brand-muted">${r.dow}</span></td>
+                  <td class="px-3 py-2"><span class="inline-block whitespace-nowrap text-[10px] font-semibold px-2 py-0.5 rounded-full ${r.pillar.color}">${r.pillar.key}</span></td>
+                  <td class="px-3 py-2 text-brand-slate">${esc(r.idea)}</td>
+                  <td class="px-3 py-2 text-brand-muted whitespace-nowrap">${r.channel}<br>${r.format}</td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-brand-muted italic">Case study dùng tên địa phương minh họa: cần thay bằng khách hàng thật và xin phép trước khi đăng.</p>
+          </div>`;
+
+        const raw = ['Ngày\tThứ\tTuyến bài\tÝ tưởng\tKênh\tĐịnh dạng\tPhụ trách\tTrạng thái']
+          .concat(rows.map(r => `${r.date}/${y}\t${r.dow}\t${r.pillar.key}\t${r.idea}\t${r.channel}\t${r.format}\t\tChưa làm`)).join('\n');
+        showOutput('ct', html, raw);
+        setBusy('btn-gen-calendar', false, 'Lập lịch nội dung', 'calendar-heart');
+      }, 550);
+    }
+
+    const SCRIPT_PRESETS = {
+      review: { subjectLabel: 'Sản phẩm', subject: 'Camera AI ColorVu 4MP ngoài trời', speakerLabel: 'Người dẫn / Nhân vật', speaker: 'Kỹ thuật viên DSS', durations: ['30 giây', '60 giây', '90 giây'], points: 'Ban đêm vẫn có màu, không cần đèn hồng ngoại\nAI phân biệt người và xe, giảm báo động giả\nChống nước IP67, bền nắng mưa miền Nam' },
+      install: { subjectLabel: 'Thiết bị cần hướng dẫn', subject: 'Camera IP PoE gắn tường', speakerLabel: 'Người dẫn / Nhân vật', speaker: 'Kỹ thuật viên DSS', durations: ['60 giây', '90 giây', '3 phút'], points: 'Dùng 1 dây mạng PoE vừa cấp nguồn vừa truyền hình\nCài vùng cảnh báo AI ngay trên app\nKiểm tra góc nhìn ban đêm trước khi bàn giao' },
+      mc: { subjectLabel: 'Tên sự kiện', subject: 'Lễ khai trương Showroom DSS Miền Nam – Chi nhánh Bình Dương', speakerLabel: 'Lãnh đạo phát biểu', speaker: 'Ông/Bà Giám đốc DSS Miền Nam', durations: ['45 phút', '60 phút', '90 phút'], points: 'Trình diễn camera AI tại khu trải nghiệm\nChính sách ưu đãi đại lý khai trương\nBốc thăm trúng thưởng' },
+      speech: { subjectLabel: 'Sự kiện', subject: 'Hội nghị Khách hàng & Đại lý DSS Miền Nam 2027', speakerLabel: 'Người phát biểu', speaker: 'Giám đốc DSS Miền Nam', durations: ['3 phút', '5 phút', '7 phút'], points: 'Cảm ơn đại lý đã đồng hành năm 2026\nĐịnh hướng 2027: giải pháp AI cho doanh nghiệp\nCam kết chính sách giá ổn định và hỗ trợ kỹ thuật tận nơi' },
+    };
+
+    function onScriptTypeChange() {
+      const p = SCRIPT_PRESETS[document.getElementById('sc-type').value];
+      document.getElementById('sc-subject-label').textContent = p.subjectLabel;
+      document.getElementById('sc-subject').value = p.subject;
+      document.getElementById('sc-speaker-label').textContent = p.speakerLabel;
+      document.getElementById('sc-speaker').value = p.speaker;
+      document.getElementById('sc-points').value = p.points;
+      document.getElementById('sc-duration').innerHTML = p.durations.map((d, i) => `<option ${i === 1 ? 'selected' : ''}>${d}</option>`).join('');
+    }
+
+    function sceneTable(rows) {
+      return `<div class="rounded-2xl border border-brand-border overflow-hidden"><table class="w-full text-xs"><thead class="bg-brand-roseLight/70 text-brand-roseDark"><tr><th class="text-left font-semibold px-3 py-2 whitespace-nowrap">Thời điểm</th><th class="text-left font-semibold px-3 py-2">Hình ảnh / Cảnh quay</th><th class="text-left font-semibold px-3 py-2">Lời thoại · Chữ trên màn hình</th></tr></thead><tbody>${rows.map(r => `<tr class="border-t border-brand-border/70 align-top"><td class="px-3 py-2 font-semibold whitespace-nowrap">${r[0]}</td><td class="px-3 py-2 text-brand-muted">${esc(r[1])}</td><td class="px-3 py-2">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+
+    function timeSlots(totalSec, n) {
+      const out = []; let t = 0;
+      const hook = Math.min(3, Math.round(totalSec * 0.08)) || 3;
+      out.push([0, hook]); t = hook;
+      const cta = Math.max(4, Math.round(totalSec * 0.12));
+      const step = (totalSec - hook - cta) / n;
+      for (let i = 0; i < n; i++) { const s = Math.round(t); t += step; out.push([s, Math.round(t)]); }
+      out.push([Math.round(t), totalSec]);
+      const f = s => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `0:${String(s).padStart(2, '0')}`;
+      return out.map(([a, b]) => `${f(a)}–${f(b)}`);
+    }
+
+    function generateScript() {
+      const type = document.getElementById('sc-type').value;
+      const subject = document.getElementById('sc-subject').value.trim() || 'Giải pháp camera DSS';
+      const speaker = document.getElementById('sc-speaker').value.trim() || 'Người dẫn';
+      const duration = document.getElementById('sc-duration').value;
+      const points = splitLines(document.getElementById('sc-points').value);
+      if (!points.length) points.push('Hình ảnh rõ nét ngày và đêm', 'Lắp đặt nhanh, bảo hành tận nơi');
+      setBusy('btn-gen-script', true, 'Đang soạn kịch bản...');
+
+      setTimeout(() => {
+        let html = '', raw = '';
+        const durNum = parseInt(duration, 10);
+        if (type === 'review' || type === 'install') {
+          const totalSec = duration.includes('phút') ? durNum * 60 : durNum;
+          let scenes;
+          if (type === 'review') {
+            const slots = timeSlots(totalSec, points.length + 1);
+            scenes = [[slots[0], 'Cận cảnh màn hình điện thoại: clip camera ghi lại cảnh ban đêm có màu, kẻ lạ đứng trước cổng', `"Nửa đêm có người lạ trước cổng nhà bạn, camera của bạn có nhìn rõ mặt không?" · TEXT: Camera nhà bạn có làm được thế này?`]];
+            scenes.push([slots[1], `${speaker} cầm ${subject} trước khu demo DSS`, `"Hôm nay mình review nhanh ${subject}, có 3 điểm anh chị cần biết."`]);
+            points.forEach((p, i) => scenes.push([slots[i + 2], i === 0 ? 'Split screen: camera thường vs camera mới quay cùng một góc lúc tối' : i === 1 ? 'Quay màn hình app: thông báo cảnh báo bật lên kèm ảnh chụp' : 'Cảnh camera ngoài trời dưới mưa / nắng gắt, cận logo và thông số', `"${cap(p)}." · TEXT: ${cap(p).split(',')[0]}`]));
+            scenes.push([slots[slots.length - 1], `${speaker} cười, chỉ tay vào màn hình; hiện logo DSS Miền Nam + số hotline`, '"Muốn xem demo tận nơi, nhắn ngay cho DSS Miền Nam nhé!" · TEXT: Nhắn tin để được tư vấn & khảo sát miễn phí']);
+          } else {
+            const steps = ['Chuẩn bị: camera, chân đế, dây mạng, switch PoE, khoan, vít nở', 'Chọn vị trí: cao 2,5–3m, tránh chĩa thẳng nguồn sáng', 'Đi dây & bấm đầu mạng, cắm vào switch PoE', 'Khoan, bắt chân đế, cố định camera', 'Kết nối đầu ghi / app, đặt mật khẩu mạnh', 'Căn góc nhìn, cài vùng cảnh báo AI', 'Kiểm tra ban đêm & bàn giao cho khách'];
+            const use = totalSec <= 60 ? [0, 2, 4, 5] : totalSec <= 90 ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
+            const slots = timeSlots(totalSec, use.length);
+            scenes = [[slots[0], 'Time-lapse lắp đặt hoàn chỉnh, kết thúc bằng hình ảnh rõ nét trên điện thoại', `"Lắp ${subject} chỉ trong 20 phút, làm đúng một lần là dùng bền nhiều năm." · TEXT: Lắp đúng ngay từ đầu`]];
+            use.forEach((s, i) => {
+              const tip = points[i] ? ` Lưu ý: ${points[i].toLowerCase()}.` : '';
+              scenes.push([slots[i + 1], `Cận tay ${speaker} thao tác: ${steps[s].split(':')[0].toLowerCase()}`, `Bước ${i + 1}: ${steps[s]}.${tip}`]);
+            });
+            scenes.push([slots[slots.length - 1], 'Logo DSS Miền Nam + QR tải tài liệu kỹ thuật', '"Cần tài liệu chi tiết hay hỗ trợ kỹ thuật, liên hệ DSS Miền Nam!" · TEXT: Lưu video lại để làm theo nhé']);
+          }
+          const caption = type === 'review'
+            ? `${subject}: ${points.map(p => p.toLowerCase()).join(', ')}. Nhắn DSS Miền Nam để xem demo tận nơi!`
+            : `Hướng dẫn lắp ${subject} đúng chuẩn trong vài bước. Lưu lại để làm theo, cần hỗ trợ cứ nhắn DSS Miền Nam nhé!`;
+          const tags = '#camera #cameraAI #anninh #DSSMienNam #' + (type === 'review' ? 'reviewcamera' : 'huongdanlapdat');
+          html = `<div class="space-y-4">
+            <div class="flex flex-wrap gap-2 text-[11px]"><span class="px-2.5 py-1 rounded-full bg-brand-roseLight text-brand-roseDark font-semibold">${duration}</span><span class="px-2.5 py-1 rounded-full bg-brand-lilacLight text-brand-lilacDark font-semibold">Khung dọc 9:16</span><span class="px-2.5 py-1 rounded-full bg-brand-blush border border-brand-border text-brand-muted">Nhân vật: ${esc(speaker)}</span></div>
+            ${sceneTable(scenes)}
+            <div class="p-3.5 rounded-2xl bg-brand-blush border border-brand-border"><p class="text-[11px] font-semibold text-brand-rose uppercase tracking-wider mb-1">Caption gợi ý</p><p class="text-sm">${esc(caption)}</p><p class="text-xs text-brand-lilac mt-1">${tags}</p></div>
+            <p class="text-[11px] text-brand-muted italic">Mẹo quay: 3 giây đầu phải có chuyển động hoặc cảnh thật, bật phụ đề vì phần lớn người xem tắt tiếng.</p>
+          </div>`;
+          raw = `KỊCH BẢN ${type === 'review' ? 'VIDEO REVIEW' : 'VIDEO HƯỚNG DẪN LẮP ĐẶT'}: ${subject} (${duration}, khung dọc 9:16)\n\n` + scenes.map(s => `[${s[0]}]\nHình ảnh: ${s[1]}\nLời thoại/Text: ${s[2]}`).join('\n\n') + `\n\nCaption: ${caption}\n${tags}`;
+        } else if (type === 'mc') {
+          const segs = [
+            ['Đón khách', 'Nhạc nền nhẹ, MC mời khách check-in và tham quan khu trải nghiệm', `Kính chào quý vị đại biểu, quý đại lý và quý khách hàng. Chào mừng quý vị đến với ${subject}. Trong lúc chờ khai mạc, mời quý vị tham quan khu trải nghiệm sản phẩm và check-in nhận quà lưu niệm.`],
+            ['Khai mạc', 'Nhạc hiệu, đèn sân khấu, video giới thiệu DSS Miền Nam', `Kính thưa quý vị, chương trình ${subject} xin phép được bắt đầu. Xin trân trọng giới thiệu các vị đại biểu và đại diện ban lãnh đạo DSS Miền Nam có mặt hôm nay.`],
+            ['Phát biểu', `Mời ${speaker} lên sân khấu`, `Để mở đầu chương trình, xin trân trọng kính mời ${speaker} lên phát biểu khai mạc. Xin quý vị một tràng pháo tay chào đón!`],
+            ['Nghi thức', 'Cắt băng khai trương / bấm nút khởi động, pháo giấy', `Và giờ là khoảnh khắc được chờ đợi nhất. Xin kính mời ${speaker} cùng quý đại biểu bước lên sân khấu thực hiện nghi thức khai trương. Chúng ta cùng đếm ngược: 3, 2, 1!`],
+            ...points.map((p, i) => [`Hoạt động ${i + 1}`, cap(p), `Kính thưa quý vị, tiếp theo chương trình là phần ${p.toLowerCase()}. ${i === 0 ? 'Đội ngũ kỹ sư DSS Miền Nam sẽ trực tiếp trình diễn để quý vị thấy rõ hiệu quả thực tế.' : 'Mời quý vị cùng theo dõi.'}`]),
+            ['Bế mạc', 'Chụp ảnh lưu niệm, mời dùng tiệc', `Một lần nữa, DSS Miền Nam xin chân thành cảm ơn sự hiện diện của quý vị. Kính mời quý vị cùng lên sân khấu chụp ảnh lưu niệm và dùng tiệc thân mật. Chúc quý vị sức khỏe, thành công và an tâm cùng DSS!`],
+          ];
+          const totalMin = durNum;
+          const per = Math.max(3, Math.floor(totalMin / segs.length));
+          let t = 0;
+          const timed = segs.map(s => { const st = t; t += per; return [`Phút ${st}–${Math.min(t, totalMin)}`, ...s]; });
+          html = `<div class="space-y-3">
+            <div class="flex flex-wrap gap-2 text-[11px]"><span class="px-2.5 py-1 rounded-full bg-brand-roseLight text-brand-roseDark font-semibold">${duration}</span><span class="px-2.5 py-1 rounded-full bg-brand-lilacLight text-brand-lilacDark font-semibold">Kịch bản MC</span></div>
+            ${timed.map(s => `<div class="p-4 rounded-2xl border border-brand-border"><div class="flex items-center justify-between mb-1.5"><p class="font-display font-semibold text-brand-slate">${esc(s[1])}</p><span class="text-[11px] text-brand-muted">${s[0]}</span></div><p class="text-xs text-brand-lilac mb-1.5">🎬 ${esc(s[2])}</p><p class="text-sm italic">"${esc(s[3])}"</p></div>`).join('')}
+          </div>`;
+          raw = `KỊCH BẢN MC: ${subject} (${duration})\n\n` + timed.map(s => `${s[1].toUpperCase()} (${s[0]})\nSân khấu: ${s[2]}\nMC: "${s[3]}"`).join('\n\n');
+        } else {
+          const long = durNum >= 5;
+          const paras = [
+            `Kính thưa quý vị đại biểu, quý đại lý, quý khách hàng và toàn thể anh chị em DSS Miền Nam thân mến!`,
+            `Thay mặt Ban lãnh đạo DSS Miền Nam, tôi xin gửi lời chào trân trọng và lời cảm ơn chân thành nhất đến quý vị đã dành thời gian có mặt tại ${subject} hôm nay.`,
+            ...points.map((p, i) => i === 0
+              ? `${cap(p)}. Mỗi công trình được bàn giao, mỗi khách hàng an tâm, đều có dấu ấn của quý vị. Thành công của DSS Miền Nam hôm nay là thành quả của sự tin tưởng và đồng hành đó.`
+              : `${cap(p)}. ${long ? 'Đây không chỉ là định hướng của riêng DSS, mà là cam kết chúng tôi muốn cùng quý vị hiện thực hóa, để mỗi giải pháp đến tay khách hàng đều thực sự tạo ra giá trị.' : ''}`.trim()),
+            long ? `Thị trường an ninh đang thay đổi rất nhanh. Khách hàng không chỉ cần một chiếc camera, họ cần một giải pháp đáng tin cậy và một đối tác luôn sẵn sàng hỗ trợ. Đó chính là vai trò mà DSS Miền Nam và quý đại lý cùng nhau đảm nhận.` : '',
+            `Một lần nữa, xin cảm ơn quý vị. Kính chúc quý vị sức khỏe, hạnh phúc và một năm mới thành công rực rỡ. Xin trân trọng cảm ơn!`,
+          ].filter(Boolean);
+          html = `<div class="space-y-3">
+            <div class="flex flex-wrap gap-2 text-[11px]"><span class="px-2.5 py-1 rounded-full bg-brand-roseLight text-brand-roseDark font-semibold">${duration}</span><span class="px-2.5 py-1 rounded-full bg-brand-lilacLight text-brand-lilacDark font-semibold">Người phát biểu: ${esc(speaker)}</span></div>
+            <div class="p-5 rounded-2xl bg-brand-blush border border-brand-border space-y-3 font-display text-[15px] leading-relaxed">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+            <p class="text-[11px] text-brand-muted italic">Gợi ý: ngắt nghỉ sau mỗi đoạn, nhìn xuống khán phòng khi nói lời cảm ơn. Tốc độ đọc khoảng 120–130 từ/phút.</p>
+          </div>`;
+          raw = `LỜI PHÁT BIỂU: ${speaker} tại ${subject} (${duration})\n\n` + paras.join('\n\n');
+        }
+        showOutput('sc', html, raw);
+        setBusy('btn-gen-script', false, 'Soạn kịch bản', 'clapperboard');
+      }, 600);
+    }
+
+    // ================= MODULE: TEAM BRIEF =================
+    function fillBriefExample() {
+      document.getElementById('bf-project').value = 'Hội thảo Camera AI Cần Thơ';
+      const d = new Date(); d.setDate(d.getDate() + 21);
+      document.getElementById('bf-deadline').value = d.toISOString().slice(0, 10);
+      document.getElementById('bf-notes').value =
+`hội thảo cần thơ giữa tháng 1, khoảng 120 đại lý
+mục tiêu chốt 20 đơn tại chỗ, thu 80 lead dự án
+Linh: thiết kế thư mời + backdrop, xong t6
+Nam: gọi mời đại lý, list 150, báo số xác nhận mỗi tối
+Thảo: kịch bản MC + slide giới thiệu sp mới
+Huy: booking ks, so 3 bg
+quà tặng ns 50tr, ưu tiên quà có logo`;
+    }
+
+    const ABBR = [[/(^|\s)sp(?=[\s,.]|$)/gi, '$1sản phẩm'], [/(^|\s)ks(?=[\s,.]|$)/gi, '$1khách sạn'], [/(^|\s)bg(?=[\s,.]|$)/gi, '$1báo giá'], [/(^|\s)ns(?=[\s,.]|$)/gi, '$1ngân sách'], [/(^|\s)kh(?=[\s,.]|$)/gi, '$1khách hàng'], [/(^|\s)đl(?=[\s,.]|$)/gi, '$1đại lý'], [/(^|\s)tk(?=[\s,.]|$)/gi, '$1thiết kế'], [/(^|\s)so(?=\s\d)/gi, '$1so sánh']];
+    const DOW_WORDS = { '2': 'Thứ Hai', '3': 'Thứ Ba', '4': 'Thứ Tư', '5': 'Thứ Năm', '6': 'Thứ Sáu', '7': 'Thứ Bảy' };
+    const ACCEPT = [
+      { re: /thiết kế|banner|backdrop|poster|key visual|thư mời|ấn phẩm|standee/, c: 'Đúng bộ nhận diện DSS, gửi 2 phương án để chọn, bàn giao kèm file gốc (AI/PSD) và file in đúng kích thước' },
+      { re: /gọi|xác nhận|list|danh sách/, c: 'File danh sách cập nhật trên Google Sheets (tên, SĐT, trạng thái), báo số xác nhận đúng giờ đã hẹn' },
+      { re: /kịch bản|slide|nội dung|bài|content|caption/, c: 'Đúng giọng thương hiệu, có thông điệp chính và lời kêu gọi hành động rõ ràng, gửi bản nháp cho chị duyệt trước 1 ngày' },
+      { re: /booking|khách sạn|địa điểm|báo giá|nhà cung cấp/, c: 'Tối thiểu 3 báo giá trên cùng một mặt bằng tiêu chí (sức chứa, âm thanh, ăn uống), kèm đề xuất lựa chọn và lý do' },
+      { re: /quay|chụp|video|clip/, c: 'Shot list được duyệt trước, bàn giao file gốc và bản dựng trong 48 giờ sau sự kiện' },
+      { re: /quà|in ấn|sản xuất/, c: 'Mẫu thực tế được duyệt trước khi sản xuất hàng loạt, đúng số lượng và hạn giao' },
+      { re: /báo cáo|số liệu|tổng hợp/, c: 'Số liệu có nguồn rõ ràng, có so sánh với KPI và 3 nhận định chính' },
+      { re: /kol|koc|influencer|reviewer/, c: 'Danh sách 3–5 KOL kèm chỉ số tương tác, báo giá và nội dung dự kiến' },
+    ];
+
+    function niceDate(dstr) {
+      if (!dstr) return '';
+      const d = new Date(dstr + 'T00:00:00');
+      return `${DOW[d.getDay()] === 'CN' ? 'Chủ Nhật' : DOW[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function generateBrief() {
+      const notesText = document.getElementById('bf-notes').value.trim();
+      if (!notesText) { showToast('Hãy gõ vài ý hoặc bấm "Dùng thử ghi chú mẫu"'); return; }
+      const project = document.getElementById('bf-project').value.trim() || 'Việc mới của team';
+      const deadline = document.getElementById('bf-deadline').value;
+      const me = document.getElementById('bf-pronoun').value;
+      const warm = document.getElementById('bf-tone').value === 'warm';
+      setBusy('btn-gen-brief', true, 'Đang viết brief...');
+
+      setTimeout(() => {
+        const expand = s => ABBR.reduce((acc, [re, rep]) => acc.replace(re, rep), s);
+        const lines = splitLines(notesText).map(expand);
+        const tasks = [], goals = [], context = [];
+        lines.forEach(l => {
+          const m = l.match(/^([A-ZĐÀ-Ỹ@][^\s:–\-]{0,14}(?:\s[A-ZĐÀ-Ỹ][^\s:–\-]{0,14}){0,2})\s*[:–\-]\s*(.+)$/u);
+          if (m) {
+            let work = m[2];
+            let due = '';
+            const dm = work.match(/,?\s*(?:xong|trước|deadline|hạn|dl)?\s*(t\s?([2-7])|thứ\s?([2-7])|cn|chủ nhật|(\d{1,2}\/\d{1,2}))\s*$/i);
+            if (dm) {
+              const n = dm[2] || dm[3];
+              due = n ? DOW_WORDS[n] + ' tuần này' : dm[4] ? `ngày ${dm[4]}` : 'Chủ Nhật tuần này';
+              work = work.slice(0, dm.index).replace(/[,;]\s*$/, '');
+            }
+            const parts = work.split(/,\s*/);
+            const main = cap(parts[0]);
+            const sub = parts.slice(1).map(cap);
+            const lowerW = work.toLowerCase();
+            const accept = ACCEPT.filter(a => a.re.test(lowerW)).map(a => a.c).slice(0, 2);
+            if (!accept.length) accept.push(`Gửi bản nháp cho ${me} xem trước deadline 1 ngày, hoàn thiện theo góp ý`);
+            tasks.push({ who: m[1].replace(/^@/, ''), main, sub, due: due || (deadline ? niceDate(deadline) : 'Chốt trong buổi họp tới'), accept: accept.map(a => a.replace('cho chị', `cho ${me}`)) });
+          } else if (/mục tiêu|kpi|chốt|đạt|lead|target/i.test(l)) goals.push(cap(l));
+          else context.push(cap(l));
+        });
+
+        const opener = warm
+          ? `Team ơi, ${me} gửi brief cho "${project}" nhé. Mọi người đọc kỹ phần việc của mình, có gì chưa rõ thì hỏi ${me} ngay hôm nay, thả ❤️ để ${me} biết là đã nhận nhé!`
+          : `Team, đây là brief cho "${project}". Mỗi bạn xác nhận phần việc của mình trong hôm nay.`;
+        const closer = warm
+          ? `Cảm ơn cả team nhiều! Mình cùng làm thật gọn gàng và đẹp nhé 🌸`
+          : `Cảm ơn team. Đúng hạn, đúng chất lượng.`;
+        const goalList = goals.length ? goals : [`Hoàn thành "${project}" đúng hạn, đúng chất lượng đã thống nhất`];
+
+        let raw = `📌 BRIEF: ${project.toUpperCase()}\n${deadline ? `⏳ Deadline chung: ${niceDate(deadline)}\n` : ''}\n${opener}\n\n🎯 MỤC TIÊU\n${goalList.map(g => '• ' + g).join('\n')}\n`;
+        if (context.length) raw += `\n📎 THÔNG TIN CẦN BIẾT\n${context.map(c => '• ' + c).join('\n')}\n`;
+        raw += `\n👥 PHÂN CÔNG\n`;
+        raw += tasks.length ? tasks.map((t, i) => `${i + 1}. @${t.who}: ${t.main}${t.sub.length ? '\n   ' + t.sub.map(s => '+ ' + s).join('\n   ') : ''}\n   ⏰ Hạn: ${t.due}\n   ✅ Nghiệm thu: ${t.accept.join('; ')}`).join('\n\n')
+          : `(Chưa có dòng nào dạng "Tên: việc". ${cap(me)} sẽ phân công trong buổi họp.)`;
+        raw += `\n\n🔁 CÁCH BÁO CÁO\n• Cập nhật tiến độ trong nhóm trước 17h mỗi ngày (Đã xong / Đang làm / Vướng gì)\n• Vướng ở đâu báo ${me} ngay, đừng đợi sát deadline\n\n${closer}`;
+
+        const html = `
+          <div class="space-y-4">
+            <div class="chat-bubble p-5 text-sm leading-relaxed whitespace-pre-line">${esc(raw)}</div>
+            ${tasks.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${tasks.map(t => `<div class="p-3 rounded-2xl border border-brand-border bg-white"><div class="flex items-center gap-2 mb-1"><span class="w-7 h-7 rounded-full bg-brand-roseLight text-brand-rose text-xs font-bold flex items-center justify-center">${esc(t.who.charAt(0))}</span><span class="font-semibold text-sm">${esc(t.who)}</span><span class="ml-auto text-[11px] text-brand-muted">${esc(t.due)}</span></div><p class="text-xs text-brand-slate">${esc(t.main)}</p></div>`).join('')}</div>` : ''}
+          </div>`;
+        showOutput('bf', html, raw);
+        setBusy('btn-gen-brief', false, 'Viết brief giao việc', 'send-horizontal');
+      }, 550);
     }
   </script>
 </body>
