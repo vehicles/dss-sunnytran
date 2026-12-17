@@ -258,39 +258,22 @@
         <span>Tổng quan</span>
       </button>
 
-      <p class="nav-group-label">Sáng tạo & Đối ngoại</p>
-      <div class="space-y-1">
-        <button onclick="switchTab('event')" id="nav-event" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
-          <i data-lucide="calendar-range" class="w-4 h-4"></i>
-          <span>Sự kiện & Chiến dịch</span>
-        </button>
-        <button onclick="switchTab('content')" id="nav-content" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
-          <i data-lucide="clapperboard" class="w-4 h-4"></i>
-          <span>Lịch nội dung & Kịch bản</span>
-        </button>
+      <div class="space-y-1 mt-1">
         <button onclick="switchTab('editor')" id="nav-editor" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span>Biên tập bản nháp</span>
+          <span>Biên tập</span>
         </button>
-        <button onclick="switchTab('partner')" id="nav-partner" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
-          <i data-lucide="mail-open" class="w-4 h-4"></i>
-          <span>Thư mời & Đại lý</span>
-        </button>
-      </div>
-
-      <p class="nav-group-label">Điều hành & Quản trị</p>
-      <div class="space-y-1">
         <button onclick="switchTab('review')" id="nav-review" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="scan-search" class="w-4 h-4"></i>
-          <span>Phản biện báo giá</span>
+          <span>Phản biện</span>
         </button>
         <button onclick="switchTab('report')" id="nav-report" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="presentation" class="w-4 h-4"></i>
-          <span>Báo cáo Ban Giám đốc</span>
+          <span>Báo cáo</span>
         </button>
         <button onclick="switchTab('brief')" id="nav-brief" class="nav-item w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <i data-lucide="send-horizontal" class="w-4 h-4"></i>
-          <span>Giao việc cho team</span>
+          <span>Giao việc</span>
         </button>
       </div>
 
@@ -298,7 +281,7 @@
         <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full text-left flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="book-heart" class="w-4 h-4"></i>
-            <span>Kho tri thức & Đã lưu</span>
+            <span>Thư viện</span>
           </span>
           <span id="sidebar-saved-count" class="text-[11px] font-semibold bg-brand-roseLight text-brand-rose px-2 py-0.5 rounded-full">0</span>
         </button>
@@ -384,33 +367,13 @@
         <!-- Quick Action Cards -->
         <div class="space-y-5">
           <div>
-            <h3 class="font-display text-base font-semibold text-brand-slate mb-3 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-rose"></i>Sáng tạo & Đối ngoại</h3>
+            <h3 class="font-display text-base font-semibold text-brand-slate mb-3 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-brand-lilac"></i>Trợ lý của chị</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <button onclick="switchTab('event')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
-                <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="calendar-range" class="w-5 h-5"></i></div>
-                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Lên khung Sự kiện / Chiến dịch</h4>
-                <p class="text-xs text-brand-muted leading-relaxed">Key Message, cấu trúc chương trình, timeline Trước – Trong – Sau và checklist giao team.</p>
-              </button>
-              <button onclick="switchTab('content')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
-                <div class="w-11 h-11 rounded-2xl bg-brand-lilacLight text-brand-lilac flex items-center justify-center mb-4 group-hover:bg-brand-lilac group-hover:text-white transition-colors"><i data-lucide="clapperboard" class="w-5 h-5"></i></div>
-                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Lịch nội dung & Kịch bản</h4>
-                <p class="text-xs text-brand-muted leading-relaxed">Content Calendar chia đều 4 tuyến bài, kịch bản video ngắn, MC khai trương và lời phát biểu lãnh đạo.</p>
-              </button>
               <button onclick="switchTab('editor')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
                 <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
                 <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Biên tập bản nháp của team</h4>
                 <p class="text-xs text-brand-muted leading-relaxed">Chuẩn hóa giọng văn B2B, quy đổi thông số camera thành lợi ích thực tế và góp ý cho nhân sự.</p>
               </button>
-              <button onclick="switchTab('partner')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
-                <div class="w-11 h-11 rounded-2xl bg-brand-lilacLight text-brand-lilac flex items-center justify-center mb-4 group-hover:bg-brand-lilac group-hover:text-white transition-colors"><i data-lucide="mail-open" class="w-5 h-5"></i></div>
-                <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Thư mời & Tài liệu đại lý</h4>
-                <p class="text-xs text-brand-muted leading-relaxed">Hai phiên bản cùng lúc: Email trang trọng và tin nhắn Zalo ngắn gọn gửi đại lý, nhà thầu SI.</p>
-              </button>
-            </div>
-          </div>
-          <div>
-            <h3 class="font-display text-base font-semibold text-brand-slate mb-3 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-brand-lilac"></i>Điều hành & Quản trị</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <button onclick="switchTab('review')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
                 <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="scan-search" class="w-5 h-5"></i></div>
                 <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Phản biện đề xuất & báo giá</h4>
@@ -1045,7 +1008,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       <section id="view-library" class="hidden fade-in space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="font-display text-xl font-bold text-brand-slate">Kho tri thức DSS Miền Nam & Thư viện đã lưu</h2>
+            <h2 class="font-display text-xl font-bold text-brand-slate">Thư viện</h2>
             <p class="text-xs text-brand-muted mt-0.5">Lưu trữ thông tin nền để Claude luôn viết đúng giọng thương hiệu, cùng toàn bộ tài liệu bạn đã lưu.</p>
           </div>
           <div class="inline-flex bg-brand-petal/70 p-1 rounded-xl self-start">
@@ -1117,14 +1080,11 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-brand-border z-30 flex items-center gap-1 px-2 py-2 overflow-x-auto no-scrollbar">
     <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="mobile-nav-item active shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="flower-2" class="w-5 h-5"></i><span class="text-[10px] font-medium">Tổng quan</span></button>
+    <button onclick="switchTab('editor')" id="mnav-editor" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-medium">Biên tập</span></button>
     <button onclick="switchTab('review')" id="mnav-review" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="scan-search" class="w-5 h-5"></i><span class="text-[10px] font-medium">Phản biện</span></button>
     <button onclick="switchTab('report')" id="mnav-report" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="presentation" class="w-5 h-5"></i><span class="text-[10px] font-medium">Báo cáo</span></button>
     <button onclick="switchTab('brief')" id="mnav-brief" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="send-horizontal" class="w-5 h-5"></i><span class="text-[10px] font-medium">Giao việc</span></button>
-    <button onclick="switchTab('content')" id="mnav-content" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="clapperboard" class="w-5 h-5"></i><span class="text-[10px] font-medium">Nội dung</span></button>
-    <button onclick="switchTab('event')" id="mnav-event" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="calendar-range" class="w-5 h-5"></i><span class="text-[10px] font-medium">Sự kiện</span></button>
-    <button onclick="switchTab('editor')" id="mnav-editor" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-medium">Biên tập</span></button>
-    <button onclick="switchTab('partner')" id="mnav-partner" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="mail-open" class="w-5 h-5"></i><span class="text-[10px] font-medium">Đại lý</span></button>
-    <button onclick="switchTab('library')" id="mnav-library" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="book-heart" class="w-5 h-5"></i><span class="text-[10px] font-medium">Đã lưu</span></button>
+    <button onclick="switchTab('library')" id="mnav-library" class="mobile-nav-item shrink-0 min-w-[64px] flex flex-col items-center gap-1 px-2 py-1 text-brand-muted"><i data-lucide="book-heart" class="w-5 h-5"></i><span class="text-[10px] font-medium">Thư viện</span></button>
   </nav>
 
   <!-- Giao việc bằng giọng nói -->
@@ -1143,16 +1103,12 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
         </button>
         <p id="voice-state" class="text-xs text-brand-muted text-center">Bấm micro rồi nói việc cần làm</p>
       </div>
-      <textarea id="voice-text" rows="4" placeholder="VD: Soạn thư mời đại lý dự hội thảo camera AI ngày 22 tháng 1 ở White Palace" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10"></textarea>
+      <textarea id="voice-text" rows="4" placeholder="VD: Giao Linh thiết kế backdrop hội thảo Cần Thơ, xong trước thứ Sáu; Nam gọi mời 150 đại lý" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10"></textarea>
       <div>
         <label class="block text-xs font-semibold text-brand-slate mb-1.5">Giao cho</label>
         <select id="voice-target" class="w-full text-sm px-3 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose">
           <option value="auto">Tự chọn trợ lý phù hợp</option>
-          <option value="event">Kế hoạch sự kiện</option>
-          <option value="calendar">Lịch nội dung</option>
-          <option value="script">Kịch bản video / MC / phát biểu</option>
           <option value="editor">Biên tập bài viết</option>
-          <option value="partner">Thư mời / thư gửi đại lý</option>
           <option value="review">Phản biện đề xuất / báo giá</option>
           <option value="report">Tóm tắt báo cáo</option>
           <option value="brief">Brief giao việc cho team</option>
@@ -3157,6 +3113,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       event: 'Kế hoạch sự kiện', calendar: 'Lịch nội dung', script: 'Kịch bản', editor: 'Biên tập bài viết',
       partner: 'Thư gửi đại lý', review: 'Phản biện đề xuất', report: 'Tóm tắt báo cáo', brief: 'Brief giao việc', reminder: 'Việc cần nhớ',
     };
+    const VOICE_ALLOWED = ['editor', 'review', 'report', 'brief', 'reminder'];
     const voice = { rec: null, listening: false, base: '' };
 
     function openVoice() {
@@ -3215,11 +3172,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
         ['reminder', /nhắc|ghi nhớ|đừng quên|việc cần nhớ/],
         ['review', /báo giá|proposal|phản biện|duyệt|đề xuất của|rà soát/],
         ['report', /báo cáo|tổng kết|kpi|số liệu/],
-        ['script', /kịch bản|video|tiktok|reels|mc|phát biểu|diễn văn/],
-        ['partner', /thư mời|thư ngỏ|gửi đại lý|mời đại lý|zalo|thông báo sản phẩm/],
-        ['calendar', /lịch đăng|lịch nội dung|lịch bài|kế hoạch nội dung|content/],
         ['editor', /sửa bài|biên tập|viết lại|chuốt|sửa giúp|caption/],
-        ['event', /sự kiện|hội thảo|hội nghị|khai trương|tri ân|ra mắt/],
         ['brief', /giao|phân công|brief|team|nhân viên|bạn .* làm/],
       ];
       const hit = rules.find(([, re]) => re.test(s));
@@ -3241,11 +3194,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
 Chỉ trả về một đối tượng JSON, không giải thích, không markdown.
 Dạng: {"tool": "...", "fields": {...}}
 Các tool và fields (bỏ trường không có thông tin):
-- event (lên kế hoạch sự kiện): name, goal (một trong: "Ra mắt dòng camera mới" | "Tri ân đại lý miền Nam" | "Hội thảo giải pháp AI/B2B" | "Chiến dịch theo mùa"), audience ("Đại lý & Nhà thầu SI" | "Doanh nghiệp / Nhà xưởng" | "Hộ gia đình & Cửa hàng"), timeplace, budget
-- calendar (lịch đăng bài): month ("YYYY-MM"), focus, freq (2|3|4|5 bài/tuần)
-- script (kịch bản): type ("review" video ngắn review | "install" hướng dẫn lắp đặt | "mc" MC sự kiện | "speech" lời phát biểu lãnh đạo), subject, speaker, points (các ý, mỗi ý một dòng)
 - editor (biên tập một bản nháp có sẵn): draft
-- partner (thư mời/thư gửi đại lý, đối tác): type ("Thư mời sự kiện" | "Thư ngỏ hợp tác" | "Thông báo sản phẩm mới"), name (người nhận), time (thời gian, địa điểm), highlight
 - review (phản biện báo giá/đề xuất): type ("Báo giá sự kiện / thi công" | "Proposal của agency" | "Kế hoạch truyền thông" | "Đề xuất của team nội bộ"), budget, content
 - report (tóm tắt báo cáo): type ("tháng" | "quý" | "sự kiện"), period, data
 - brief (giao việc cho nhân viên, team): project, deadline ("YYYY-MM-DD"), notes (ghi lại đầy đủ ý: ai làm gì, hạn khi nào, mỗi ý một dòng)
@@ -3254,8 +3203,19 @@ ${forced ? `Bắt buộc dùng tool "${forced}".` : 'Chọn tool phù hợp nh�
       const out = await callAI(sys, text, 2000);
       const m = out.match(/\{[\s\S]*\}/);
       if (!m) throw new Error('AI trả lời không đúng dạng');
-      const j = JSON.parse(m[0]);
-      if (!VOICE_TOOLS[j.tool]) throw new Error('AI không chọn được trợ lý');
+      let j;
+      try { j = JSON.parse(m[0]); } catch (e) {
+        // AI đôi khi xuống dòng thật trong chuỗi JSON: đổi thành \n rồi đọc lại
+        let fixed = '', inStr = false, esc = false;
+        for (const ch of m[0]) {
+          if (inStr && !esc && ch === '\n') { fixed += '\\n'; continue; }
+          if (ch === '"' && !esc) inStr = !inStr;
+          esc = ch === '\\' && !esc;
+          fixed += ch;
+        }
+        j = JSON.parse(fixed);
+      }
+      if (!VOICE_TOOLS[j.tool] || !VOICE_ALLOWED.includes(j.tool)) throw new Error('AI không chọn được trợ lý');
       return { tool: forced || j.tool, fields: j.fields || {} };
     }
 
