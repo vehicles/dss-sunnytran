@@ -2981,15 +2981,16 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     }
 
     // ================= ĐỒNG BỘ FIREBASE =================
-    // Cấu hình web app Firebase (công khai theo thiết kế của Firebase; bảo mật nằm ở firestore.rules)
+    // Cấu hình web app Firebase (công khai theo thiết kế của Firebase; bảo mật nằm ở database.rules.json)
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyB9YXpVM_mFCXdk_zG7W-WCVqtQg1Hjrbo',
       authDomain: 'dss-sunnytran.firebaseapp.com',
+      databaseURL: 'https://dss-sunnytran-default-rtdb.asia-southeast1.firebasedatabase.app',
       projectId: 'dss-sunnytran',
       storageBucket: 'dss-sunnytran.firebasestorage.app',
       messagingSenderId: '200324357342',
-      appId: '1:200324357342:web:21f87c4380029b7254364f',
-      measurementId: 'G-YH48PFJCYG',
+      appId: '1:200324357342:web:f494d85fc2a4e51e54364f',
+      measurementId: 'G-T0TFFSDC7M',
     };
     const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
     const DEVICE_ID = (() => {
@@ -2999,7 +3000,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     })();
     const cloud = { fb: null, on: false, ready: false, lastSync: null, error: '', pushTimer: null, applying: false, unsub: null };
     const SYNC_EXCLUDE = ['dss_fbconfig', 'dss_device', 'dss_ai'];
-    // Không đăng nhập: mọi máy dùng chung một tài liệu Firestore có mã khó đoán
+    // Không đăng nhập: mọi máy dùng chung một nhánh Realtime Database có mã khó đoán
     const SYNC_SPACE = 'DRYcsjSnY-VqumuRfmuK';
 
     function firebaseConfig() {
@@ -3011,13 +3012,13 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       renderSyncStatus();
       if (!cfg || cloud.fb) return;
       try {
-        const [appMod, fsMod] = await Promise.all([
+        const [appMod, dbMod] = await Promise.all([
           import(FIREBASE_SDK + 'firebase-app.js'),
-          import(FIREBASE_SDK + 'firebase-firestore.js'),
+          import(FIREBASE_SDK + 'firebase-database.js'),
         ]);
         const app = appMod.initializeApp(cfg);
-        const db = fsMod.getFirestore(app);
-        cloud.fb = { db, fsMod };
+        const db = dbMod.getDatabase(app);
+        cloud.fb = { db, dbMod };
         cloud.on = true;
         startCloudSync();
       } catch (e) {
@@ -3027,15 +3028,15 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     }
 
     function userDoc() {
-      return cloud.fb.fsMod.doc(cloud.fb.db, 'spaces', SYNC_SPACE);
+      return cloud.fb.dbMod.ref(cloud.fb.db, 'spaces/' + SYNC_SPACE);
     }
 
     function startCloudSync() {
-      const { fsMod } = cloud.fb;
+      const { dbMod } = cloud.fb;
       let first = true;
-      cloud.unsub = fsMod.onSnapshot(userDoc(), snap => {
-        if (snap.metadata.hasPendingWrites) return;
-        const remote = snap.exists() ? snap.data() : null;
+      cloud.unsub = dbMod.onValue(userDoc(), snap => {
+        const remote = snap.exists() ? snap.val() : null;
+        cloud.error = '';
         if (first) {
           first = false;
           if (!remote || !remote.data) { cloudPushNow(); return; }
@@ -3045,7 +3046,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
         }
         if (remote && remote.device !== DEVICE_ID) applyRemote(remote);
       }, err => {
-        cloud.error = err.code === 'permission-denied' ? 'Firestore từ chối truy cập, kiểm tra Security Rules' : err.message;
+        cloud.error = /permission/i.test(err.code || err.message) ? 'Realtime Database từ chối truy cập, kiểm tra Rules' : err.message;
         cloud.on = false;
         renderSyncStatus();
       });
@@ -3073,7 +3074,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       const data = collectLocalData();
       SYNC_EXCLUDE.forEach(k => delete data[k]);
       try {
-        await cloud.fb.fsMod.setDoc(userDoc(), { data, device: DEVICE_ID, updatedAt: cloud.fb.fsMod.serverTimestamp() });
+        await cloud.fb.dbMod.set(userDoc(), { data, device: DEVICE_ID, updatedAt: cloud.fb.dbMod.serverTimestamp() });
         cloud.lastSync = new Date(); cloud.error = '';
         if (manual) showToast('Đã đồng bộ');
       } catch (e) {
