@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trợ lý Marketing — DSS Miền Nam</title>
+  <title>Trợ lý của Sunny</title>
   <!-- Google Fonts: Be Vietnam Pro (body) & Lora (headings) — mềm mại, hỗ trợ tiếng Việt tốt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,9 +158,25 @@
   <div id="settings-modal" class="hidden fixed inset-0 z-[60] bg-brand-slate/30 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" onclick="if (event.target === this) toggleSettings(false)">
     <div class="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl soft-card p-5 sm:p-6 space-y-5 fade-in">
       <div class="flex items-center justify-between">
-        <h3 class="font-display text-lg font-bold text-brand-slate flex items-center gap-2"><i data-lucide="settings-2" class="w-5 h-5 text-brand-rose"></i>Cài đặt AI & dữ liệu</h3>
+        <h3 class="font-display text-lg font-bold text-brand-slate flex items-center gap-2"><i data-lucide="settings-2" class="w-5 h-5 text-brand-rose"></i>Cài đặt</h3>
         <button onclick="toggleSettings(false)" class="text-brand-muted hover:text-brand-rose p-1" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
+
+      <!-- Giao diện -->
+      <section class="rounded-2xl border border-brand-border p-4 space-y-3">
+        <div class="flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Màu giao diện</p></div>
+        <div id="theme-options" class="grid grid-cols-5 gap-2"></div>
+        <div class="space-y-2.5 pt-3 border-t border-brand-border/70">
+          <button onclick="toggleFlowers()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
+            <span class="flex items-center gap-2"><i data-lucide="flower-2" class="w-4 h-4 text-brand-rose"></i>Hoa nền</span>
+            <span id="sw-flowers" class="switch"></span>
+          </button>
+          <button onclick="togglePetals()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
+            <span class="flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4 text-brand-rose"></i>Cánh hoa bay nhẹ</span>
+            <span id="sw-petals" class="switch"></span>
+          </button>
+        </div>
+      </section>
 
       <!-- Tài khoản & đồng bộ -->
       <section class="rounded-2xl border border-brand-border p-4 space-y-3">
@@ -171,11 +187,6 @@
           <button id="btn-sync-now" onclick="cloudPushNow(true)" class="hidden inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Đồng bộ ngay</button>
           <button id="btn-logout" onclick="cloudSignOut()" class="hidden inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-roseDark px-3 py-2.5 rounded-xl"><i data-lucide="log-out" class="w-4 h-4"></i>Đăng xuất</button>
         </div>
-        <details id="fb-config-box" class="text-xs">
-          <summary class="cursor-pointer text-brand-muted hover:text-brand-rose">Cấu hình Firebase (dành cho người cài đặt)</summary>
-          <textarea id="fb-config-input" rows="5" placeholder='Dán firebaseConfig, ví dụ: { "apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..." }' class="mt-2 w-full font-mono text-[11px] px-3 py-2 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose"></textarea>
-          <button onclick="saveFirebaseConfig()" class="mt-2 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-lg">Lưu cấu hình</button>
-        </details>
       </section>
 
       <!-- AI -->
@@ -225,33 +236,6 @@
 
   <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="onAvatarFile(this)">
 
-  <!-- Bảng chọn giao diện -->
-  <div id="theme-panel" class="hidden fixed z-50 top-14 right-3 md:top-16 md:right-8 w-[300px] bg-white rounded-3xl border border-brand-border soft-card p-5 fade-in">
-    <div class="flex items-center justify-between mb-3">
-      <p class="font-display font-semibold text-brand-slate">Chọn màu giao diện</p>
-      <button onclick="toggleThemePanel(false)" class="text-brand-muted hover:text-brand-rose p-1" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
-    </div>
-    <div id="theme-options" class="grid grid-cols-5 gap-2 mb-4"></div>
-    <div class="flex items-center gap-3 py-3 border-t border-brand-border/70">
-      <span class="avatar-slot w-10 h-10 rounded-full bg-brand-rose text-white text-xs font-semibold flex items-center justify-center overflow-hidden shrink-0"></span>
-      <div class="flex-1 min-w-0">
-        <p class="text-sm font-semibold text-brand-slate">Ảnh đại diện</p>
-        <div class="flex gap-3 text-xs">
-          <button onclick="pickAvatar()" class="font-semibold text-brand-rose hover:underline">Tải ảnh lên</button>
-          <button id="avatar-remove" onclick="removeAvatar()" class="text-brand-muted hover:text-brand-roseDark hidden">Gỡ ảnh</button>
-        </div>
-      </div>
-    </div>
-    <div class="space-y-2.5 pt-3 border-t border-brand-border/70">
-      <button onclick="toggleFlowers()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
-        <span class="flex items-center gap-2"><i data-lucide="flower-2" class="w-4 h-4 text-brand-rose"></i>Hoa nền</span>
-        <span id="sw-flowers" class="switch"></span>
-      </button>
-      <button onclick="togglePetals()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
-        <span class="flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4 text-brand-rose"></i>Cánh hoa bay nhẹ</span>
-        <span id="sw-petals" class="switch"></span>
-      </button>
-    </div>
   </div>
 
   <!-- Sidebar Navigation (Desktop) -->
@@ -261,8 +245,8 @@
       <div class="flex items-center gap-3">
         <button onclick="pickAvatar()" title="Đổi ảnh đại diện" class="avatar-slot w-11 h-11 rounded-full banner-floral text-white text-sm font-display font-bold flex items-center justify-center overflow-hidden ring-2 ring-brand-roseLight shadow-sm shrink-0"></button>
         <div>
-          <h1 class="font-display font-bold text-base text-brand-slate leading-tight">DSS Miền Nam</h1>
-          <p class="text-[11px] font-medium text-brand-muted uppercase tracking-wider">Marketing Co-pilot</p>
+          <h1 class="font-display font-bold text-base text-brand-slate leading-tight">Trợ lý của Sunny</h1>
+          <p class="text-[11px] font-medium text-brand-muted uppercase tracking-wider">DSS Miền Nam</p>
         </div>
       </div>
     </div>
@@ -319,7 +303,7 @@
           <span id="sidebar-saved-count" class="text-[11px] font-semibold bg-brand-roseLight text-brand-rose px-2 py-0.5 rounded-full">0</span>
         </button>
         <button onclick="toggleSettings(true)" class="w-full mt-1 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-brand-muted hover:bg-brand-blush hover:text-brand-slate transition-colors text-left">
-          <span class="flex items-center gap-3"><i data-lucide="settings-2" class="w-4 h-4"></i><span>Cài đặt AI</span></span>
+          <span class="flex items-center gap-3"><i data-lucide="settings-2" class="w-4 h-4"></i><span>Cài đặt</span></span>
           <span id="ai-status-dot" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-blush text-brand-muted">Mẫu</span>
         </button>
       </div>
@@ -332,11 +316,11 @@
     <div class="flex items-center gap-2.5">
       <button onclick="pickAvatar()" aria-label="Đổi ảnh đại diện" class="avatar-slot w-9 h-9 rounded-full banner-floral text-white text-xs font-display font-bold flex items-center justify-center overflow-hidden ring-2 ring-brand-roseLight shrink-0"></button>
       <div>
-        <h1 class="font-display font-bold text-sm text-brand-slate leading-none">DSS Miền Nam</h1>
-        <p class="text-[10px] text-brand-muted mt-0.5">Marketing Co-pilot</p>
+        <h1 class="font-display font-bold text-sm text-brand-slate leading-none">Trợ lý của Sunny</h1>
+        <p class="text-[10px] text-brand-muted mt-0.5">DSS Miền Nam</p>
       </div>
     </div>
-    <div class="flex items-center gap-2"><button onclick="toggleSettings(true)" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Cài đặt AI và dữ liệu"><i data-lucide="settings-2" class="w-4 h-4"></i></button><button onclick="toggleThemePanel()" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Đổi màu giao diện"><i data-lucide="palette" class="w-4 h-4"></i></button></div>
+    <div class="flex items-center gap-2"><button onclick="toggleSettings(true)" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Cài đặt"><i data-lucide="settings-2" class="w-4 h-4"></i></button></div>
   </header>
 
   <!-- Main Content Area -->
@@ -352,12 +336,12 @@
           <span></span>
         </span>
         <div class="h-4 w-px bg-brand-border"></div>
-        <button onclick="toggleThemePanel()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-full transition-colors">
-          <i data-lucide="palette" class="w-3.5 h-3.5"></i> Đổi màu
+        <button onclick="toggleSettings(true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-petal px-3 py-1.5 rounded-full transition-colors">
+          <i data-lucide="settings-2" class="w-3.5 h-3.5"></i> Cài đặt
         </button>
         <div class="h-4 w-px bg-brand-border"></div>
         <div class="flex items-center gap-2">
-          <button onclick="pickAvatar()" title="Đổi ảnh đại diện" class="avatar-slot w-8 h-8 rounded-full bg-brand-rose text-white flex items-center justify-center text-xs font-semibold overflow-hidden ring-2 ring-brand-roseLight hover:ring-brand-rose/40 transition"></button>
+          <span class="avatar-slot w-8 h-8 rounded-full bg-brand-rose text-white flex items-center justify-center text-xs font-semibold overflow-hidden ring-2 ring-brand-roseLight"></span>
           <span class="text-xs font-semibold text-brand-slate">Sunny Tran</span>
         </div>
       </div>
@@ -379,10 +363,7 @@
             <div>
               <p class="text-xs font-medium text-white/85 uppercase tracking-widest mb-2 flex items-center gap-1.5"><i data-lucide="sparkle" class="w-3.5 h-3.5"></i><span id="greeting-time">Chào buổi sáng</span></p>
               <div class="flex items-center gap-4">
-                <button onclick="pickAvatar()" title="Bấm để đổi ảnh đại diện" class="group relative shrink-0">
-                  <span class="avatar-slot w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 text-white text-xl font-display font-bold flex items-center justify-center overflow-hidden ring-4 ring-white/40"></span>
-                  <span class="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-white text-brand-rose flex items-center justify-center shadow group-hover:scale-110 transition-transform"><i data-lucide="camera" class="w-3.5 h-3.5"></i></span>
-                </button>
+                <span class="avatar-slot w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full bg-white/20 text-white text-xl font-display font-bold flex items-center justify-center overflow-hidden ring-4 ring-white/40"></span>
                 <div>
                   <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Sunny Tran</h2>
                   <p class="text-xs sm:text-sm text-white/85 font-medium mt-0.5">Giám đốc Marketing · DSS Miền Nam</p>
@@ -2452,20 +2433,6 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       showToast('Đã đổi sang màu ' + t.name + ' 🌸');
     }
 
-    function toggleThemePanel(force) {
-      const panel = document.getElementById('theme-panel');
-      const show = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !show);
-      if (show) { renderThemeOptions(); lucide.createIcons(); }
-    }
-
-    document.addEventListener('click', e => {
-      const panel = document.getElementById('theme-panel');
-      if (!panel || panel.classList.contains('hidden')) return;
-      if (!document.contains(e.target) || panel.contains(e.target) || e.target.closest('[onclick*="toggleThemePanel"]')) return;
-      panel.classList.add('hidden');
-    });
-
     function applyFlowers(on) {
       document.body.classList.toggle('no-flowers', !on);
       document.getElementById('sw-flowers').classList.toggle('on', on);
@@ -2592,10 +2559,9 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       if (show) {
         const a = getAi();
         setAiProvider(a.provider, true);
-        const cfg = localStorage.getItem('dss_fbconfig');
-        document.getElementById('fb-config-input').value = cfg || '';
         renderSyncStatus();
-        toggleThemePanel(false);
+        renderThemeOptions();
+        initDecoration();
         lucide.createIcons();
       }
     }
@@ -3018,11 +2984,20 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       renderAvatar();
       initDecoration();
       renderAiStatus();
+      if (document.getElementById('theme-options')) renderThemeOptions();
     }
 
     // ================= ĐỒNG BỘ FIREBASE =================
-    // Điền firebaseConfig của project vào đây (không phải bí mật), hoặc dán trong Cài đặt
-    const FIREBASE_CONFIG = null;
+    // Cấu hình web app Firebase (công khai theo thiết kế của Firebase; bảo mật nằm ở firestore.rules)
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyB9YXpVM_mFCXdk_zG7W-WCVqtQg1Hjrbo',
+      authDomain: 'dss-sunnytran.firebaseapp.com',
+      projectId: 'dss-sunnytran',
+      storageBucket: 'dss-sunnytran.firebasestorage.app',
+      messagingSenderId: '200324357342',
+      appId: '1:200324357342:web:21f87c4380029b7254364f',
+      measurementId: 'G-YH48PFJCYG',
+    };
     const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
     const DEVICE_ID = (() => {
       let id = localStorage.getItem('dss_device');
@@ -3033,24 +3008,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     const SYNC_EXCLUDE = ['dss_fbconfig', 'dss_device'];
 
     function firebaseConfig() {
-      if (FIREBASE_CONFIG) return FIREBASE_CONFIG;
-      try { return JSON.parse(localStorage.getItem('dss_fbconfig')); } catch (e) { return null; }
-    }
-
-    function saveFirebaseConfig() {
-      let raw = document.getElementById('fb-config-input').value.trim();
-      if (!raw) { localStorage.removeItem('dss_fbconfig'); showToast('Đã xóa cấu hình Firebase'); renderSyncStatus(); return; }
-      // Chấp nhận cả đoạn "const firebaseConfig = {...};" copy từ Firebase console
-      raw = raw.replace(/^[^{]*/, '').replace(/;?\s*$/, '').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
-      try {
-        const cfg = JSON.parse(raw);
-        if (!cfg.apiKey || !cfg.projectId) throw new Error();
-        localStorage.setItem('dss_fbconfig', JSON.stringify(cfg));
-        showToast('Đã lưu cấu hình, đang kết nối Firebase...');
-        initCloud();
-      } catch (e) {
-        showToast('Cấu hình không hợp lệ');
-      }
+      return FIREBASE_CONFIG;
     }
 
     async function initCloud() {
@@ -3172,7 +3130,6 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       if (!el) return;
       const cfg = firebaseConfig();
       const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
-      document.getElementById('fb-config-box').open = !cfg && !FIREBASE_CONFIG;
       if (!cfg) {
         el.innerHTML = 'Chưa bật đồng bộ. Dữ liệu đang lưu trên trình duyệt của máy này.';
         show('btn-login', false); show('btn-logout', false); show('btn-sync-now', false);
