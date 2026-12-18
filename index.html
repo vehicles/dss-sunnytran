@@ -154,6 +154,7 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
+  <input id="attach-input" type="file" multiple class="hidden" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,image/png,image/jpeg,image/webp,image/gif" onchange="filesPicked(this)">
 
   <!-- Hoa nền trang trí -->
   <svg width="0" height="0" style="position:absolute">
@@ -396,6 +397,18 @@
           </div>
         </div>
 
+        <!-- Gửi file cho trợ lý -->
+        <div data-drop="home" class="bg-white rounded-3xl border border-dashed border-brand-rose/40 soft-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 transition-all">
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <div class="w-11 h-11 shrink-0 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center"><i data-lucide="paperclip" class="w-5 h-5"></i></div>
+            <div class="min-w-0">
+              <p class="font-display font-bold text-[15px] text-brand-slate">Có file cần đọc?</p>
+              <p class="text-xs text-brand-muted mt-0.5">Gửi PDF, Word, Excel hoặc ảnh (hoặc kéo thả vào đây), trợ lý đọc rồi trả lời chị ngay.</p>
+            </div>
+          </div>
+          <button onclick="pickFiles('home')" class="shrink-0 inline-flex items-center justify-center gap-2 bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm px-5 py-2.5 rounded-2xl shadow-sm transition-all"><i data-lucide="paperclip" class="w-4 h-4"></i>Chọn file</button>
+        </div>
+
         <!-- Quick Action Cards -->
         <div class="space-y-5">
           <div>
@@ -572,6 +585,10 @@
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Dán bản nháp thô từ team</label>
               <textarea id="ed-input" rows="8" placeholder="Dán bài PR, caption fanpage, nội dung giới thiệu camera hoặc thông báo từ nhân sự vào đây..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+              <div class="mt-2 flex flex-wrap items-center gap-1.5" data-drop="ed">
+                <button type="button" onclick="pickFiles('ed')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight/60 hover:bg-brand-roseLight px-3 py-1.5 rounded-xl transition-colors"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Đính kèm file nháp</button>
+                <div id="ed-files" class="hidden contents"></div>
+              </div>
             </div>
 
             <div>
@@ -737,6 +754,10 @@
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Dán nội dung đề xuất / báo giá</label>
               <textarea id="rv-input" rows="13" placeholder="Dán nguyên văn nội dung, mỗi hạng mục chi phí một dòng là tốt nhất (VD: Sân khấu, LED: 65.000.000đ)..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+              <div class="mt-2 flex flex-wrap items-center gap-1.5" data-drop="rv">
+                <button type="button" onclick="pickFiles('rv')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight/60 hover:bg-brand-roseLight px-3 py-1.5 rounded-xl transition-colors"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Đính kèm đề xuất / báo giá</button>
+                <div id="rv-files" class="hidden contents"></div>
+              </div>
             </div>
             <button onclick="generateReview()" id="btn-gen-review" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
               <i data-lucide="scan-search" class="w-4 h-4"></i><span>Phản biện ngay</span>
@@ -799,6 +820,10 @@
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Số liệu thô & ghi chú</label>
               <textarea id="rp-input" rows="12" placeholder="Lead mới: 286 / KPI 350&#10;Reach fanpage: 412.000 (KPI 300.000)&#10;Chi phí quảng cáo: 78tr / ngân sách 90tr&#10;Ghi chú: team thiếu 1 bạn content..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+              <div class="mt-2 flex flex-wrap items-center gap-1.5" data-drop="rp">
+                <button type="button" onclick="pickFiles('rp')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight/60 hover:bg-brand-roseLight px-3 py-1.5 rounded-xl transition-colors"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Đính kèm file số liệu</button>
+                <div id="rp-files" class="hidden contents"></div>
+              </div>
             </div>
             <button onclick="generateReport()" id="btn-gen-report" class="w-full bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
               <i data-lucide="presentation" class="w-4 h-4"></i><span>Viết Executive Summary</span>
@@ -984,6 +1009,10 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
             <div>
               <label class="block text-xs font-semibold text-brand-slate mb-1.5">Ý tưởng trong đầu (gõ cụt cũng được)</label>
               <textarea id="bf-notes" rows="9" placeholder="mục tiêu 120 đại lý&#10;Linh: thiết kế thư mời, xong t6&#10;Nam: gọi mời đại lý..." class="w-full text-sm px-3.5 py-3 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10 leading-relaxed resize-y"></textarea>
+              <div class="mt-2 flex flex-wrap items-center gap-1.5" data-drop="bf">
+                <button type="button" onclick="pickFiles('bf')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight/60 hover:bg-brand-roseLight px-3 py-1.5 rounded-xl transition-colors"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Đính kèm file</button>
+                <div id="bf-files" class="hidden contents"></div>
+              </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div class="col-span-2 sm:col-span-1">
@@ -1151,9 +1180,8 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
         <div id="chat-log" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3"></div>
         <div class="border-t border-brand-border/70 p-3 bg-white">
           <div id="chat-files" class="hidden flex flex-wrap gap-1.5 mb-2"></div>
-          <input id="chat-file-input" type="file" multiple class="hidden" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,image/png,image/jpeg,image/webp,image/gif" onchange="addChatFiles(this.files); this.value=''">
           <div class="flex items-end gap-1 rounded-2xl border border-brand-border focus-within:border-brand-rose focus-within:ring-2 focus-within:ring-brand-rose/10 px-2 py-1.5">
-            <button id="chat-attach" onclick="document.getElementById('chat-file-input').click()" title="Đính kèm file (PDF, Word, Excel, ảnh)" class="shrink-0 w-9 h-9 rounded-full text-brand-rose hover:bg-brand-roseLight flex items-center justify-center" aria-label="Đính kèm file"><i data-lucide="paperclip" class="w-5 h-5"></i></button>
+            <button id="chat-attach" onclick="pickFiles('chat')" title="Đính kèm file (PDF, Word, Excel, ảnh)" class="shrink-0 w-9 h-9 rounded-full text-brand-rose hover:bg-brand-roseLight flex items-center justify-center" aria-label="Đính kèm file"><i data-lucide="paperclip" class="w-5 h-5"></i></button>
             <button id="chat-mic" onclick="toggleListening('chat-input')" title="Nói thay vì gõ" class="shrink-0 w-9 h-9 rounded-full text-brand-rose hover:bg-brand-roseLight flex items-center justify-center" aria-label="Nói thay vì gõ"><i data-lucide="mic" class="w-5 h-5"></i></button>
             <textarea id="chat-input" rows="1" placeholder="Hỏi em bất cứ điều gì..." class="flex-1 resize-none text-base sm:text-sm py-2 bg-transparent focus:outline-none max-h-40" oninput="autoGrow(this)" onkeydown="chatKey(event)"></textarea>
             <button id="chat-send" onclick="sendChat()" class="shrink-0 w-9 h-9 rounded-full bg-brand-rose hover:bg-brand-roseDark text-white flex items-center justify-center transition-colors" aria-label="Gửi"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
@@ -2765,12 +2793,12 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       btn.disabled = false;
     }
 
-    // user: một chuỗi, hoặc mảng hội thoại [{ role: 'user' | 'assistant', content }]
+    // user: một chuỗi, mảng phần nội dung (xem aiContent), hoặc mảng hội thoại [{ role: 'user' | 'assistant', content }]
     // module: voice | chat | brief | editor | report | review | other | test (quyết định dùng model nào)
     async function callAI(system, user, maxTokens = 16000, module = 'other') {
       const a = getAi();
       const model = aiModel(module, a);
-      const msgs = (Array.isArray(user) ? user : [{ role: 'user', content: user }]).map(m => ({ role: m.role, content: aiContent(m.content, a.provider) }));
+      const msgs = (Array.isArray(user) && user[0]?.role ? user : [{ role: 'user', content: user }]).map(m => ({ role: m.role, content: aiContent(m.content, a.provider) }));
       if (a.provider === 'claude') {
         const body = {
           model,
@@ -3084,14 +3112,19 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     async function runAiTask(name) {
       const t = AI_TASKS[name];
       const module = AI_TASK_MODULE[name] || 'other';
-      const msg = t.check && t.check();
+      const files = pending[t.prefix] || [];
+      if (files.some(f => f.loading)) { showToast('Đang đọc file, chị đợi chút nhé'); return; }
+      const msg = !files.length && t.check && t.check();
       if (msg) { showToast(msg); return; }
       const btnEl = t.btn && document.getElementById(t.btn);
       const ptBtn = !t.btn && document.querySelector('[onclick="generatePartnerTemplates()"]');
       if (btnEl) setBusy(t.btn, true, `${aiLabel(module)} đang viết...`);
       if (ptBtn) { ptBtn.disabled = true; ptBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${aiLabel(module)} đang viết...</span>`; lucide.createIcons(); }
       try {
-        const text = await callAI(systemPrompt(), t.prompt(), 16000, module);
+        const prompt = files.length
+          ? [...fileParts(files), { type: 'text', text: t.prompt() + `\n\nLƯU Ý: Nội dung cần xử lý nằm trong ${files.length} file đính kèm ở trên (${files.map(f => f.name).join(', ')}), kết hợp với phần chị gõ (nếu có).` }]
+          : t.prompt();
+        const text = await callAI(systemPrompt(), prompt, 16000, module);
         aiBadgeModule = module;
         if (t.render) t.render(text);
         else showOutput(t.prefix, aiBadge() + mdToHtml(text), stripMd(text));
@@ -3108,6 +3141,15 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     Object.keys(AI_TASKS).forEach(name => {
       const demo = window[name];
       window[name] = function (...args) {
+        if (args[0] !== true && !aiReady() && pending[AI_TASKS[name].prefix]?.length) {
+          const key = AI_TASKS[name].prefix;
+          const box = document.getElementById(key === 'bf' ? 'bf-notes' : key + '-input');
+          const texts = pending[key].filter(f => f.kind === 'text').map(f => f.text);
+          if (texts.length) box.value = [box.value.trim(), ...texts].filter(Boolean).join('\n\n');
+          showToast(texts.length < pending[key].length ? 'Bản mẫu chưa đọc được PDF/ảnh, chị cài key AI trong Cài đặt nhé' : 'Đã chép nội dung file vào ô nhập (bản mẫu)');
+          pending[key] = []; renderFiles(key);
+          if (!box.value.trim()) return;
+        }
         if (args[0] === true || !aiReady()) return demo.apply(this, args);
         return runAiTask(name);
       };
@@ -3469,7 +3511,8 @@ ${todo || '- (trống)'}`;
     const FILE_MAX_BYTES = 25 * 1024 * 1024;
     const FILE_TEXT_SEND = 120000;          // ký tự tối đa gửi AI cho một file Word/Excel/văn bản
     const FILE_TEXT_KEEP = 15000;           // ký tự lưu lại trong lịch sử (đồng bộ) để hỏi tiếp sau khi tải lại trang
-    let chatPending = [];                   // file đang chờ gửi
+    const pending = { chat: [], ed: [], rv: [], rp: [], bf: [] };   // file đang chờ gửi, theo từng chỗ đính kèm
+    let pickTarget = 'chat';
     const chatBlobs = {};                   // nội dung đầy đủ của file đã gửi trong phiên này, theo thời điểm tin nhắn
 
     function fmtSize(n) {
@@ -3550,37 +3593,58 @@ ${todo || '- (trống)'}`;
       return { kind: 'text', text: text.length > FILE_TEXT_SEND ? text.slice(0, FILE_TEXT_SEND) + '\n[... file dài, đã cắt bớt phần sau ...]' : text };
     }
 
-    async function addChatFiles(fileList) {
+    function pickFiles(key) {
+      pickTarget = key;
+      document.getElementById('attach-input').click();
+    }
+    function filesPicked(input) {
+      const files = Array.from(input.files || []);
+      input.value = '';
+      addFiles(pickTarget, files);
+    }
+
+    // key: chat | ed | rv | rp | bf, hoặc 'home' (trang chủ: mở Hỏi đáp rồi đính kèm vào đó)
+    async function addFiles(key, fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
-      const room = FILE_MAX - chatPending.length;
+      if (key === 'home') { openAssistant('chat'); key = 'chat'; }
+      const list = pending[key];
+      const room = FILE_MAX - list.length;
       if (room <= 0) return showToast(`Mỗi lần gửi tối đa ${FILE_MAX} file`);
       if (files.length > room) showToast(`Mỗi lần gửi tối đa ${FILE_MAX} file, em lấy ${room} file đầu`);
       const items = files.slice(0, room).map(f => ({ id: Math.random().toString(36).slice(2), name: f.name || 'ảnh dán.png', size: f.size, loading: true, file: f }));
-      chatPending.push(...items);
-      renderPendingFiles();
+      list.push(...items);
+      renderFiles(key);
       await Promise.all(items.map(async it => {
         try { Object.assign(it, await readChatFile(it.file)); it.loading = false; }
-        catch (e) { chatPending = chatPending.filter(x => x !== it); showToast(e.message); }
+        catch (e) { pending[key] = pending[key].filter(x => x !== it); showToast(e.message); }
         delete it.file;
-        renderPendingFiles();
+        renderFiles(key);
       }));
     }
 
-    function removeChatFile(id) {
-      chatPending = chatPending.filter(f => f.id !== id);
-      renderPendingFiles();
+    function removeFile(key, id) {
+      pending[key] = pending[key].filter(f => f.id !== id);
+      renderFiles(key);
     }
 
-    function renderPendingFiles() {
-      const box = document.getElementById('chat-files');
-      box.classList.toggle('hidden', !chatPending.length);
-      box.innerHTML = chatPending.map(f => `<div class="max-w-full inline-flex items-center gap-1.5 bg-brand-blush border border-brand-border rounded-xl pl-2.5 pr-1 py-1 text-xs text-brand-slate">
+    function renderFiles(key) {
+      const box = document.getElementById(key + '-files');
+      const list = pending[key];
+      box.classList.toggle('hidden', !list.length);
+      box.innerHTML = list.map(f => `<div class="max-w-full inline-flex items-center gap-1.5 bg-brand-blush border border-brand-border rounded-xl pl-2.5 pr-1 py-1 text-xs text-brand-slate">
         <i data-lucide="${f.loading ? 'loader' : fileIcon(f.kind, f.name)}" class="w-4 h-4 text-brand-rose shrink-0${f.loading ? ' animate-spin' : ''}"></i>
         <span class="truncate max-w-[180px]">${esc(f.name)}</span><span class="text-brand-muted shrink-0">${f.loading ? 'đang đọc...' : fmtSize(f.size)}</span>
-        <button onclick="removeChatFile('${f.id}')" class="p-1 rounded-lg text-brand-muted hover:text-brand-rose hover:bg-white" aria-label="Bỏ file"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+        <button onclick="removeFile('${key}', '${f.id}')" class="p-1 rounded-lg text-brand-muted hover:text-brand-rose hover:bg-white" aria-label="Bỏ file"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
       </div>`).join('');
       lucide.createIcons();
+    }
+
+    // File đã đọc xong → các phần nội dung gửi AI
+    function fileParts(files) {
+      return files.map(f => f.kind === 'image' ? { type: 'image', mime: f.mime, data: f.data }
+        : f.kind === 'pdf' ? { type: 'pdf', name: f.name, data: f.data }
+        : { type: 'text', text: `<tệp tên="${f.name}">\n${f.text}\n</tệp>` });
     }
 
     // Ghép file + câu hỏi thành nội dung gửi AI. File ảnh/PDF chỉ còn trong phiên đang mở;
@@ -3599,32 +3663,40 @@ ${todo || '- (trống)'}`;
       return parts;
     }
 
-    function initChatDrop() {
-      const area = document.getElementById('asst-chat');
-      const input = document.getElementById('chat-input');
-      input.addEventListener('paste', e => {
-        const files = Array.from(e.clipboardData?.files || []);
-        if (files.length) { e.preventDefault(); addChatFiles(files); }
-      });
-      area.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); area.classList.add('ring-2', 'ring-brand-rose/40'); } });
-      area.addEventListener('dragleave', e => { if (!area.contains(e.relatedTarget)) area.classList.remove('ring-2', 'ring-brand-rose/40'); });
+    function makeDropZone(area, key) {
+      const on = ['ring-2', 'ring-brand-rose/40'];
+      area.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); area.classList.add(...on); } });
+      area.addEventListener('dragleave', e => { if (!area.contains(e.relatedTarget)) area.classList.remove(...on); });
       area.addEventListener('drop', e => {
-        area.classList.remove('ring-2', 'ring-brand-rose/40');
-        if (e.dataTransfer?.files?.length) { e.preventDefault(); addChatFiles(e.dataTransfer.files); }
+        area.classList.remove(...on);
+        if (e.dataTransfer?.files?.length) { e.preventDefault(); addFiles(key, e.dataTransfer.files); }
       });
     }
-    initChatDrop();
+
+    function initFileDrop() {
+      makeDropZone(document.getElementById('asst-chat'), 'chat');
+      document.querySelectorAll('[data-drop]').forEach(el => {
+        const key = el.dataset.drop;
+        makeDropZone(key === 'home' ? el : el.parentElement, key);
+      });
+      const pasteTo = { 'chat-input': 'chat', 'ed-input': 'ed', 'rv-input': 'rv', 'rp-input': 'rp', 'bf-notes': 'bf' };
+      Object.entries(pasteTo).forEach(([id, key]) => document.getElementById(id).addEventListener('paste', e => {
+        const files = Array.from(e.clipboardData?.files || []);
+        if (files.length) { e.preventDefault(); addFiles(key, files); }
+      }));
+    }
+    initFileDrop();
 
     async function sendChat() {
       if (chatBusy) return;
       stopListening();
       const box = document.getElementById('chat-input');
       const text = box.value.trim();
-      if (chatPending.some(f => f.loading)) { showToast('Đang đọc file, chị đợi chút nhé'); return; }
-      const files = chatPending.splice(0);
+      if (pending.chat.some(f => f.loading)) { showToast('Đang đọc file, chị đợi chút nhé'); return; }
+      const files = pending.chat.splice(0);
       if (!text && !files.length) { box.focus(); return; }
       box.value = ''; autoGrow(box);
-      renderPendingFiles();
+      renderFiles('chat');
       const list = getChat();
       const msg = { role: 'user', content: text, t: Date.now() };
       if (files.length) {
