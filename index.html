@@ -213,13 +213,20 @@
             <p id="ai-key-hint" class="text-[11px] text-brand-muted mt-1"></p>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-brand-slate mb-1.5">Model</label>
-            <select id="ai-model-claude" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border bg-white focus:outline-none focus:border-brand-rose">
-              <option value="claude-opus-5-5">Claude Opus 5.5 (viết hay nhất, khuyên dùng)</option>
-              <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (nhanh hơn, rẻ hơn)</option>
-              <option value="claude-haiku-5-5">Claude Haiku 5.5 (rất nhanh, rẻ nhất)</option>
-            </select>
-            <input id="ai-model-openai" type="text" value="gpt-5" class="hidden w-full text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="block text-xs font-semibold text-brand-slate">Model cho từng mục</label>
+              <button type="button" onclick="resetModuleModels()" class="text-[11px] font-semibold text-brand-rose hover:underline">Về mặc định</button>
+            </div>
+            <p class="text-[11px] text-brand-muted mb-2">Việc nhẹ dùng model rẻ, việc cần lập luận kỹ mới dùng model mạnh để tiết kiệm chi phí.</p>
+            <div id="ai-module-models" class="space-y-2"></div>
+          </div>
+          <div id="ai-openai-models" class="hidden">
+            <label class="block text-xs font-semibold text-brand-slate mb-1.5">Tên model ChatGPT theo mức</label>
+            <div class="grid grid-cols-3 gap-2">
+              <div><p class="text-[10px] text-brand-muted mb-1">Mạnh nhất</p><input id="ai-oa-top" type="text" onchange="renderModuleModels()" class="w-full text-xs px-2.5 py-2 rounded-lg border border-brand-border focus:outline-none focus:border-brand-rose"></div>
+              <div><p class="text-[10px] text-brand-muted mb-1">Cân bằng</p><input id="ai-oa-mid" type="text" onchange="renderModuleModels()" class="w-full text-xs px-2.5 py-2 rounded-lg border border-brand-border focus:outline-none focus:border-brand-rose"></div>
+              <div><p class="text-[10px] text-brand-muted mb-1">Tiết kiệm</p><input id="ai-oa-fast" type="text" onchange="renderModuleModels()" class="w-full text-xs px-2.5 py-2 rounded-lg border border-brand-border focus:outline-none focus:border-brand-rose"></div>
+            </div>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="saveAiSettings()" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-rose hover:bg-brand-roseDark text-white px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="save" class="w-4 h-4"></i>Lưu</button>
@@ -2592,11 +2599,45 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
     }
 
     // ================= AI SETTINGS & CALLS =================
-    const AI_DEFAULT = { provider: 'demo', claudeKey: '', openaiKey: '', claudeModel: 'claude-opus-5-5', openaiModel: 'gpt-5' };
+    // Mỗi mục dùng một mức model riêng để tiết kiệm chi phí API
+    const AI_TIERS = {
+      top: { claude: 'claude-opus-5-5', claudeName: 'Claude Opus', note: 'mạnh nhất, đắt nhất' },
+      mid: { claude: 'claude-sonnet-5-5', claudeName: 'Claude Sonnet', note: 'cân bằng' },
+      fast: { claude: 'claude-haiku-5-5', claudeName: 'Claude Haiku', note: 'nhanh, rẻ nhất' },
+    };
+    const AI_MODULES = [
+      { id: 'voice', label: 'Nhận lệnh giọng nói, chọn trợ lý', tier: 'fast' },
+      { id: 'chat', label: 'Hỏi đáp nhanh', tier: 'fast' },
+      { id: 'brief', label: 'Giao việc', tier: 'fast' },
+      { id: 'editor', label: 'Biên tập bản nháp', tier: 'mid' },
+      { id: 'report', label: 'Báo cáo cho Ban Giám đốc', tier: 'mid' },
+      { id: 'review', label: 'Phản biện báo giá, đề xuất', tier: 'top' },
+    ];
+    const AI_MODULE_DEFAULT = Object.fromEntries(AI_MODULES.map(m => [m.id, m.tier]));
+    // Các mục còn lại (sự kiện, nội dung, đại lý) và kiểm tra kết nối
+    const AI_EXTRA_TIER = { other: 'mid', test: 'fast' };
+    // ChatGPT: GPT-5 / mini / nano đã ngừng từ 11/12/2026
+    const OPENAI_TIER_DEFAULT = { top: 'gpt-6.3-astra', mid: 'gpt-6.2-sol', fast: 'gpt-6-luna' };
+    const OPENAI_RETIRED = /^(gpt-5|gpt-5-mini|gpt-5-nano|gpt-5-pro|o3|o3-pro)(-\d{4}-\d{2}-\d{2})?$/;
+    const AI_DEFAULT = { provider: 'demo', claudeKey: '', openaiKey: '', modules: AI_MODULE_DEFAULT, openaiModels: OPENAI_TIER_DEFAULT };
     let aiDraftProvider = 'demo';
 
     function getAi() {
-      try { return { ...AI_DEFAULT, ...(JSON.parse(localStorage.getItem('dss_ai')) || {}) }; } catch (e) { return { ...AI_DEFAULT }; }
+      let a;
+      try { a = { ...AI_DEFAULT, ...(JSON.parse(localStorage.getItem('dss_ai')) || {}) }; } catch (e) { a = { ...AI_DEFAULT }; }
+      a.modules = { ...AI_MODULE_DEFAULT, ...(a.modules || {}) };
+      a.openaiModels = { ...OPENAI_TIER_DEFAULT, ...(a.openaiModels || {}) };
+      for (const t in a.openaiModels) if (!a.openaiModels[t] || OPENAI_RETIRED.test(a.openaiModels[t])) a.openaiModels[t] = OPENAI_TIER_DEFAULT[t];
+      return a;
+    }
+
+    function aiTier(module, a = getAi()) {
+      return a.modules[module] || AI_EXTRA_TIER[module] || 'mid';
+    }
+
+    function aiModel(module, a = getAi()) {
+      const t = aiTier(module, a);
+      return a.provider === 'openai' ? a.openaiModels[t] : AI_TIERS[t].claude;
     }
 
     function aiReady() {
@@ -2604,10 +2645,34 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       return (a.provider === 'claude' && a.claudeKey) || (a.provider === 'openai' && a.openaiKey);
     }
 
-    function aiLabel() {
+    function aiLabel(module) {
       const a = getAi();
       if (!aiReady()) return 'Bản mẫu';
-      return a.provider === 'claude' ? ({ 'claude-opus-5-5': 'Claude Opus', 'claude-sonnet-5-5': 'Claude Sonnet', 'claude-haiku-5-5': 'Claude Haiku' }[a.claudeModel] || 'Claude') : 'ChatGPT';
+      if (!module) return a.provider === 'claude' ? 'Claude' : 'ChatGPT';
+      return a.provider === 'claude' ? AI_TIERS[aiTier(module, a)].claudeName : 'ChatGPT (' + aiModel(module, a) + ')';
+    }
+
+    function renderModuleModels() {
+      const box = document.getElementById('ai-module-models');
+      if (!box) return;
+      const a = getAi();
+      const oa = {};
+      ['top', 'mid', 'fast'].forEach(t => { oa[t] = (document.getElementById('ai-oa-' + t)?.value || '').trim() || a.openaiModels[t]; });
+      const name = t => aiDraftProvider === 'openai' ? oa[t] : AI_TIERS[t].claudeName;
+      const cur = { ...a.modules };
+      box.querySelectorAll('.ai-mod-sel').forEach(s => { cur[s.dataset.module] = s.value; });
+      box.innerHTML = AI_MODULES.map(m => `<div class="flex items-center gap-2">
+              <span class="flex-1 text-xs text-brand-slate">${m.label}</span>
+              <select data-module="${m.id}" class="ai-mod-sel w-44 text-xs px-2.5 py-2 rounded-lg border border-brand-border bg-white focus:outline-none focus:border-brand-rose">
+                ${['top', 'mid', 'fast'].map(t => `<option value="${t}"${cur[m.id] === t ? ' selected' : ''}>${esc(name(t))} · ${AI_TIERS[t].note}</option>`).join('')}
+              </select>
+            </div>`).join('');
+    }
+
+    function resetModuleModels() {
+      document.querySelectorAll('.ai-mod-sel').forEach(s => { s.value = AI_MODULE_DEFAULT[s.dataset.module]; });
+      if (aiDraftProvider === 'openai') ['top', 'mid', 'fast'].forEach(t => { document.getElementById('ai-oa-' + t).value = OPENAI_TIER_DEFAULT[t]; });
+      showToast('Đã đặt lại model mặc định, bấm Lưu để áp dụng');
     }
 
     function renderAiStatus() {
@@ -2623,6 +2688,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       m.classList.toggle('hidden', !show);
       if (show) {
         const a = getAi();
+        document.getElementById('ai-module-models').innerHTML = '';
         setAiProvider(a.provider, true);
         renderSyncStatus();
         renderThemeOptions();
@@ -2636,11 +2702,10 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       const a = getAi();
       document.querySelectorAll('.ai-prov').forEach(b => b.classList.toggle('pill-active', b.dataset.provider === p));
       document.getElementById('ai-fields').classList.toggle('hidden', p === 'demo');
-      document.getElementById('ai-model-claude').classList.toggle('hidden', p !== 'claude');
-      document.getElementById('ai-model-openai').classList.toggle('hidden', p !== 'openai');
+      document.getElementById('ai-openai-models').classList.toggle('hidden', p !== 'openai');
       document.getElementById('ai-key').value = p === 'claude' ? a.claudeKey : p === 'openai' ? a.openaiKey : '';
-      document.getElementById('ai-model-claude').value = a.claudeModel;
-      document.getElementById('ai-model-openai').value = a.openaiModel;
+      ['top', 'mid', 'fast'].forEach(t => { document.getElementById('ai-oa-' + t).value = a.openaiModels[t]; });
+      renderModuleModels();
       document.getElementById('ai-key-hint').innerHTML = p === 'claude'
         ? 'Tạo key tại <a class="text-brand-rose underline" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> (key bắt đầu bằng sk-ant-).'
         : 'Tạo key tại <a class="text-brand-rose underline" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a> (key bắt đầu bằng sk-).';
@@ -2651,8 +2716,13 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       const a = getAi();
       a.provider = aiDraftProvider;
       const key = document.getElementById('ai-key').value.trim();
-      if (aiDraftProvider === 'claude') { a.claudeKey = key; a.claudeModel = document.getElementById('ai-model-claude').value; }
-      if (aiDraftProvider === 'openai') { a.openaiKey = key; a.openaiModel = document.getElementById('ai-model-openai').value.trim() || 'gpt-5'; }
+      if (aiDraftProvider === 'claude') a.claudeKey = key;
+      if (aiDraftProvider === 'openai') {
+        a.openaiKey = key;
+        ['top', 'mid', 'fast'].forEach(t => { a.openaiModels[t] = document.getElementById('ai-oa-' + t).value.trim() || OPENAI_TIER_DEFAULT[t]; });
+      }
+      if (aiDraftProvider !== 'demo') document.querySelectorAll('.ai-mod-sel').forEach(s => { a.modules[s.dataset.module] = s.value; });
+      delete a.claudeModel; delete a.openaiModel;
       localStorage.setItem('dss_ai', JSON.stringify(a));
       renderAiStatus();
       if (!silent) showToast(aiDraftProvider === 'demo' ? 'Đã chuyển về bản mẫu' : (key ? 'Đã lưu cài đặt AI' : 'Hãy dán API key'));
@@ -2664,7 +2734,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       const btn = document.getElementById('btn-test-ai');
       btn.disabled = true;
       try {
-        const text = await callAI('Bạn là trợ lý kiểm tra kết nối.', 'Trả lời đúng một câu ngắn bằng tiếng Việt: "Kết nối thành công, chào chị Sunny!"', 300);
+        const text = await callAI('Bạn là trợ lý kiểm tra kết nối.', 'Trả lời đúng một câu ngắn bằng tiếng Việt: "Kết nối thành công, chào chị Sunny!"', 300, 'test');
         showToast('✓ ' + text.slice(0, 80));
       } catch (e) {
         showToast(e.message);
@@ -2673,12 +2743,14 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
     }
 
     // user: một chuỗi, hoặc mảng hội thoại [{ role: 'user' | 'assistant', content }]
-    async function callAI(system, user, maxTokens = 16000) {
+    // module: voice | chat | brief | editor | report | review | other | test (quyết định dùng model nào)
+    async function callAI(system, user, maxTokens = 16000, module = 'other') {
       const a = getAi();
+      const model = aiModel(module, a);
       const msgs = Array.isArray(user) ? user : [{ role: 'user', content: user }];
       if (a.provider === 'claude') {
         const body = {
-          model: a.claudeModel,
+          model,
           max_tokens: maxTokens,
           system,
           messages: msgs,
@@ -2691,7 +2763,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
           'anthropic-dangerous-direct-browser-access': 'true',
         };
         // Tự chuyển sang model dự phòng nếu bộ lọc an toàn từ chối nhầm (Opus / Sonnet)
-        if (a.claudeModel !== 'claude-haiku-5-5') {
+        if (model !== AI_TIERS.fast.claude) {
           body.fallbacks = 'default';
           headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
         }
@@ -2713,7 +2785,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
           res = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + a.openaiKey },
-            body: JSON.stringify({ model: a.openaiModel, messages: [{ role: 'system', content: system }, ...msgs] }),
+            body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...msgs] }),
           });
         } catch (e) { throw new Error('Không kết nối được tới ChatGPT, kiểm tra mạng'); }
         const data = await res.json().catch(() => ({}));
@@ -2804,8 +2876,9 @@ QUY TẮC:
       return md.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,4}\s+/gm, '').trim();
     }
 
+    let aiBadgeModule = 'other';
     function aiBadge() {
-      return `<div class="flex items-center gap-1.5 text-[11px] text-brand-muted mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-rose"></i>Viết bởi ${aiLabel()} · hãy đọc lại trước khi gửi đi</div>`;
+      return `<div class="flex items-center gap-1.5 text-[11px] text-brand-muted mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-rose"></i>Viết bởi ${aiLabel(aiBadgeModule)} · hãy đọc lại trước khi gửi đi</div>`;
     }
 
     const val = id => (document.getElementById(id)?.value || '').trim();
@@ -2968,16 +3041,20 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       },
     };
 
+    const AI_TASK_MODULE = { generateEditedDraft: 'editor', generateReview: 'review', generateReport: 'report', generateBrief: 'brief' };
+
     async function runAiTask(name) {
       const t = AI_TASKS[name];
+      const module = AI_TASK_MODULE[name] || 'other';
       const msg = t.check && t.check();
       if (msg) { showToast(msg); return; }
       const btnEl = t.btn && document.getElementById(t.btn);
       const ptBtn = !t.btn && document.querySelector('[onclick="generatePartnerTemplates()"]');
-      if (btnEl) setBusy(t.btn, true, `${aiLabel()} đang viết...`);
-      if (ptBtn) { ptBtn.disabled = true; ptBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${aiLabel()} đang viết...</span>`; lucide.createIcons(); }
+      if (btnEl) setBusy(t.btn, true, `${aiLabel(module)} đang viết...`);
+      if (ptBtn) { ptBtn.disabled = true; ptBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${aiLabel(module)} đang viết...</span>`; lucide.createIcons(); }
       try {
-        const text = await callAI(systemPrompt(), t.prompt());
+        const text = await callAI(systemPrompt(), t.prompt(), 16000, module);
+        aiBadgeModule = module;
         if (t.render) t.render(text);
         else showOutput(t.prefix, aiBadge() + mdToHtml(text), stripMd(text));
         lucide.createIcons();
@@ -3216,7 +3293,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
 
     function openAssistant(mode) {
       document.getElementById('voice-modal').classList.remove('hidden');
-      document.getElementById('asst-model').textContent = aiReady() ? `Đang dùng ${aiLabel()}` : 'Bản mẫu, chưa có key AI';
+      document.getElementById('asst-model').textContent = aiReady() ? `Hỏi đáp dùng ${aiLabel('chat')}` : 'Bản mẫu, chưa có key AI';
       setAssistantMode(mode || assistantMode);
       document.body.style.overflow = 'hidden';
       fitAssistant();
@@ -3367,7 +3444,7 @@ ${todo || '- (trống)'}`;
         const history = list.filter(m => !m.error).slice(-CHAT_CONTEXT).map(m => ({ role: m.role, content: m.content }));
         while (history.length && history[0].role !== 'user') history.shift();
         try {
-          reply = { role: 'assistant', content: await callAI(chatSystemPrompt(), history, 8000) };
+          reply = { role: 'assistant', content: await callAI(chatSystemPrompt(), history, 8000, 'chat') };
         } catch (e) {
           reply = { role: 'assistant', content: e.message, error: true };
         }
@@ -3478,7 +3555,7 @@ Các tool và fields (bỏ trường không có thông tin):
 - brief (giao việc cho nhân viên, team): project, deadline ("YYYY-MM-DD"), notes (ghi lại đầy đủ ý: ai làm gì, hạn khi nào, mỗi ý một dòng)
 - reminder (nhắc việc cho chính chị): text
 ${forced ? `Bắt buộc dùng tool "${forced}".` : 'Chọn tool phù hợp nhất.'}`;
-      const out = await callAI(sys, text, 2000);
+      const out = await callAI(sys, text, 2000, 'voice');
       const m = out.match(/\{[\s\S]*\}/);
       if (!m) throw new Error('AI trả lời không đúng dạng');
       let j;
@@ -3562,7 +3639,7 @@ ${forced ? `Bắt buộc dùng tool "${forced}".` : 'Chọn tool phù hợp nh�
       let tool = forced === 'auto' ? guessVoiceTool(text) : forced;
       let fields = voiceFieldsFallback(tool, text);
       if (aiReady() && tool !== 'reminder') {
-        setBusy('btn-voice-go', true, `${aiLabel()} đang hiểu yêu cầu...`);
+        setBusy('btn-voice-go', true, `${aiLabel('voice')} đang hiểu yêu cầu...`);
         try {
           const r = await voiceRouteAI(text, forced === 'auto' ? '' : forced);
           tool = r.tool; fields = { ...voiceFieldsFallback(tool, text), ...r.fields };
