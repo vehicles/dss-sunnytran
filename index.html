@@ -217,7 +217,7 @@
               <label class="block text-xs font-semibold text-brand-slate">Model cho từng mục</label>
               <button type="button" onclick="resetModuleModels()" class="text-[11px] font-semibold text-brand-rose hover:underline">Về mặc định</button>
             </div>
-            <p class="text-[11px] text-brand-muted mb-2">Việc nhẹ dùng model rẻ, việc cần lập luận kỹ mới dùng model mạnh để tiết kiệm chi phí. "Tự động" chọn theo câu hỏi: câu ngắn dùng model rẻ, cần viết dùng mức cân bằng, có báo giá, số tiền, phân tích, so sánh thì dùng model mạnh nhất.</p>
+            <p class="text-[11px] text-brand-muted mb-2">Việc nhẹ dùng model rẻ, việc cần lập luận kỹ mới dùng model mạnh để tiết kiệm chi phí.</p>
             <div id="ai-module-models" class="space-y-2"></div>
           </div>
           <div id="ai-openai-models" class="hidden">
@@ -2607,7 +2607,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
     };
     const AI_MODULES = [
       { id: 'voice', label: 'Nhận lệnh giọng nói, chọn trợ lý', tier: 'fast' },
-      { id: 'chat', label: 'Hỏi đáp nhanh', tier: 'auto' },
+      { id: 'chat', label: 'Hỏi đáp nhanh', tier: 'fast' },
       { id: 'brief', label: 'Giao việc', tier: 'fast' },
       { id: 'editor', label: 'Biên tập bản nháp', tier: 'mid' },
       { id: 'report', label: 'Báo cáo cho Ban Giám đốc', tier: 'mid' },
@@ -2631,43 +2631,14 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       return a;
     }
 
-    const TIER_ORDER = ['fast', 'mid', 'top'];
-    const noAccent = str => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-
-    // "Tự động": chọn mức model theo nội dung câu hỏi, bằng quy tắc (không tốn thêm lượt gọi API)
-    function classifyTier(text) {
-      const raw = text || '';
-      const t = noAccent(raw);
-      const money = /\d[\d.,]*\s*(trieu|tr\b|ty\b|ti\b|ngan\b|nghin|k\b|vnd|d\b|usd|\$|%)/.test(t);
-      const deep = /\bROI\b/.test(raw) || /bao gia|phan bien|phan tich|so sanh|danh gia|chien luoc|ngan sach|chi phi|loi nhuan|hop dong|dam phan|rui ro|phuong an|nen chon|co nen|tham dinh|toi uu/.test(t);
-      if (raw.length > 2500 || (deep && (money || raw.length > 200)) || /phan bien|bao gia|tham dinh|hop dong/.test(t)) return 'top';
-      const write = /viet|soan|bien tap|sua lai|chinh sua|tom tat|bao cao|ke hoach|kich ban|email|thu moi|thu cam on|bai dang|bai viet|caption|content|slogan|\bdich (sang|giup|qua|ra)|proposal|de xuat|y tuong|chien dich|su kien/.test(t);
-      if (deep || write || raw.length > 350) return 'mid';
-      return 'fast';
+    function aiTier(module, a = getAi()) {
+      return a.modules[module] || AI_EXTRA_TIER[module] || 'mid';
     }
 
-    function lastUserText(user) {
-      if (!Array.isArray(user)) return user || '';
-      const m = [...user].reverse().find(x => x.role === 'user');
-      return m ? String(m.content) : '';
-    }
-
-    function aiTier(module, a = getAi(), text) {
-      const t = a.modules[module] || AI_EXTRA_TIER[module] || 'mid';
-      if (t !== 'auto') return t;
-      return text === undefined ? 'auto' : classifyTier(text);
-    }
-
-    function aiModel(module, a = getAi(), text, forceTier) {
-      const t = forceTier || aiTier(module, a, text);
-      if (t === 'auto') return '';
+    function aiModel(module, a = getAi()) {
+      const t = aiTier(module, a);
       return a.provider === 'openai' ? a.openaiModels[t] : AI_TIERS[t].claude;
     }
-
-    function tierLabel(t, a = getAi()) {
-      return a.provider === 'claude' ? AI_TIERS[t].claudeName : 'ChatGPT (' + a.openaiModels[t] + ')';
-    }
-    let lastAiUsed = null;
 
     function aiReady() {
       const a = getAi();
@@ -2677,9 +2648,8 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
     function aiLabel(module) {
       const a = getAi();
       if (!aiReady()) return 'Bản mẫu';
-      const t = module && aiTier(module, a);
-      if (!t || t === 'auto') return a.provider === 'claude' ? 'Claude' : 'ChatGPT';
-      return tierLabel(t, a);
+      if (!module) return a.provider === 'claude' ? 'Claude' : 'ChatGPT';
+      return a.provider === 'claude' ? AI_TIERS[aiTier(module, a)].claudeName : 'ChatGPT (' + aiModel(module, a) + ')';
     }
 
     function renderModuleModels() {
@@ -2694,7 +2664,6 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
       box.innerHTML = AI_MODULES.map(m => `<div class="flex items-center gap-2">
               <span class="flex-1 text-xs text-brand-slate">${m.label}</span>
               <select data-module="${m.id}" class="ai-mod-sel w-44 text-xs px-2.5 py-2 rounded-lg border border-brand-border bg-white focus:outline-none focus:border-brand-rose">
-                <option value="auto"${cur[m.id] === 'auto' ? ' selected' : ''}>Tự động theo câu hỏi</option>
                 ${['top', 'mid', 'fast'].map(t => `<option value="${t}"${cur[m.id] === t ? ' selected' : ''}>${esc(name(t))} · ${AI_TIERS[t].note}</option>`).join('')}
               </select>
             </div>`).join('');
@@ -2775,11 +2744,9 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
 
     // user: một chuỗi, hoặc mảng hội thoại [{ role: 'user' | 'assistant', content }]
     // module: voice | chat | brief | editor | report | review | other | test (quyết định dùng model nào)
-    async function callAI(system, user, maxTokens = 16000, module = 'other', forceTier) {
+    async function callAI(system, user, maxTokens = 16000, module = 'other') {
       const a = getAi();
-      const tier = forceTier || aiTier(module, a, lastUserText(user));
-      const model = aiModel(module, a, null, tier);
-      lastAiUsed = { tier, label: tierLabel(tier, a) };
+      const model = aiModel(module, a);
       const msgs = Array.isArray(user) ? user : [{ role: 'user', content: user }];
       if (a.provider === 'claude') {
         const body = {
@@ -2911,7 +2878,7 @@ QUY TẮC:
 
     let aiBadgeModule = 'other';
     function aiBadge() {
-      return `<div class="flex items-center gap-1.5 text-[11px] text-brand-muted mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-rose"></i>Viết bởi ${lastAiUsed ? lastAiUsed.label : aiLabel(aiBadgeModule)} · hãy đọc lại trước khi gửi đi</div>`;
+      return `<div class="flex items-center gap-1.5 text-[11px] text-brand-muted mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-rose"></i>Viết bởi ${aiLabel(aiBadgeModule)} · hãy đọc lại trước khi gửi đi</div>`;
     }
 
     const val = id => (document.getElementById(id)?.value || '').trim();
@@ -3326,7 +3293,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
 
     function openAssistant(mode) {
       document.getElementById('voice-modal').classList.remove('hidden');
-      document.getElementById('asst-model').textContent = aiReady() ? `Hỏi đáp dùng ${aiLabel('chat')}${getAi().modules.chat === 'auto' ? ', tự chọn model theo câu hỏi' : ''}` : 'Bản mẫu, chưa có key AI';
+      document.getElementById('asst-model').textContent = aiReady() ? `Hỏi đáp dùng ${aiLabel('chat')}` : 'Bản mẫu, chưa có key AI';
       setAssistantMode(mode || assistantMode);
       document.body.style.overflow = 'hidden';
       fitAssistant();
@@ -3399,8 +3366,6 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
             <button onclick="chatAction('copy', ${i})" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-brand-blush hover:text-brand-rose"><i data-lucide="copy" class="w-3.5 h-3.5"></i>Chép</button>
             <button onclick="chatAction('save', ${i})" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-brand-blush hover:text-brand-rose"><i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>Lưu thư viện</button>
             <button onclick="chatAction('task', ${i})" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-brand-blush hover:text-brand-rose"><i data-lucide="send-horizontal" class="w-3.5 h-3.5"></i>Giao việc</button>
-            ${m.tier && m.tier !== 'top' && aiReady() ? `<button onclick="chatUpgrade(${i})" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-brand-blush hover:text-brand-rose"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Hỏi lại bằng model mạnh hơn</button>` : ''}
-            ${m.model ? `<span class="inline-flex items-center px-2 py-1 text-brand-muted/80">${esc(m.model)}</span>` : ''}
           </div>`;
       return `<div class="flex gap-2 items-start">
         <div class="w-7 h-7 shrink-0 rounded-full bg-gradient-to-br from-brand-rose to-brand-lilac text-white flex items-center justify-center mt-0.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></div>
@@ -3479,8 +3444,7 @@ ${todo || '- (trống)'}`;
         const history = list.filter(m => !m.error).slice(-CHAT_CONTEXT).map(m => ({ role: m.role, content: m.content }));
         while (history.length && history[0].role !== 'user') history.shift();
         try {
-          const content = await callAI(chatSystemPrompt(), history, 8000, 'chat');
-          reply = { role: 'assistant', content, model: lastAiUsed.label, tier: lastAiUsed.tier };
+          reply = { role: 'assistant', content: await callAI(chatSystemPrompt(), history, 8000, 'chat') };
         } catch (e) {
           reply = { role: 'assistant', content: e.message, error: true };
         }
@@ -3489,33 +3453,6 @@ ${todo || '- (trống)'}`;
       const after = getChat();
       after.push(reply);
       setChat(after);
-      chatBusy = false;
-      document.getElementById('chat-send').disabled = false;
-      renderChat();
-    }
-
-    async function chatUpgrade(i) {
-      if (chatBusy) return;
-      const list = getChat();
-      const m = list[i];
-      if (!m || m.role !== 'assistant' || !m.tier || m.tier === 'top') return;
-      const tier = TIER_ORDER[TIER_ORDER.indexOf(m.tier) + 1];
-      const history = list.slice(0, i).filter(x => !x.error).slice(-CHAT_CONTEXT).map(x => ({ role: x.role, content: x.content }));
-      while (history.length && history[0].role !== 'user') history.shift();
-      if (!history.length) return;
-      chatBusy = true;
-      document.getElementById('chat-send').disabled = true;
-      showToast(tierLabel(tier) + ' đang trả lời lại...');
-      try {
-        const content = await callAI(chatSystemPrompt(), history, 8000, 'chat', tier);
-        const after = getChat();
-        if (after[i] && after[i].t === m.t) {
-          after[i] = { ...after[i], content, model: lastAiUsed.label, tier };
-          setChat(after);
-        }
-      } catch (e) {
-        showToast(e.message);
-      }
       chatBusy = false;
       document.getElementById('chat-send').disabled = false;
       renderChat();
