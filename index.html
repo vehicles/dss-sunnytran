@@ -1150,12 +1150,15 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       <div id="asst-chat" class="flex-1 min-h-0 flex flex-col">
         <div id="chat-log" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3"></div>
         <div class="border-t border-brand-border/70 p-3 bg-white">
-          <div class="flex items-end gap-2 rounded-2xl border border-brand-border focus-within:border-brand-rose focus-within:ring-2 focus-within:ring-brand-rose/10 px-2 py-1.5">
+          <div id="chat-files" class="hidden flex flex-wrap gap-1.5 mb-2"></div>
+          <input id="chat-file-input" type="file" multiple class="hidden" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,image/png,image/jpeg,image/webp,image/gif" onchange="addChatFiles(this.files); this.value=''">
+          <div class="flex items-end gap-1 rounded-2xl border border-brand-border focus-within:border-brand-rose focus-within:ring-2 focus-within:ring-brand-rose/10 px-2 py-1.5">
+            <button id="chat-attach" onclick="document.getElementById('chat-file-input').click()" title="Đính kèm file (PDF, Word, Excel, ảnh)" class="shrink-0 w-9 h-9 rounded-full text-brand-rose hover:bg-brand-roseLight flex items-center justify-center" aria-label="Đính kèm file"><i data-lucide="paperclip" class="w-5 h-5"></i></button>
             <button id="chat-mic" onclick="toggleListening('chat-input')" title="Nói thay vì gõ" class="shrink-0 w-9 h-9 rounded-full text-brand-rose hover:bg-brand-roseLight flex items-center justify-center" aria-label="Nói thay vì gõ"><i data-lucide="mic" class="w-5 h-5"></i></button>
             <textarea id="chat-input" rows="1" placeholder="Hỏi em bất cứ điều gì..." class="flex-1 resize-none text-base sm:text-sm py-2 bg-transparent focus:outline-none max-h-40" oninput="autoGrow(this)" onkeydown="chatKey(event)"></textarea>
             <button id="chat-send" onclick="sendChat()" class="shrink-0 w-9 h-9 rounded-full bg-brand-rose hover:bg-brand-roseDark text-white flex items-center justify-center transition-colors" aria-label="Gửi"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
           </div>
-          <p id="chat-state" class="text-[11px] text-brand-muted mt-1.5 px-1">Enter để gửi, Shift + Enter để xuống dòng</p>
+          <p id="chat-state" class="text-[11px] text-brand-muted mt-1.5 px-1">Enter để gửi, Shift + Enter để xuống dòng. Bấm 📎 để gửi kèm PDF, Word, Excel, ảnh</p>
         </div>
       </div>
 
@@ -2767,7 +2770,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
     async function callAI(system, user, maxTokens = 16000, module = 'other') {
       const a = getAi();
       const model = aiModel(module, a);
-      const msgs = Array.isArray(user) ? user : [{ role: 'user', content: user }];
+      const msgs = (Array.isArray(user) ? user : [{ role: 'user', content: user }]).map(m => ({ role: m.role, content: aiContent(m.content, a.provider) }));
       if (a.provider === 'claude') {
         const body = {
           model,
@@ -2815,6 +2818,21 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
         return text;
       }
       throw new Error('Chưa cài đặt AI');
+    }
+
+    // Nội dung tin nhắn có thể là chuỗi hoặc mảng phần: { type: 'text', text } | { type: 'image', mime, data } | { type: 'pdf', name, data }
+    // (data là base64). Hàm này đổi sang đúng định dạng của Claude hoặc ChatGPT.
+    function aiContent(content, provider) {
+      if (!Array.isArray(content)) return content;
+      return content.map(p => {
+        if (p.type === 'image') return provider === 'claude'
+          ? { type: 'image', source: { type: 'base64', media_type: p.mime, data: p.data } }
+          : { type: 'image_url', image_url: { url: `data:${p.mime};base64,${p.data}` } };
+        if (p.type === 'pdf') return provider === 'claude'
+          ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: p.data }, title: p.name }
+          : { type: 'file', file: { filename: p.name, file_data: `data:application/pdf;base64,${p.data}` } };
+        return { type: 'text', text: p.text };
+      });
     }
 
     function apiErrorText(status, msg) {
@@ -3378,7 +3396,9 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
 
     function chatBubble(m, i) {
       if (m.role === 'user') {
-        return `<div class="flex justify-end"><div class="max-w-[85%] bg-brand-rose text-white text-sm leading-relaxed rounded-2xl rounded-br-md px-3.5 py-2.5 whitespace-pre-wrap break-words">${esc(m.content)}</div></div>`;
+        const files = (m.files || []).map(f => `<div class="max-w-[85%] inline-flex items-center gap-2 bg-white border border-brand-border rounded-xl px-2.5 py-1.5 text-xs text-brand-slate"><i data-lucide="${fileIcon(f.kind, f.name)}" class="w-4 h-4 text-brand-rose shrink-0"></i><span class="truncate">${esc(f.name)}</span><span class="text-brand-muted shrink-0">${fmtSize(f.size)}</span></div>`).join('');
+        const text = m.content ? `<div class="max-w-[85%] bg-brand-rose text-white text-sm leading-relaxed rounded-2xl rounded-br-md px-3.5 py-2.5 whitespace-pre-wrap break-words">${esc(m.content)}</div>` : '';
+        return `<div class="flex flex-col items-end gap-1">${files}${text}</div>`;
       }
       const err = m.error ? ' border-red-200 bg-red-50/60' : ' border-brand-border/70 bg-brand-blush/50';
       const actions = m.error ? '' : `
@@ -3444,15 +3464,174 @@ BỐI CẢNH HIỆN TẠI:
 ${todo || '- (trống)'}`;
     }
 
+    // ---------- Đính kèm file ----------
+    const FILE_MAX = 5;                     // số file mỗi tin nhắn
+    const FILE_MAX_BYTES = 25 * 1024 * 1024;
+    const FILE_TEXT_SEND = 120000;          // ký tự tối đa gửi AI cho một file Word/Excel/văn bản
+    const FILE_TEXT_KEEP = 15000;           // ký tự lưu lại trong lịch sử (đồng bộ) để hỏi tiếp sau khi tải lại trang
+    let chatPending = [];                   // file đang chờ gửi
+    const chatBlobs = {};                   // nội dung đầy đủ của file đã gửi trong phiên này, theo thời điểm tin nhắn
+
+    function fmtSize(n) {
+      if (!n) return '';
+      return n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+    }
+    function fileIcon(kind, name) {
+      if (kind === 'image') return 'image';
+      if (kind === 'pdf') return 'file-text';
+      return /\.(xlsx|xls|csv)$/i.test(name || '') ? 'file-spreadsheet' : 'file-type';
+    }
+
+    function loadScriptOnce(src) {
+      loadScriptOnce.cache = loadScriptOnce.cache || {};
+      return loadScriptOnce.cache[src] = loadScriptOnce.cache[src] || new Promise((ok, fail) => {
+        const el = document.createElement('script');
+        el.src = src; el.onload = ok;
+        el.onerror = () => { delete loadScriptOnce.cache[src]; fail(new Error('Không tải được bộ đọc file, kiểm tra mạng')); };
+        document.head.appendChild(el);
+      });
+    }
+
+    function readAs(file, how) {
+      return new Promise((ok, fail) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result);
+        r.onerror = () => fail(new Error('Không đọc được file'));
+        r[how](file);
+      });
+    }
+    const toBase64 = async file => (await readAs(file, 'readAsDataURL')).split(',')[1];
+
+    // Ảnh lớn được thu nhỏ (cạnh dài tối đa 1600px) để gửi nhanh và nằm trong giới hạn của AI
+    async function readImage(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error('Ảnh bị lỗi')); i.src = url; });
+        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        if (scale === 1 && file.size < 3.5 * 1024 * 1024 && file.type !== 'image/gif') return { mime: file.type, data: await toBase64(file) };
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        return { mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.86).split(',')[1] };
+      } finally { URL.revokeObjectURL(url); }
+    }
+
+    async function readDocx(file) {
+      await loadScriptOnce('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js');
+      const res = await mammoth.convertToMarkdown({ arrayBuffer: await readAs(file, 'readAsArrayBuffer') });
+      return res.value.replace(/\\([\\`*_{}\[\]()#+\-.!|<>])/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    async function readSheet(file) {
+      await loadScriptOnce('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');
+      const wb = XLSX.read(await readAs(file, 'readAsArrayBuffer'), { type: 'array', cellDates: true });
+      return wb.SheetNames.map(n => {
+        const csv = XLSX.utils.sheet_to_csv(wb.Sheets[n], { blankrows: false, dateNF: 'dd/mm/yyyy' }).replace(/,+$/gm, '').trim();
+        return `### Trang tính: ${n}\n${csv || '(trống)'}`;
+      }).join('\n\n');
+    }
+
+    async function readChatFile(file) {
+      const name = file.name || 'file';
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      if (file.size > FILE_MAX_BYTES) throw new Error(`${name} quá lớn (tối đa 25 MB)`);
+      if (/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return { kind: 'image', ...(await readImage(file)) };
+      if (ext === 'pdf' || file.type === 'application/pdf') return { kind: 'pdf', data: await toBase64(file) };
+      let text;
+      if (ext === 'docx') text = await readDocx(file);
+      else if (['xlsx', 'xls'].includes(ext)) text = await readSheet(file);
+      else if (['csv', 'txt', 'md', 'json'].includes(ext) || file.type.startsWith('text/')) text = await readAs(file, 'readAsText');
+      else if (ext === 'doc') throw new Error(`${name}: file Word đời cũ (.doc), chị lưu lại thành .docx hoặc PDF rồi gửi nhé`);
+      else throw new Error(`${name}: chưa đọc được loại file này. Gửi PDF, Word, Excel hoặc ảnh nhé`);
+      text = (text || '').trim();
+      if (!text) throw new Error(`${name} không có chữ nào đọc được`);
+      return { kind: 'text', text: text.length > FILE_TEXT_SEND ? text.slice(0, FILE_TEXT_SEND) + '\n[... file dài, đã cắt bớt phần sau ...]' : text };
+    }
+
+    async function addChatFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const room = FILE_MAX - chatPending.length;
+      if (room <= 0) return showToast(`Mỗi lần gửi tối đa ${FILE_MAX} file`);
+      if (files.length > room) showToast(`Mỗi lần gửi tối đa ${FILE_MAX} file, em lấy ${room} file đầu`);
+      const items = files.slice(0, room).map(f => ({ id: Math.random().toString(36).slice(2), name: f.name || 'ảnh dán.png', size: f.size, loading: true, file: f }));
+      chatPending.push(...items);
+      renderPendingFiles();
+      await Promise.all(items.map(async it => {
+        try { Object.assign(it, await readChatFile(it.file)); it.loading = false; }
+        catch (e) { chatPending = chatPending.filter(x => x !== it); showToast(e.message); }
+        delete it.file;
+        renderPendingFiles();
+      }));
+    }
+
+    function removeChatFile(id) {
+      chatPending = chatPending.filter(f => f.id !== id);
+      renderPendingFiles();
+    }
+
+    function renderPendingFiles() {
+      const box = document.getElementById('chat-files');
+      box.classList.toggle('hidden', !chatPending.length);
+      box.innerHTML = chatPending.map(f => `<div class="max-w-full inline-flex items-center gap-1.5 bg-brand-blush border border-brand-border rounded-xl pl-2.5 pr-1 py-1 text-xs text-brand-slate">
+        <i data-lucide="${f.loading ? 'loader' : fileIcon(f.kind, f.name)}" class="w-4 h-4 text-brand-rose shrink-0${f.loading ? ' animate-spin' : ''}"></i>
+        <span class="truncate max-w-[180px]">${esc(f.name)}</span><span class="text-brand-muted shrink-0">${f.loading ? 'đang đọc...' : fmtSize(f.size)}</span>
+        <button onclick="removeChatFile('${f.id}')" class="p-1 rounded-lg text-brand-muted hover:text-brand-rose hover:bg-white" aria-label="Bỏ file"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+      </div>`).join('');
+      lucide.createIcons();
+    }
+
+    // Ghép file + câu hỏi thành nội dung gửi AI. File ảnh/PDF chỉ còn trong phiên đang mở;
+    // sau khi tải lại trang, Word/Excel vẫn dùng được phần chữ đã lưu.
+    function chatParts(m) {
+      const full = chatBlobs[m.t] || [];
+      const parts = [];
+      m.files.forEach((f, i) => {
+        const b = full[i];
+        if (f.kind === 'image' && b) parts.push({ type: 'image', mime: b.mime, data: b.data });
+        else if (f.kind === 'pdf' && b) parts.push({ type: 'pdf', name: f.name, data: b.data });
+        else if (f.kind === 'text') parts.push({ type: 'text', text: `<tệp tên="${f.name}">\n${(b && b.text) || f.text || ''}\n</tệp>` });
+        else parts.push({ type: 'text', text: `[Chị đã gửi tệp "${f.name}" ở tin nhắn này, nội dung tệp không còn trong phiên hiện tại]` });
+      });
+      parts.push({ type: 'text', text: m.content || 'Chị xem giúp nội dung file đính kèm: tóm tắt ý chính và nêu điểm cần lưu ý.' });
+      return parts;
+    }
+
+    function initChatDrop() {
+      const area = document.getElementById('asst-chat');
+      const input = document.getElementById('chat-input');
+      input.addEventListener('paste', e => {
+        const files = Array.from(e.clipboardData?.files || []);
+        if (files.length) { e.preventDefault(); addChatFiles(files); }
+      });
+      area.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); area.classList.add('ring-2', 'ring-brand-rose/40'); } });
+      area.addEventListener('dragleave', e => { if (!area.contains(e.relatedTarget)) area.classList.remove('ring-2', 'ring-brand-rose/40'); });
+      area.addEventListener('drop', e => {
+        area.classList.remove('ring-2', 'ring-brand-rose/40');
+        if (e.dataTransfer?.files?.length) { e.preventDefault(); addChatFiles(e.dataTransfer.files); }
+      });
+    }
+    initChatDrop();
+
     async function sendChat() {
       if (chatBusy) return;
       stopListening();
       const box = document.getElementById('chat-input');
       const text = box.value.trim();
-      if (!text) { box.focus(); return; }
+      if (chatPending.some(f => f.loading)) { showToast('Đang đọc file, chị đợi chút nhé'); return; }
+      const files = chatPending.splice(0);
+      if (!text && !files.length) { box.focus(); return; }
       box.value = ''; autoGrow(box);
+      renderPendingFiles();
       const list = getChat();
-      list.push({ role: 'user', content: text, t: Date.now() });
+      const msg = { role: 'user', content: text, t: Date.now() };
+      if (files.length) {
+        msg.files = files.map(f => ({ name: f.name, kind: f.kind, size: f.size, ...(f.kind === 'text' ? { text: f.text.slice(0, FILE_TEXT_KEEP) } : {}) }));
+        chatBlobs[msg.t] = files;
+      }
+      list.push(msg);
       setChat(list);
       chatBusy = true;
       document.getElementById('chat-send').disabled = true;
@@ -3461,7 +3640,7 @@ ${todo || '- (trống)'}`;
       if (!aiReady()) {
         reply = { role: 'assistant', content: 'Em đang ở **bản mẫu** nên chưa trả lời câu hỏi tự do được. Chị vào **Cài đặt → Trợ lý AI**, chọn Claude hoặc ChatGPT và dán API key là em trò chuyện được ngay ạ.' };
       } else {
-        const history = list.filter(m => !m.error).slice(-CHAT_CONTEXT).map(m => ({ role: m.role, content: m.content }));
+        const history = list.filter(m => !m.error).slice(-CHAT_CONTEXT).map(m => ({ role: m.role, content: m.files ? chatParts(m) : m.content }));
         while (history.length && history[0].role !== 'user') history.shift();
         try {
           reply = { role: 'assistant', content: await callAI(chatSystemPrompt(), history, 8000, 'chat') };
@@ -3484,7 +3663,7 @@ ${todo || '- (trống)'}`;
       if (kind === 'copy') return copyText(stripMd(m.content));
       if (kind === 'save') {
         const q = getChat().slice(0, i).reverse().find(x => x.role === 'user');
-        const title = (q ? q.content : m.content).replace(/\s+/g, ' ').slice(0, 70);
+        const title = ((q && (q.content || (q.files || []).map(f => f.name).join(', '))) || m.content).replace(/\s+/g, ' ').slice(0, 70);
         return saveToLibrary('Hỏi đáp', title, stripMd(m.content));
       }
       if (kind === 'task') {
