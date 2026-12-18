@@ -135,6 +135,8 @@
     .switch.on { background: rgb(var(--c-rose)); }
     .switch.on::after { transform: translateX(16px); }
     .asst-tab { color: rgb(var(--c-muted)); }
+    .co-btn { color: rgb(var(--c-muted)); }
+    .co-btn.on { background: #fff; color: rgb(var(--c-rose)); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
     .asst-tab.on { background: #fff; color: rgb(var(--c-rose)); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
     .chat-ai .text-sm > :first-child { margin-top: 0; }
     .chat-ai .text-sm > :last-child { margin-bottom: 0; }
@@ -250,7 +252,7 @@
             <button onclick="testAi()" id="btn-test-ai" class="inline-flex items-center gap-2 text-sm font-semibold bg-brand-roseLight text-brand-rose hover:bg-brand-petal px-4 py-2.5 rounded-xl transition-colors"><i data-lucide="plug-zap" class="w-4 h-4"></i>Kiểm tra kết nối</button>
           </div>
         </div>
-        <p class="text-[11px] text-brand-muted leading-relaxed">Mọi công cụ sẽ gửi nội dung chị nhập kèm "Hồ sơ DSS Miền Nam" (Kho tri thức) cho AI. Key chỉ lưu trên máy này, không đồng bộ lên mạng, nên mỗi máy cần dán key một lần. Không chia sẻ key cho người khác.</p>
+        <p class="text-[11px] text-brand-muted leading-relaxed">Mọi công cụ sẽ gửi nội dung chị nhập kèm "Hồ sơ <span class="co-name">DSS Miền Nam</span>" (Kho tri thức) cho AI. Key chỉ lưu trên máy này, không đồng bộ lên mạng, nên mỗi máy cần dán key một lần. Không chia sẻ key cho người khác.</p>
       </section>
 
       <!-- Sao lưu -->
@@ -279,8 +281,12 @@
         <button onclick="pickAvatar()" title="Đổi ảnh đại diện" class="avatar-slot w-11 h-11 rounded-full banner-floral text-white text-sm font-display font-bold flex items-center justify-center overflow-hidden ring-2 ring-brand-roseLight shadow-sm shrink-0"></button>
         <div>
           <h1 class="font-display font-bold text-base text-brand-slate leading-tight">Sunny Trần</h1>
-          <p class="text-[11px] font-medium text-brand-muted uppercase tracking-wider">DSS Miền Nam</p>
+          <p class="text-[11px] font-medium text-brand-muted uppercase tracking-wider"><span class="co-name">DSS Miền Nam</span></p>
         </div>
+      </div>
+      <div class="mt-4 flex bg-brand-petal/70 p-1 rounded-xl" role="tablist" aria-label="Chọn công ty">
+        <button onclick="switchCompany('dss')" data-co="dss" class="co-btn on flex-1 text-xs font-semibold px-2 py-1.5 rounded-lg transition-all">DSS</button>
+        <button onclick="switchCompany('tam')" data-co="tam" class="co-btn flex-1 text-xs font-semibold px-2 py-1.5 rounded-lg transition-all">Thiên Ân Macrom</button>
       </div>
     </div>
 
@@ -333,10 +339,10 @@
       <button onclick="pickAvatar()" aria-label="Đổi ảnh đại diện" class="avatar-slot w-9 h-9 rounded-full banner-floral text-white text-xs font-display font-bold flex items-center justify-center overflow-hidden ring-2 ring-brand-roseLight shrink-0"></button>
       <div>
         <h1 class="font-display font-bold text-sm text-brand-slate leading-none">Sunny Trần</h1>
-        <p class="text-[10px] text-brand-muted mt-0.5">DSS Miền Nam</p>
+        <p class="text-[10px] text-brand-muted mt-0.5"><span class="co-name">DSS Miền Nam</span></p>
       </div>
     </div>
-    <div class="flex items-center gap-2"><button onclick="toggleSettings(true)" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Cài đặt"><i data-lucide="settings-2" class="w-4 h-4"></i></button></div>
+    <div class="flex items-center gap-2"><div class="flex bg-brand-petal/70 p-0.5 rounded-lg" aria-label="Chọn công ty"><button onclick="switchCompany('dss')" data-co="dss" class="co-btn on text-[11px] font-semibold px-2 py-1 rounded-md">DSS</button><button onclick="switchCompany('tam')" data-co="tam" class="co-btn text-[11px] font-semibold px-2 py-1 rounded-md">Thiên Ân</button></div><button onclick="toggleSettings(true)" class="w-8 h-8 rounded-full bg-brand-roseLight text-brand-rose flex items-center justify-center" aria-label="Cài đặt"><i data-lucide="settings-2" class="w-4 h-4"></i></button></div>
   </header>
 
   <!-- Main Content Area -->
@@ -377,7 +383,7 @@
                 <span class="avatar-slot w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full bg-white/20 text-white text-xl font-display font-bold flex items-center justify-center overflow-hidden ring-4 ring-white/40"></span>
                 <div>
                   <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Sunny Tran</h2>
-                  <p class="text-xs sm:text-sm text-white/85 font-medium mt-0.5">Giám đốc Marketing · DSS Miền Nam</p>
+                  <p class="text-xs sm:text-sm text-white/85 font-medium mt-0.5">Giám đốc Marketing · <span class="co-name">DSS Miền Nam</span></p>
                 </div>
               </div>
               <p class="text-sm text-white/85 mt-2 max-w-xl leading-relaxed">
@@ -1073,7 +1079,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
             <p class="text-xs text-brand-muted mt-0.5">Lưu trữ thông tin nền để Claude luôn viết đúng giọng thương hiệu, cùng toàn bộ tài liệu bạn đã lưu.</p>
           </div>
           <div class="inline-flex bg-brand-petal/70 p-1 rounded-xl self-start">
-            <button onclick="switchLibrarySubTab('kb')" id="lib-sub-kb" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all">Hồ sơ DSS Miền Nam</button>
+            <button onclick="switchLibrarySubTab('kb')" id="lib-sub-kb" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-brand-rose shadow-sm transition-all">Hồ sơ <span class="co-name">DSS Miền Nam</span></button>
             <button onclick="switchLibrarySubTab('saved')" id="lib-sub-saved" class="text-xs font-medium px-3.5 py-1.5 rounded-lg text-brand-muted hover:text-brand-slate transition-all">Thư viện đã lưu (<span id="lib-saved-count">0</span>)</button>
           </div>
         </div>
@@ -1133,7 +1139,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     <!-- Subtle Executive Dedication Footer -->
     <footer class="mt-auto px-6 py-5 border-t border-brand-border/60 text-center">
       <p class="text-xs text-brand-muted">
-        Dành riêng cho <span class="font-semibold text-brand-rose">Sunny Tran</span>, người luôn giữ lửa cho DSS Miền Nam <span class="text-brand-rose">♡</span>
+        Dành riêng cho <span class="font-semibold text-brand-rose">Sunny Tran</span>, người luôn giữ lửa cho <span class="co-name">DSS Miền Nam</span> <span class="text-brand-rose">♡</span>
       </p>
     </footer>
   </main>
@@ -1225,6 +1231,56 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
   </div>
 
   <script>
+    // ================= HAI CÔNG TY: DSS / THIÊN ÂN MACROM =================
+    // Mỗi công ty có Hồ sơ, Thư viện, Việc cần nhớ và lịch sử Hỏi đáp riêng.
+    // DSS giữ nguyên khóa cũ (dss_kb...), Thiên Ân dùng khóa có đuôi __tam.
+    const COMPANIES = {
+      dss: {
+        id: 'dss', name: 'DSS Miền Nam', short: 'DSS', hashtag: '#DSSMienNam',
+        field: 'ngành camera giám sát và giải pháp an ninh, bán B2B và qua kênh đại lý, nhà thầu SI',
+        kb: {
+          company: 'DSS Miền Nam là đơn vị uy tín chuyên cung cấp, phân phối thiết bị camera giám sát, thiết bị an ninh và giải pháp hình ảnh thông minh tại khu vực miền Nam. Đồng hành cùng mạng lưới đại lý, nhà thầu tích hợp hệ thống (SI) và khách hàng doanh nghiệp.',
+          tone: 'Chuyên nghiệp, tin cậy, sắc sảo và thực tế. Hạn chế sáo rỗng hay phóng đại quá mức. Luôn chuyển hóa thông số kỹ thuật phức tạp thành lợi ích vận hành rõ ràng cho từng nhóm khách hàng (Đại lý / Doanh nghiệp / Hộ gia đình).',
+          products: '- Camera AI nhận diện người/phương tiện thông minh\n- Camera giám sát có màu ban đêm (ColorVu/Starlight)\n- Đầu ghi hình NVR, lưu trữ chuyên dụng & phần mềm quản lý tập trung (VMS)\n- Giải pháp an ninh nhà xưởng, chuỗi cửa hàng & khu dân cư',
+        },
+      },
+      tam: {
+        id: 'tam', name: 'Thiên Ân Macrom', short: 'Thiên Ân', hashtag: '#ThienAnMacrom',
+        field: '',
+        kb: {
+          company: 'Thiên Ân Macrom là ... [chị điền: lĩnh vực hoạt động, sản phẩm/dịch vụ chính, khách hàng mục tiêu, khu vực, điểm mạnh khác biệt]',
+          tone: 'Chuyên nghiệp, tận tâm, rõ ràng và đáng tin cậy. Tránh sáo rỗng, phóng đại. [chị chỉnh lại cho đúng giọng Thiên Ân Macrom]',
+          products: '- [chị điền dòng sản phẩm/dịch vụ chủ lực 1]\n- [dòng 2]\n- [dòng 3]',
+        },
+      },
+    };
+    let companyId = localStorage.getItem('dss_company') === 'tam' ? 'tam' : 'dss';
+    function CO() { return COMPANIES[companyId]; }
+    function ckey(base) { return companyId === 'dss' ? base : base + '__' + companyId; }
+    function defaultReminders() { return companyId === 'dss' ? DEFAULT_REMINDERS : []; }
+    function defaultSaved() { return companyId === 'dss' ? DEFAULT_SAVED : []; }
+
+    function applyCompanyUI() {
+      document.documentElement.dataset.company = companyId;
+      document.querySelectorAll('.co-name').forEach(el => { el.textContent = CO().name; });
+      document.querySelectorAll('[data-co]').forEach(b => {
+        const on = b.dataset.co === companyId;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on);
+      });
+    }
+
+    function switchCompany(id) {
+      if (!COMPANIES[id] || id === companyId) return;
+      if (typeof chatBusy !== 'undefined' && chatBusy) { showToast('Đợi trợ lý trả lời xong rồi chuyển công ty nhé'); return; }
+      companyId = id;
+      localStorage.setItem('dss_company', id);
+      applyStateFromStorage();
+      applyCompanyUI();
+      if (typeof onScriptTypeChange === 'function') onScriptTypeChange();
+      showToast('Đang làm việc cho ' + CO().name);
+    }
+
     // Initialize State
     let selectedEditorMode = 'Làm sắc nét hơn';
     let activePartnerTab = 'email';
@@ -1246,8 +1302,8 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     ];
 
     // Load from localStorage
-    let reminders = JSON.parse(localStorage.getItem('dss_reminders')) || DEFAULT_REMINDERS;
-    let savedItems = JSON.parse(localStorage.getItem('dss_saved_items')) || DEFAULT_SAVED;
+    let reminders = JSON.parse(localStorage.getItem(ckey('dss_reminders'))) || defaultReminders();
+    let savedItems = JSON.parse(localStorage.getItem(ckey('dss_saved_items'))) || defaultSaved();
 
     // On Load
     window.addEventListener('DOMContentLoaded', () => {
@@ -1256,6 +1312,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       renderReminders();
       renderSavedLibrary();
       loadKnowledgeBase();
+      applyCompanyUI();
       generatePartnerTemplates(true); // Pre-render default template cleanly
       onScriptTypeChange();
       initDecoration();
@@ -1380,20 +1437,20 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       const val = input.value.trim();
       if (!val) return;
       reminders.unshift({ id: Date.now(), text: val, done: false });
-      localStorage.setItem('dss_reminders', JSON.stringify(reminders));
+      localStorage.setItem(ckey('dss_reminders'), JSON.stringify(reminders));
       input.value = '';
       renderReminders();
     }
 
     function toggleReminder(id) {
       reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r);
-      localStorage.setItem('dss_reminders', JSON.stringify(reminders));
+      localStorage.setItem(ckey('dss_reminders'), JSON.stringify(reminders));
       renderReminders();
     }
 
     function deleteReminder(id) {
       reminders = reminders.filter(r => r.id !== id);
-      localStorage.setItem('dss_reminders', JSON.stringify(reminders));
+      localStorage.setItem(ckey('dss_reminders'), JSON.stringify(reminders));
       renderReminders();
     }
 
@@ -1407,7 +1464,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     }
 
     function generateEventPlan() {
-      const name = document.getElementById('ev-name').value.trim() || 'Sự kiện Khách hàng DSS Miền Nam';
+      const name = document.getElementById('ev-name').value.trim() || 'Sự kiện Khách hàng ' + CO().name;
       const goal = document.getElementById('ev-goal').value;
       const audience = document.getElementById('ev-audience').value;
       const timeplace = document.getElementById('ev-timeplace').value.trim() || 'Dự kiến trong quý tới — TP.HCM';
@@ -1433,7 +1490,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
             <div>
               <h4 class="font-bold text-xs uppercase tracking-wider text-brand-rose mb-1.5">1. Mục tiêu & Key Message</h4>
               <p class="text-sm text-brand-slate bg-brand-blush p-3 rounded-xl border border-brand-border/60">
-                <strong>Thông điệp cốt lõi:</strong> "An ninh chủ động – Đồng hành bền vững cùng ${audience} miền Nam." Tập trung chứng minh hiệu quả thực tế của giải pháp camera DSS Miền Nam trong việc giảm thiểu rủi ro và tối ưu vận hành.
+                <strong>Thông điệp cốt lõi:</strong> "An ninh chủ động – Đồng hành bền vững cùng ${audience} miền Nam." Tập trung chứng minh hiệu quả thực tế của giải pháp camera ${CO().name} trong việc giảm thiểu rủi ro và tối ưu vận hành.
               </p>
             </div>
 
@@ -1441,7 +1498,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
               <h4 class="font-bold text-xs uppercase tracking-wider text-brand-rose mb-1.5">2. Đề xuất cấu trúc chương trình</h4>
               <ul class="list-disc pl-5 space-y-1 text-sm">
                 <li><strong>08:30 – 09:00:</strong> Đón khách, check-in & tham quan khu vực demo trực tiếp camera.</li>
-                <li><strong>09:00 – 09:30:</strong> Khai mạc & chia sẻ định hướng đồng hành của DSS Miền Nam.</li>
+                <li><strong>09:00 – 09:30:</strong> Khai mạc & chia sẻ định hướng đồng hành của ${CO().name}.</li>
                 <li><strong>09:30 – 10:15:</strong> Trình diễn giải pháp thực tế (AI phân tích hành vi, quan sát ban đêm, quản trị tập trung).</li>
                 <li><strong>10:15 – 11:00:</strong> Công bố chính sách/chương trình ưu đãi & Hỏi đáp cùng kỹ sư.</li>
                 <li><strong>11:00 – 11:45:</strong> Bốc thăm may mắn, chụp hình lưu niệm & tiệc trưa kết nối.</li>
@@ -1517,7 +1574,7 @@ Ngân sách dự kiến: ${budget}
 
     function fillEditorExample() {
       document.getElementById('ed-input').value =
-        'DSS Miền Nam mới về dòng camera mới có hỗ trợ WDR 120dB, công nghệ ColorVu ban đêm có màu, chuẩn chống nước IP67 và tính năng AI Human Detection phát hiện người cực chuẩn. Anh chị đại lý hay chủ xưởng nào cần lắp đặt chống trộm thì liên hệ ngay bên em tư vấn giá tốt nhé!';
+        CO().name + ' mới về dòng camera mới có hỗ trợ WDR 120dB, công nghệ ColorVu ban đêm có màu, chuẩn chống nước IP67 và tính năng AI Human Detection phát hiện người cực chuẩn. Anh chị đại lý hay chủ xưởng nào cần lắp đặt chống trộm thì liên hệ ngay bên em tư vấn giá tốt nhé!';
     }
 
     function generateEditedDraft() {
@@ -1535,14 +1592,14 @@ Ngân sách dự kiến: ${budget}
       setTimeout(() => {
         let polished = '';
         if (selectedEditorMode === 'Rút gọn cho Sếp/Đối tác') {
-          polished = `DSS Miền Nam ra mắt giải pháp camera thế hệ mới: quan sát rõ màu ban đêm, chống chịu tốt ngoài trời và cảnh báo chính xác nhờ AI nhận diện người. Phù hợp triển khai cho nhà xưởng, kho bãi và dự án đòi hỏi độ ổn định cao. Quý đối tác vui lòng liên hệ để nhận tài liệu kỹ thuật & chính sách hợp tác.`;
+          polished = `${CO().name} ra mắt giải pháp camera thế hệ mới: quan sát rõ màu ban đêm, chống chịu tốt ngoài trời và cảnh báo chính xác nhờ AI nhận diện người. Phù hợp triển khai cho nhà xưởng, kho bãi và dự án đòi hỏi độ ổn định cao. Quý đối tác vui lòng liên hệ để nhận tài liệu kỹ thuật & chính sách hợp tác.`;
         } else if (selectedEditorMode === 'Quy đổi kỹ thuật sang lợi ích') {
-          polished = `An tâm giám sát 24/7 với dòng camera mới từ DSS Miền Nam:\n\n• Hình ảnh rõ nét cả khi ngược sáng gắt hoặc ban đêm tối đen (nhờ xử lý ánh sáng thông minh & ghi hình có màu ban đêm).\n• Bền bỉ ngoài trời nắng mưa quanh năm, giảm tối đa chi phí bảo trì.\n• Cảnh báo đúng người – giảm báo động giả từ vật nuôi hay lá cây nhờ AI nhận diện thông minh.\n\nGiải pháp tối ưu cho nhà xưởng, cửa hàng và công trình dân dụng. Liên hệ DSS Miền Nam để được tư vấn cấu hình phù hợp.`;
+          polished = `An tâm giám sát 24/7 với dòng camera mới từ ${CO().name}:\n\n• Hình ảnh rõ nét cả khi ngược sáng gắt hoặc ban đêm tối đen (nhờ xử lý ánh sáng thông minh & ghi hình có màu ban đêm).\n• Bền bỉ ngoài trời nắng mưa quanh năm, giảm tối đa chi phí bảo trì.\n• Cảnh báo đúng người – giảm báo động giả từ vật nuôi hay lá cây nhờ AI nhận diện thông minh.\n\nGiải pháp tối ưu cho nhà xưởng, cửa hàng và công trình dân dụng. Liên hệ ${CO().name} để được tư vấn cấu hình phù hợp.`;
         } else if (selectedEditorMode === 'Giọng chuyên nghiệp B2B') {
-          polished = `Kính gửi Quý Đối tác,\n\nDSS Miền Nam trân trọng giới thiệu dòng giải pháp camera an ninh thế hệ mới, đáp ứng tiêu chuẩn vận hành khắt khe cho doanh nghiệp và nhà xưởng. Thiết bị tích hợp xử lý ngược sáng WDR, quan sát có màu ban đêm, chuẩn bảo vệ ngoài trời IP67 và công nghệ AI nhận diện người nhằm nâng cao hiệu quả giám sát.\n\nLiên hệ đội ngũ tư vấn DSS Miền Nam để nhận báo giá dự án và tài liệu chi tiết.`;
+          polished = `Kính gửi Quý Đối tác,\n\n${CO().name} trân trọng giới thiệu dòng giải pháp camera an ninh thế hệ mới, đáp ứng tiêu chuẩn vận hành khắt khe cho doanh nghiệp và nhà xưởng. Thiết bị tích hợp xử lý ngược sáng WDR, quan sát có màu ban đêm, chuẩn bảo vệ ngoài trời IP67 và công nghệ AI nhận diện người nhằm nâng cao hiệu quả giám sát.\n\nLiên hệ đội ngũ tư vấn ${CO().name} để nhận báo giá dự án và tài liệu chi tiết.`;
         } else {
           // Làm sắc nét hơn
-          polished = `Nâng tầm giám sát an ninh cùng giải pháp camera thế hệ mới từ DSS Miền Nam.\n\nKhông chỉ ghi hình sắc nét ban ngày lẫn ban đêm, thiết bị còn vận hành bền bỉ ngoài trời và chủ động phân biệt người bằng AI — giúp bạn giảm báo động giả, kiểm soát rủi ro nhanh hơn và tối ưu chi phí vận hành.\n\nQuý đại lý và chủ doanh nghiệp liên hệ ngay DSS Miền Nam để trải nghiệm thực tế và nhận chính sách ưu đãi mới nhất.`;
+          polished = `Nâng tầm giám sát an ninh cùng giải pháp camera thế hệ mới từ ${CO().name}.\n\nKhông chỉ ghi hình sắc nét ban ngày lẫn ban đêm, thiết bị còn vận hành bền bỉ ngoài trời và chủ động phân biệt người bằng AI — giúp bạn giảm báo động giả, kiểm soát rủi ro nhanh hơn và tối ưu chi phí vận hành.\n\nQuý đại lý và chủ doanh nghiệp liên hệ ngay ${CO().name} để trải nghiệm thực tế và nhận chính sách ưu đãi mới nhất.`;
         }
 
         const feedbackHtml = `
@@ -1579,25 +1636,25 @@ Ngân sách dự kiến: ${budget}
       const time = document.getElementById('pt-time').value.trim() || '[Ngày giờ & Địa điểm]';
       const highlight = document.getElementById('pt-highlight').value.trim() || 'Trải nghiệm giải pháp mới và trao đổi cơ hội hợp tác.';
 
-      const emailText = `Tiêu đề: [DSS Miền Nam] ${type} — Trân trọng kính gửi ${name}
+      const emailText = `Tiêu đề: [${CO().name}] ${type} — Trân trọng kính gửi ${name}
 
 Kính gửi ${name},
 
-Lời đầu tiên, DSS Miền Nam xin gửi lời chúc sức khỏe và lời chào trân trọng nhất đến Quý vị.
+Lời đầu tiên, ${CO().name} xin gửi lời chúc sức khỏe và lời chào trân trọng nhất đến Quý vị.
 
 Nhằm tăng cường kết nối và đồng hành phát triển bền vững tại khu vực miền Nam, chúng tôi trân trọng gửi tới Quý vị ${type.toLowerCase()} với thông tin như sau:
 
 • Thời gian & Địa điểm: ${time}
 • Điểm nhấn chính: ${highlight}
 
-Sự hiện diện và đồng hành của Quý vị là niềm vinh hạnh lớn đối với DSS Miền Nam. Kính mong Quý vị sắp xếp thời gian tham dự và phản hồi xác nhận để Ban Tổ Chức có sự đón tiếp chu đáo nhất.
+Sự hiện diện và đồng hành của Quý vị là niềm vinh hạnh lớn đối với ${CO().name}. Kính mong Quý vị sắp xếp thời gian tham dự và phản hồi xác nhận để Ban Tổ Chức có sự đón tiếp chu đáo nhất.
 
 Trân trọng,
 Sunny Tran
 Giám đốc Marketing
-Công ty DSS Miền Nam`;
+Công ty ${CO().name}`;
 
-      const zaloText = `Dạ chào ${name} ạ,\n\nDSS Miền Nam trân trọng gửi tới Quý anh/chị thông tin ${type.toLowerCase()} sắp tới:\n⏰ ${time}\n✨ Điểm nhấn: ${highlight}\n\nRất mong được đón tiếp anh/chị đến tham dự và kết nối cùng team DSS Miền Nam. Anh/chị nhắn lại giúp em để bên em giữ chỗ chu đáo nhé ạ!`;
+      const zaloText = `Dạ chào ${name} ạ,\n\n${CO().name} trân trọng gửi tới Quý anh/chị thông tin ${type.toLowerCase()} sắp tới:\n⏰ ${time}\n✨ Điểm nhấn: ${highlight}\n\nRất mong được đón tiếp anh/chị đến tham dự và kết nối cùng team ${CO().name}. Anh/chị nhắn lại giúp em để bên em giữ chỗ chu đáo nhé ạ!`;
 
       document.getElementById('pt-output-email').textContent = emailText;
       document.getElementById('pt-output-zalo').textContent = zaloText;
@@ -1664,30 +1721,28 @@ Công ty DSS Miền Nam`;
         tone: document.getElementById('kb-tone').value,
         products: document.getElementById('kb-products').value,
       };
-      localStorage.setItem('dss_kb', JSON.stringify(kb));
-      if (notify) showToast('Đã lưu cập nhật hồ sơ DSS Miền Nam!');
+      localStorage.setItem(ckey('dss_kb'), JSON.stringify(kb));
+      if (notify) showToast('Đã lưu cập nhật hồ sơ ' + CO().name + '!');
     }
 
     function loadKnowledgeBase() {
-      const stored = JSON.parse(localStorage.getItem('dss_kb'));
-      if (stored) {
-        if (stored.company) document.getElementById('kb-company').value = stored.company;
-        if (stored.tone) document.getElementById('kb-tone').value = stored.tone;
-        if (stored.products) document.getElementById('kb-products').value = stored.products;
-      }
+      let stored = null;
+      try { stored = JSON.parse(localStorage.getItem(ckey('dss_kb'))); } catch (e) {}
+      const kb = Object.assign({}, CO().kb, stored || {});
+      ['company', 'tone', 'products'].forEach(f => { document.getElementById('kb-' + f).value = kb[f] || CO().kb[f]; });
     }
 
     function saveToLibrary(tag, title, content) {
       const today = new Date().toLocaleDateString('vi-VN');
       savedItems.unshift({ id: Date.now(), tag, title, date: today, content });
-      localStorage.setItem('dss_saved_items', JSON.stringify(savedItems));
+      localStorage.setItem(ckey('dss_saved_items'), JSON.stringify(savedItems));
       renderSavedLibrary();
       showToast('Đã lưu vào thư viện!');
     }
 
     function deleteSavedItem(id) {
       savedItems = savedItems.filter(i => i.id !== id);
-      localStorage.setItem('dss_saved_items', JSON.stringify(savedItems));
+      localStorage.setItem(ckey('dss_saved_items'), JSON.stringify(savedItems));
       renderSavedLibrary();
       showToast('Đã xóa mục khỏi thư viện');
     }
@@ -1843,7 +1898,7 @@ Công ty DSS Miền Nam`;
       document.getElementById('rv-type').value = 'Báo giá sự kiện / thi công';
       document.getElementById('rv-budget').value = '350tr';
       document.getElementById('rv-input').value =
-`BÁO GIÁ TỔ CHỨC HỘI NGHỊ KHÁCH HÀNG DSS MIỀN NAM 2027
+`BÁO GIÁ TỔ CHỨC HỘI NGHỊ KHÁCH HÀNG ${CO().name.toUpperCase()} 2027
 Đơn vị đề xuất: Công ty Sự kiện ABC
 Quy mô: 200 khách (đại lý, nhà thầu SI), 1 buổi sáng tại khách sạn 5 sao Quận 1
 Mục tiêu: tạo ấn tượng mạnh, tăng độ nhận diện thương hiệu
@@ -1939,7 +1994,7 @@ Thanh toán: tạm ứng 70% khi ký hợp đồng, 30% sau sự kiện`;
         if (isEvent && !/lead|data|đăng ký|form|qr|check-in/.test(lower))
           gaps.push({ t: 'Không có cơ chế thu thập lead', d: 'Không có check-in QR, form đăng ký hay phiếu đặt hàng, nên khó bàn giao khách tiềm năng cho Sales sau sự kiện.', q: 'Mình thu thông tin khách và nhu cầu dự án bằng cách nào để chuyển cho Sales ngay trong tuần?' });
         if (/quay|chụp|video|clip|thiết kế/.test(lower) && !/bản quyền|file gốc|bàn giao file|raw/.test(lower))
-          gaps.push({ t: 'Chưa rõ quyền sở hữu sản phẩm sáng tạo', d: 'Hình ảnh, video, file thiết kế có được bàn giao file gốc và toàn quyền sử dụng không?', q: 'Bên mình có bàn giao file gốc (raw, file thiết kế) và cho DSS toàn quyền sử dụng về sau không?' });
+          gaps.push({ t: 'Chưa rõ quyền sở hữu sản phẩm sáng tạo', d: 'Hình ảnh, video, file thiết kế có được bàn giao file gốc và toàn quyền sử dụng không?', q: 'Bên mình có bàn giao file gốc (raw, file thiết kế) và cho ' + CO().short + ' toàn quyền sử dụng về sau không?' });
 
         // ---- Cost flags
         const flags = [];
@@ -2192,7 +2247,7 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
         'Chuỗi cửa hàng TP.HCM quản lý nhiều chi nhánh qua 1 ứng dụng',
         'Trước & sau: kho hàng Long An nâng cấp camera ban đêm',
         'Đại lý Cần Thơ triển khai dự án camera cho trường học',
-        'Khách hàng nói gì sau 1 năm sử dụng hệ thống DSS',
+        'Khách hàng nói gì sau 1 năm sử dụng hệ thống {short}',
         'Case study theo chủ đề "{focus}": bài toán, giải pháp, kết quả',
         'Nhà thầu SI chia sẻ kinh nghiệm thi công dự án lớn',
         'Khu dân cư Đồng Nai: giải bài toán giám sát cổng và bãi xe' ] },
@@ -2211,7 +2266,7 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
         'Lịch đào tạo kỹ thuật miễn phí cho đại lý',
         'Hàng mới về kho phục vụ chủ đề "{focus}"',
         'Chương trình hỗ trợ trưng bày & POSM tại cửa hàng',
-        'Chào mừng đại lý mới gia nhập hệ thống DSS Miền Nam',
+        'Chào mừng đại lý mới gia nhập hệ thống {name}',
         'Thông báo lịch giao hàng & hỗ trợ kỹ thuật cuối tháng',
         'Mini game tri ân đại lý' ] },
     ];
@@ -2241,7 +2296,7 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
           const prefer = p.prefer.filter(c => channels.includes(c));
           const pool = prefer.length ? prefer : channels;
           const channel = pool[chanIdx[pi]++ % pool.length];
-          const idea = p.ideas[ideaIdx[pi]++ % p.ideas.length].replace('{focus}', focusRaw).replace('{month}', `tháng ${mo}`);
+          const idea = p.ideas[ideaIdx[pi]++ % p.ideas.length].replace('{focus}', focusRaw).replace('{month}', `tháng ${mo}`).replace('{short}', CO().short).replace('{name}', CO().name);
           counts[pi]++;
           rows.push({ date: `${String(d).padStart(2, '0')}/${String(mo).padStart(2, '0')}`, dow: DOW[date.getDay()], pillar: p, idea, channel, format: FORMAT_BY_CHANNEL[channel] });
         }
@@ -2280,15 +2335,15 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
       }, 550);
     }
 
-    const SCRIPT_PRESETS = {
-      review: { subjectLabel: 'Sản phẩm', subject: 'Camera AI ColorVu 4MP ngoài trời', speakerLabel: 'Người dẫn / Nhân vật', speaker: 'Kỹ thuật viên DSS', durations: ['30 giây', '60 giây', '90 giây'], points: 'Ban đêm vẫn có màu, không cần đèn hồng ngoại\nAI phân biệt người và xe, giảm báo động giả\nChống nước IP67, bền nắng mưa miền Nam' },
-      install: { subjectLabel: 'Thiết bị cần hướng dẫn', subject: 'Camera IP PoE gắn tường', speakerLabel: 'Người dẫn / Nhân vật', speaker: 'Kỹ thuật viên DSS', durations: ['60 giây', '90 giây', '3 phút'], points: 'Dùng 1 dây mạng PoE vừa cấp nguồn vừa truyền hình\nCài vùng cảnh báo AI ngay trên app\nKiểm tra góc nhìn ban đêm trước khi bàn giao' },
-      mc: { subjectLabel: 'Tên sự kiện', subject: 'Lễ khai trương Showroom DSS Miền Nam – Chi nhánh Bình Dương', speakerLabel: 'Lãnh đạo phát biểu', speaker: 'Ông/Bà Giám đốc DSS Miền Nam', durations: ['45 phút', '60 phút', '90 phút'], points: 'Trình diễn camera AI tại khu trải nghiệm\nChính sách ưu đãi đại lý khai trương\nBốc thăm trúng thưởng' },
-      speech: { subjectLabel: 'Sự kiện', subject: 'Hội nghị Khách hàng & Đại lý DSS Miền Nam 2027', speakerLabel: 'Người phát biểu', speaker: 'Giám đốc DSS Miền Nam', durations: ['3 phút', '5 phút', '7 phút'], points: 'Cảm ơn đại lý đã đồng hành năm 2026\nĐịnh hướng 2027: giải pháp AI cho doanh nghiệp\nCam kết chính sách giá ổn định và hỗ trợ kỹ thuật tận nơi' },
-    };
+    const scriptPresets = () => ({
+      review: { subjectLabel: 'Sản phẩm', subject: 'Camera AI ColorVu 4MP ngoài trời', speakerLabel: 'Người dẫn / Nhân vật', speaker: 'Kỹ thuật viên ' + CO().short, durations: ['30 giây', '60 giây', '90 giây'], points: 'Ban đêm vẫn có màu, không cần đèn hồng ngoại\nAI phân biệt người và xe, giảm báo động giả\nChống nước IP67, bền nắng mưa miền Nam' },
+      install: { subjectLabel: 'Thiết bị cần hướng dẫn', subject: 'Camera IP PoE gắn tường', speakerLabel: 'Người dẫn / Nhân vật', speaker: 'Kỹ thuật viên ' + CO().short, durations: ['60 giây', '90 giây', '3 phút'], points: 'Dùng 1 dây mạng PoE vừa cấp nguồn vừa truyền hình\nCài vùng cảnh báo AI ngay trên app\nKiểm tra góc nhìn ban đêm trước khi bàn giao' },
+      mc: { subjectLabel: 'Tên sự kiện', subject: 'Lễ khai trương Showroom ' + CO().name + ' – Chi nhánh Bình Dương', speakerLabel: 'Lãnh đạo phát biểu', speaker: 'Ông/Bà Giám đốc ' + CO().name, durations: ['45 phút', '60 phút', '90 phút'], points: 'Trình diễn camera AI tại khu trải nghiệm\nChính sách ưu đãi đại lý khai trương\nBốc thăm trúng thưởng' },
+      speech: { subjectLabel: 'Sự kiện', subject: 'Hội nghị Khách hàng & Đại lý ' + CO().name + ' 2027', speakerLabel: 'Người phát biểu', speaker: 'Giám đốc ' + CO().name, durations: ['3 phút', '5 phút', '7 phút'], points: 'Cảm ơn đại lý đã đồng hành năm 2026\nĐịnh hướng 2027: giải pháp AI cho doanh nghiệp\nCam kết chính sách giá ổn định và hỗ trợ kỹ thuật tận nơi' },
+    });
 
     function onScriptTypeChange() {
-      const p = SCRIPT_PRESETS[document.getElementById('sc-type').value];
+      const p = scriptPresets()[document.getElementById('sc-type').value];
       document.getElementById('sc-subject-label').textContent = p.subjectLabel;
       document.getElementById('sc-subject').value = p.subject;
       document.getElementById('sc-speaker-label').textContent = p.speakerLabel;
@@ -2315,7 +2370,7 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
 
     function generateScript() {
       const type = document.getElementById('sc-type').value;
-      const subject = document.getElementById('sc-subject').value.trim() || 'Giải pháp camera DSS';
+      const subject = document.getElementById('sc-subject').value.trim() || 'Giải pháp camera ' + CO().short;
       const speaker = document.getElementById('sc-speaker').value.trim() || 'Người dẫn';
       const duration = document.getElementById('sc-duration').value;
       const points = splitLines(document.getElementById('sc-points').value);
@@ -2331,9 +2386,9 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
           if (type === 'review') {
             const slots = timeSlots(totalSec, points.length + 1);
             scenes = [[slots[0], 'Cận cảnh màn hình điện thoại: clip camera ghi lại cảnh ban đêm có màu, kẻ lạ đứng trước cổng', `"Nửa đêm có người lạ trước cổng nhà bạn, camera của bạn có nhìn rõ mặt không?" · TEXT: Camera nhà bạn có làm được thế này?`]];
-            scenes.push([slots[1], `${speaker} cầm ${subject} trước khu demo DSS`, `"Hôm nay mình review nhanh ${subject}, có 3 điểm anh chị cần biết."`]);
+            scenes.push([slots[1], `${speaker} cầm ${subject} trước khu demo ${CO().short}`, `"Hôm nay mình review nhanh ${subject}, có 3 điểm anh chị cần biết."`]);
             points.forEach((p, i) => scenes.push([slots[i + 2], i === 0 ? 'Split screen: camera thường vs camera mới quay cùng một góc lúc tối' : i === 1 ? 'Quay màn hình app: thông báo cảnh báo bật lên kèm ảnh chụp' : 'Cảnh camera ngoài trời dưới mưa / nắng gắt, cận logo và thông số', `"${cap(p)}." · TEXT: ${cap(p).split(',')[0]}`]));
-            scenes.push([slots[slots.length - 1], `${speaker} cười, chỉ tay vào màn hình; hiện logo DSS Miền Nam + số hotline`, '"Muốn xem demo tận nơi, nhắn ngay cho DSS Miền Nam nhé!" · TEXT: Nhắn tin để được tư vấn & khảo sát miễn phí']);
+            scenes.push([slots[slots.length - 1], `${speaker} cười, chỉ tay vào màn hình; hiện logo ${CO().name} + số hotline`, '"Muốn xem demo tận nơi, nhắn ngay cho ' + CO().name + ' nhé!" · TEXT: Nhắn tin để được tư vấn & khảo sát miễn phí']);
           } else {
             const steps = ['Chuẩn bị: camera, chân đế, dây mạng, switch PoE, khoan, vít nở', 'Chọn vị trí: cao 2,5–3m, tránh chĩa thẳng nguồn sáng', 'Đi dây & bấm đầu mạng, cắm vào switch PoE', 'Khoan, bắt chân đế, cố định camera', 'Kết nối đầu ghi / app, đặt mật khẩu mạnh', 'Căn góc nhìn, cài vùng cảnh báo AI', 'Kiểm tra ban đêm & bàn giao cho khách'];
             const use = totalSec <= 60 ? [0, 2, 4, 5] : totalSec <= 90 ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
@@ -2343,12 +2398,12 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
               const tip = points[i] ? ` Lưu ý: ${points[i].toLowerCase()}.` : '';
               scenes.push([slots[i + 1], `Cận tay ${speaker} thao tác: ${steps[s].split(':')[0].toLowerCase()}`, `Bước ${i + 1}: ${steps[s]}.${tip}`]);
             });
-            scenes.push([slots[slots.length - 1], 'Logo DSS Miền Nam + QR tải tài liệu kỹ thuật', '"Cần tài liệu chi tiết hay hỗ trợ kỹ thuật, liên hệ DSS Miền Nam!" · TEXT: Lưu video lại để làm theo nhé']);
+            scenes.push([slots[slots.length - 1], 'Logo ' + CO().name + ' + QR tải tài liệu kỹ thuật', '"Cần tài liệu chi tiết hay hỗ trợ kỹ thuật, liên hệ ' + CO().name + '!" · TEXT: Lưu video lại để làm theo nhé']);
           }
           const caption = type === 'review'
-            ? `${subject}: ${points.map(p => p.toLowerCase()).join(', ')}. Nhắn DSS Miền Nam để xem demo tận nơi!`
-            : `Hướng dẫn lắp ${subject} đúng chuẩn trong vài bước. Lưu lại để làm theo, cần hỗ trợ cứ nhắn DSS Miền Nam nhé!`;
-          const tags = '#camera #cameraAI #anninh #DSSMienNam #' + (type === 'review' ? 'reviewcamera' : 'huongdanlapdat');
+            ? `${subject}: ${points.map(p => p.toLowerCase()).join(', ')}. Nhắn ${CO().name} để xem demo tận nơi!`
+            : `Hướng dẫn lắp ${subject} đúng chuẩn trong vài bước. Lưu lại để làm theo, cần hỗ trợ cứ nhắn ${CO().name} nhé!`;
+          const tags = '#camera #cameraAI #anninh ' + CO().hashtag + ' #' + (type === 'review' ? 'reviewcamera' : 'huongdanlapdat');
           html = `<div class="space-y-4">
             <div class="flex flex-wrap gap-2 text-[11px]"><span class="px-2.5 py-1 rounded-full bg-brand-roseLight text-brand-roseDark font-semibold">${duration}</span><span class="px-2.5 py-1 rounded-full bg-brand-lilacLight text-brand-lilacDark font-semibold">Khung dọc 9:16</span><span class="px-2.5 py-1 rounded-full bg-brand-blush border border-brand-border text-brand-muted">Nhân vật: ${esc(speaker)}</span></div>
             ${sceneTable(scenes)}
@@ -2359,11 +2414,11 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
         } else if (type === 'mc') {
           const segs = [
             ['Đón khách', 'Nhạc nền nhẹ, MC mời khách check-in và tham quan khu trải nghiệm', `Kính chào quý vị đại biểu, quý đại lý và quý khách hàng. Chào mừng quý vị đến với ${subject}. Trong lúc chờ khai mạc, mời quý vị tham quan khu trải nghiệm sản phẩm và check-in nhận quà lưu niệm.`],
-            ['Khai mạc', 'Nhạc hiệu, đèn sân khấu, video giới thiệu DSS Miền Nam', `Kính thưa quý vị, chương trình ${subject} xin phép được bắt đầu. Xin trân trọng giới thiệu các vị đại biểu và đại diện ban lãnh đạo DSS Miền Nam có mặt hôm nay.`],
+            ['Khai mạc', 'Nhạc hiệu, đèn sân khấu, video giới thiệu ' + CO().name, `Kính thưa quý vị, chương trình ${subject} xin phép được bắt đầu. Xin trân trọng giới thiệu các vị đại biểu và đại diện ban lãnh đạo ${CO().name} có mặt hôm nay.`],
             ['Phát biểu', `Mời ${speaker} lên sân khấu`, `Để mở đầu chương trình, xin trân trọng kính mời ${speaker} lên phát biểu khai mạc. Xin quý vị một tràng pháo tay chào đón!`],
             ['Nghi thức', 'Cắt băng khai trương / bấm nút khởi động, pháo giấy', `Và giờ là khoảnh khắc được chờ đợi nhất. Xin kính mời ${speaker} cùng quý đại biểu bước lên sân khấu thực hiện nghi thức khai trương. Chúng ta cùng đếm ngược: 3, 2, 1!`],
-            ...points.map((p, i) => [`Hoạt động ${i + 1}`, cap(p), `Kính thưa quý vị, tiếp theo chương trình là phần ${p.toLowerCase()}. ${i === 0 ? 'Đội ngũ kỹ sư DSS Miền Nam sẽ trực tiếp trình diễn để quý vị thấy rõ hiệu quả thực tế.' : 'Mời quý vị cùng theo dõi.'}`]),
-            ['Bế mạc', 'Chụp ảnh lưu niệm, mời dùng tiệc', `Một lần nữa, DSS Miền Nam xin chân thành cảm ơn sự hiện diện của quý vị. Kính mời quý vị cùng lên sân khấu chụp ảnh lưu niệm và dùng tiệc thân mật. Chúc quý vị sức khỏe, thành công và an tâm cùng DSS!`],
+            ...points.map((p, i) => [`Hoạt động ${i + 1}`, cap(p), `Kính thưa quý vị, tiếp theo chương trình là phần ${p.toLowerCase()}. ${i === 0 ? 'Đội ngũ kỹ sư ' + CO().name + ' sẽ trực tiếp trình diễn để quý vị thấy rõ hiệu quả thực tế.' : 'Mời quý vị cùng theo dõi.'}`]),
+            ['Bế mạc', 'Chụp ảnh lưu niệm, mời dùng tiệc', `Một lần nữa, ${CO().name} xin chân thành cảm ơn sự hiện diện của quý vị. Kính mời quý vị cùng lên sân khấu chụp ảnh lưu niệm và dùng tiệc thân mật. Chúc quý vị sức khỏe, thành công và an tâm cùng ${CO().short}!`],
           ];
           const totalMin = durNum;
           const per = Math.max(3, Math.floor(totalMin / segs.length));
@@ -2377,12 +2432,12 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
         } else {
           const long = durNum >= 5;
           const paras = [
-            `Kính thưa quý vị đại biểu, quý đại lý, quý khách hàng và toàn thể anh chị em DSS Miền Nam thân mến!`,
-            `Thay mặt Ban lãnh đạo DSS Miền Nam, tôi xin gửi lời chào trân trọng và lời cảm ơn chân thành nhất đến quý vị đã dành thời gian có mặt tại ${subject} hôm nay.`,
+            `Kính thưa quý vị đại biểu, quý đại lý, quý khách hàng và toàn thể anh chị em ${CO().name} thân mến!`,
+            `Thay mặt Ban lãnh đạo ${CO().name}, tôi xin gửi lời chào trân trọng và lời cảm ơn chân thành nhất đến quý vị đã dành thời gian có mặt tại ${subject} hôm nay.`,
             ...points.map((p, i) => i === 0
-              ? `${cap(p)}. Mỗi công trình được bàn giao, mỗi khách hàng an tâm, đều có dấu ấn của quý vị. Thành công của DSS Miền Nam hôm nay là thành quả của sự tin tưởng và đồng hành đó.`
-              : `${cap(p)}. ${long ? 'Đây không chỉ là định hướng của riêng DSS, mà là cam kết chúng tôi muốn cùng quý vị hiện thực hóa, để mỗi giải pháp đến tay khách hàng đều thực sự tạo ra giá trị.' : ''}`.trim()),
-            long ? `Thị trường an ninh đang thay đổi rất nhanh. Khách hàng không chỉ cần một chiếc camera, họ cần một giải pháp đáng tin cậy và một đối tác luôn sẵn sàng hỗ trợ. Đó chính là vai trò mà DSS Miền Nam và quý đại lý cùng nhau đảm nhận.` : '',
+              ? `${cap(p)}. Mỗi công trình được bàn giao, mỗi khách hàng an tâm, đều có dấu ấn của quý vị. Thành công của ${CO().name} hôm nay là thành quả của sự tin tưởng và đồng hành đó.`
+              : `${cap(p)}. ${long ? 'Đây không chỉ là định hướng của riêng ' + CO().short + ', mà là cam kết chúng tôi muốn cùng quý vị hiện thực hóa, để mỗi giải pháp đến tay khách hàng đều thực sự tạo ra giá trị.' : ''}`.trim()),
+            long ? `Thị trường an ninh đang thay đổi rất nhanh. Khách hàng không chỉ cần một chiếc camera, họ cần một giải pháp đáng tin cậy và một đối tác luôn sẵn sàng hỗ trợ. Đó chính là vai trò mà ${CO().name} và quý đại lý cùng nhau đảm nhận.` : '',
             `Một lần nữa, xin cảm ơn quý vị. Kính chúc quý vị sức khỏe, hạnh phúc và một năm mới thành công rực rỡ. Xin trân trọng cảm ơn!`,
           ].filter(Boolean);
           html = `<div class="space-y-3">
@@ -2415,7 +2470,7 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
     const ABBR = [[/(^|\s)sp(?=[\s,.]|$)/gi, '$1sản phẩm'], [/(^|\s)ks(?=[\s,.]|$)/gi, '$1khách sạn'], [/(^|\s)bg(?=[\s,.]|$)/gi, '$1báo giá'], [/(^|\s)ns(?=[\s,.]|$)/gi, '$1ngân sách'], [/(^|\s)kh(?=[\s,.]|$)/gi, '$1khách hàng'], [/(^|\s)đl(?=[\s,.]|$)/gi, '$1đại lý'], [/(^|\s)tk(?=[\s,.]|$)/gi, '$1thiết kế'], [/(^|\s)so(?=\s\d)/gi, '$1so sánh']];
     const DOW_WORDS = { '2': 'Thứ Hai', '3': 'Thứ Ba', '4': 'Thứ Tư', '5': 'Thứ Năm', '6': 'Thứ Sáu', '7': 'Thứ Bảy' };
     const ACCEPT = [
-      { re: /thiết kế|banner|backdrop|poster|key visual|thư mời|ấn phẩm|standee/, c: 'Đúng bộ nhận diện DSS, gửi 2 phương án để chọn, bàn giao kèm file gốc (AI/PSD) và file in đúng kích thước' },
+      { re: /thiết kế|banner|backdrop|poster|key visual|thư mời|ấn phẩm|standee/, get c() { return 'Đúng bộ nhận diện ' + CO().short + ', gửi 2 phương án để chọn, bàn giao kèm file gốc (AI/PSD) và file in đúng kích thước'; } },
       { re: /gọi|xác nhận|list|danh sách/, c: 'File danh sách cập nhật trên Google Sheets (tên, SĐT, trạng thái), báo số xác nhận đúng giờ đã hẹn' },
       { re: /kịch bản|slide|nội dung|bài|content|caption/, c: 'Đúng giọng thương hiệu, có thông điệp chính và lời kêu gọi hành động rõ ràng, gửi bản nháp cho chị duyệt trước 1 ngày' },
       { re: /booking|khách sạn|địa điểm|báo giá|nhà cung cấp/, c: 'Tối thiểu 3 báo giá trên cùng một mặt bằng tiêu chí (sức chứa, âm thanh, ăn uống), kèm đề xuất lựa chọn và lý do' },
@@ -2873,11 +2928,13 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
 
     function systemPrompt() {
       let kb = {};
-      try { kb = JSON.parse(localStorage.getItem('dss_kb')) || {}; } catch (e) {}
-      const company = kb.company || document.getElementById('kb-company').value;
-      const tone = kb.tone || document.getElementById('kb-tone').value;
-      const products = kb.products || document.getElementById('kb-products').value;
-      return `Bạn là trợ lý riêng của Sunny Tran, Giám đốc Marketing công ty DSS Miền Nam (ngành camera giám sát và giải pháp an ninh, bán B2B và qua kênh đại lý, nhà thầu SI).
+      try { kb = JSON.parse(localStorage.getItem(ckey('dss_kb'))) || {}; } catch (e) {}
+      const company = kb.company || CO().kb.company;
+      const tone = kb.tone || CO().kb.tone;
+      const products = kb.products || CO().kb.products;
+      const other = Object.values(COMPANIES).filter(c => c.id !== companyId).map(c => c.name).join(', ');
+      return `Bạn là trợ lý riêng của Sunny Tran, Giám đốc Marketing công ty ${CO().name}${CO().field ? ` (${CO().field})` : ''}.
+Lưu ý: Sunny Tran làm việc cho hai công ty riêng biệt. Phiên này CHỈ dành cho ${CO().name}. Không nhắc tên, sản phẩm, khách hàng hay thông tin của ${other}, kể cả khi lịch sử trò chuyện hoặc tài liệu cũ có nhắc tới.
 
 HỒ SƠ CÔNG TY:
 ${company}
@@ -2989,7 +3046,7 @@ Phần 2: đúng 3 gạch đầu dòng góp ý ngắn, cụ thể, giọng nhẹ
         prompt: () => `Soạn "${val('pt-type')}" gửi ${val('pt-name') || 'Quý Đại lý & Đối tác'}.
 - Ngày giờ & địa điểm: ${val('pt-time') || '[chưa có]'}
 - Điểm nhấn / ưu đãi: ${val('pt-highlight') || '[chưa có]'}
-Người ký: Sunny Tran, Giám đốc Marketing, Công ty DSS Miền Nam.
+Người ký: Sunny Tran, Giám đốc Marketing, Công ty ${CO().name}.
 
 Trả về đúng 2 phần, ngăn cách bằng một dòng chỉ có ===ZALO===
 Phần 1: email/thư in ấn trang trọng, dòng đầu là "Tiêu đề: ...". Viết dạng văn bản thuần, không dùng Markdown.
@@ -3199,8 +3256,8 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     }
 
     function applyStateFromStorage() {
-      try { reminders = JSON.parse(localStorage.getItem('dss_reminders')) || DEFAULT_REMINDERS; } catch (e) {}
-      try { savedItems = JSON.parse(localStorage.getItem('dss_saved_items')) || DEFAULT_SAVED; } catch (e) {}
+      try { reminders = JSON.parse(localStorage.getItem(ckey('dss_reminders'))) || defaultReminders(); } catch (e) {}
+      try { savedItems = JSON.parse(localStorage.getItem(ckey('dss_saved_items'))) || defaultSaved(); } catch (e) {}
       document.documentElement.dataset.theme = localStorage.getItem('dss_theme') || 'rose';
       renderReminders();
       renderSavedLibrary();
@@ -3231,7 +3288,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
       return id;
     })();
     const cloud = { fb: null, on: false, ready: false, lastSync: null, error: '', pushTimer: null, applying: false, unsub: null };
-    const SYNC_EXCLUDE = ['dss_fbconfig', 'dss_device', 'dss_ai', 'dss_asst_mode'];
+    const SYNC_EXCLUDE = ['dss_fbconfig', 'dss_device', 'dss_ai', 'dss_asst_mode', 'dss_company'];
     // Không đăng nhập: mọi máy dùng chung một nhánh Realtime Database có mã khó đoán
     const SYNC_SPACE = 'DRYcsjSnY-VqumuRfmuK';
 
@@ -3355,6 +3412,12 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     const CHAT_KEY = 'dss_chat';
     const CHAT_MAX = 60;      // số tin nhắn lưu lại
     const CHAT_CONTEXT = 24;  // số tin nhắn gần nhất gửi kèm cho AI
+    const CHAT_SUGGEST_TAM = [
+      'Gợi ý 5 ý tưởng chương trình tri ân khách hàng dịp Tết cho Thiên Ân Macrom',
+      'Lên khung kế hoạch marketing quý 1 cho Thiên Ân Macrom',
+      'Viết bài Facebook giới thiệu Thiên Ân Macrom',
+      'Lập checklist chuẩn bị một sự kiện khách hàng',
+    ];
     const CHAT_SUGGEST = [
       'Gợi ý 5 ý tưởng hội nghị đại lý dịp Tết',
       'Viết caption Facebook giới thiệu camera AI ngoài trời',
@@ -3365,10 +3428,10 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     let assistantMode = localStorage.getItem('dss_asst_mode') || 'chat';
 
     function getChat() {
-      try { return JSON.parse(localStorage.getItem(CHAT_KEY)) || []; } catch (e) { return []; }
+      try { return JSON.parse(localStorage.getItem(ckey(CHAT_KEY))) || []; } catch (e) { return []; }
     }
     function setChat(list) {
-      localStorage.setItem(CHAT_KEY, JSON.stringify(list.slice(-CHAT_MAX)));
+      localStorage.setItem(ckey(CHAT_KEY), JSON.stringify(list.slice(-CHAT_MAX)));
     }
 
     function openAssistant(mode) {
@@ -3468,7 +3531,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
           <div class="w-14 h-14 rounded-full bg-gradient-to-br from-brand-rose to-brand-lilac text-white flex items-center justify-center shadow-lg shadow-brand-rose/20"><i data-lucide="sparkles" class="w-7 h-7"></i></div>
           <div><p class="font-display font-bold text-lg text-brand-slate">${hi}, chị Sunny 🌸</p>
           <p class="text-xs text-brand-muted mt-1 max-w-[280px]">Chị cứ hỏi như nhắn tin: ý tưởng chiến dịch, góp ý câu chữ, tính nhanh ngân sách, hay bất cứ điều gì.</p></div>
-          <div class="w-full space-y-2">${CHAT_SUGGEST.map(q => `<button onclick="askSuggestion(this)" class="w-full text-left text-xs text-brand-slate bg-white border border-brand-border hover:border-brand-rose hover:text-brand-rose rounded-xl px-3.5 py-2.5 transition-colors">${esc(q)}</button>`).join('')}</div>
+          <div class="w-full space-y-2">${(companyId === 'tam' ? CHAT_SUGGEST_TAM : CHAT_SUGGEST).map(q => `<button onclick="askSuggestion(this)" class="w-full text-left text-xs text-brand-slate bg-white border border-brand-border hover:border-brand-rose hover:text-brand-rose rounded-xl px-3.5 py-2.5 transition-colors">${esc(q)}</button>`).join('')}</div>
           ${aiReady() ? '' : `<button onclick="closeAssistant(); toggleSettings(true)" class="text-xs font-semibold text-brand-rose underline">Chưa có key AI: bấm để cài đặt Claude hoặc ChatGPT</button>`}
         </div>`;
       } else {
