@@ -33,6 +33,10 @@
       $('day').textContent = ev.end ? `${vn(ev.due)} đến ${vn(ev.end)}` : vn(ev.due);
       $('text').textContent = ev.text;
       $('add').href = NhacViec.icsUrl(ev);
+      if (/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) {
+        $('add').remove();
+        $('note').textContent = 'Trình duyệt này không thêm vào Lịch được. Chị sao chép địa chỉ trang này rồi dán vào Safari nhé.';
+      }
     } catch (e) {
       $('day').remove(); $('add').remove();
       $('text').textContent = 'Không đọc được việc cần nhắc';
