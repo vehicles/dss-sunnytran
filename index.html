@@ -23,11 +23,14 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
-    (function () {
+    // Mỗi công ty nhớ màu riêng. Thiên Ân chưa chọn màu thì dùng Xanh trời (hoặc Hồng phấn nếu DSS đang dùng Xanh trời).
+    function savedTheme(company) {
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('dss_theme') || 'rose';
-      } catch (e) {}
-    })();
+        const dss = localStorage.getItem('dss_theme') || 'rose';
+        return company !== 'tam' ? dss : localStorage.getItem('dss_theme__tam') || (dss === 'sky' ? 'rose' : 'sky');
+      } catch (e) { return company === 'tam' ? 'sky' : 'rose'; }
+    }
+    try { document.documentElement.dataset.theme = savedTheme(localStorage.getItem('dss_company')); } catch (e) {}
     tailwind.config = {
       theme: {
         extend: {
@@ -194,7 +197,7 @@
 
       <!-- Giao diện -->
       <section class="rounded-2xl border border-brand-border p-4 space-y-3">
-        <div class="flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Màu giao diện</p></div>
+        <div class="flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-rose"></i><p class="font-semibold text-sm text-brand-slate">Màu giao diện · <span class="co-name">DSS Miền Nam</span></p></div>
         <div id="theme-options" class="grid grid-cols-5 gap-2"></div>
         <div class="space-y-2.5 pt-3 border-t border-brand-border/70">
           <button onclick="toggleFlowers()" class="w-full flex items-center justify-between gap-3 text-sm text-brand-slate">
@@ -403,6 +406,9 @@
           </div>
         </div>
 
+        <!-- Công ty đang chọn: hồ sơ + số liệu thật của riêng công ty đó -->
+        <div id="company-card" class="bg-white rounded-3xl border border-brand-border soft-card p-4 sm:p-5"></div>
+
         <!-- Agent chiến dịch -->
         <div class="bg-white rounded-3xl border border-brand-border soft-card p-4 sm:p-5">
           <label for="home-goal" class="font-display font-bold text-[15px] text-brand-slate">Giao trọn một chiến dịch</label>
@@ -433,7 +439,7 @@
               <button onclick="switchTab('editor')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
                 <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
                 <h4 class="font-display font-bold text-[15px] text-brand-slate mb-1.5">Biên tập bản nháp của team</h4>
-                <p class="text-xs text-brand-muted leading-relaxed">Chuẩn hóa giọng văn B2B, quy đổi thông số camera thành lợi ích thực tế và góp ý cho nhân sự.</p>
+                <p data-ui="cardEditor" class="text-xs text-brand-muted leading-relaxed">Chuẩn hóa giọng văn B2B, quy đổi thông số camera thành lợi ích thực tế và góp ý cho nhân sự.</p>
               </button>
               <button onclick="switchTab('review')" class="group text-left bg-white rounded-3xl p-5 border border-brand-border soft-card hover:border-brand-rose/40 hover:-translate-y-0.5 transition-all">
                 <div class="w-11 h-11 rounded-2xl bg-brand-roseLight text-brand-rose flex items-center justify-center mb-4 group-hover:bg-brand-rose group-hover:text-white transition-colors"><i data-lucide="scan-search" class="w-5 h-5"></i></div>
@@ -463,7 +469,7 @@
                 <i data-lucide="check-square" class="w-4 h-4 text-brand-rose"></i>
                 Chiến dịch & Mốc sắp tới
               </h3>
-              <span class="text-[11px] font-medium text-brand-muted">Ghi chú nhanh</span>
+              <span class="co-name text-[11px] font-medium text-brand-muted">DSS Miền Nam</span>
             </div>
             <div id="reminders-list" class="space-y-2 flex-1 mb-4">
               <!-- Populated by JS -->
@@ -1253,6 +1259,16 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
           tone: 'Chuyên nghiệp, tin cậy, sắc sảo và thực tế. Hạn chế sáo rỗng hay phóng đại quá mức. Luôn chuyển hóa thông số kỹ thuật phức tạp thành lợi ích vận hành rõ ràng cho từng nhóm khách hàng (Đại lý / Doanh nghiệp / Hộ gia đình).',
           products: '- Camera AI nhận diện người/phương tiện thông minh\n- Camera giám sát có màu ban đêm (ColorVu/Starlight)\n- Đầu ghi hình NVR, lưu trữ chuyên dụng & phần mềm quản lý tập trung (VMS)\n- Giải pháp an ninh nhà xưởng, chuỗi cửa hàng & khu dân cư',
         },
+        ui: {
+          cardEditor: 'Chuẩn hóa giọng văn B2B, quy đổi thông số camera thành lợi ích thực tế và góp ý cho nhân sự.',
+        },
+        ph: {
+          'home-goal': 'VD: Hội thảo camera AI cho 80 đại lý Cần Thơ, ngân sách 150 triệu',
+          'ed-input': 'Dán bài PR, caption fanpage, nội dung giới thiệu camera hoặc thông báo từ nhân sự vào đây...',
+          'bf-project': 'VD: Hội thảo Camera AI Cần Thơ',
+          'bf-notes': 'mục tiêu 120 đại lý\nLinh: thiết kế thư mời, xong t6\nNam: gọi mời đại lý...',
+          'voice-text': 'VD: Giao Linh thiết kế backdrop hội thảo Cần Thơ, xong trước thứ Sáu; Nam gọi mời 150 đại lý',
+        },
       },
       tam: {
         id: 'tam', name: 'Thiên Ân Macrom', short: 'Thiên Ân', hashtag: '#ThienAnMacrom', guests: 'khách hàng',
@@ -1261,6 +1277,16 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
           company: 'Thiên Ân Macrom là ... [chị điền: lĩnh vực hoạt động, sản phẩm/dịch vụ chính, khách hàng mục tiêu, khu vực, điểm mạnh khác biệt]',
           tone: 'Chuyên nghiệp, tận tâm, rõ ràng và đáng tin cậy. Tránh sáo rỗng, phóng đại. [chị chỉnh lại cho đúng giọng Thiên Ân Macrom]',
           products: '- [chị điền dòng sản phẩm/dịch vụ chủ lực 1]\n- [dòng 2]\n- [dòng 3]',
+        },
+        ui: {
+          cardEditor: 'Chuẩn hóa giọng văn thương hiệu, làm rõ lợi ích cho khách hàng và góp ý cho nhân sự.',
+        },
+        ph: {
+          'home-goal': 'VD: Sự kiện tri ân 50 khách hàng, ngân sách 100 triệu',
+          'ed-input': 'Dán bài PR, caption fanpage, nội dung giới thiệu sản phẩm/dịch vụ hoặc thông báo từ nhân sự vào đây...',
+          'bf-project': 'VD: Sự kiện tri ân khách hàng',
+          'bf-notes': 'mục tiêu 50 khách hàng\nLinh: thiết kế thư mời, xong t6\nNam: gọi mời khách...',
+          'voice-text': 'VD: Giao Linh thiết kế thư mời tri ân khách hàng, xong trước thứ Sáu; Nam gọi mời 50 khách',
         },
       },
     };
@@ -1274,8 +1300,8 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       document.documentElement.dataset.company = companyId;
       document.querySelectorAll('.co-name').forEach(el => { el.textContent = CO().name; });
       document.querySelectorAll('.co-guests').forEach(el => { el.textContent = CO().guests; });
-      document.getElementById('home-goal').placeholder = companyId === 'tam'
-        ? 'VD: Sự kiện tri ân 50 khách hàng, ngân sách 100 triệu' : 'VD: Hội thảo camera AI cho 80 đại lý Cần Thơ, ngân sách 150 triệu';
+      document.querySelectorAll('[data-ui]').forEach(el => { el.textContent = CO().ui[el.dataset.ui]; });
+      Object.entries(CO().ph).forEach(([id, text]) => { document.getElementById(id).placeholder = text; });
       document.querySelectorAll('[data-co]').forEach(b => {
         const on = b.dataset.co === companyId;
         b.classList.toggle('on', on);
@@ -1283,11 +1309,69 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       });
     }
 
+    // Thẻ "công ty đang chọn" ở Tổng quan, đọc từ Hồ sơ, Việc cần nhớ và Thư viện của công ty đó
+    function renderCompanyCard() {
+      const box = document.getElementById('company-card');
+      const kb = readKb();
+      const filled = t => t && !/\[[^\]]*(chị điền|chị chỉnh|dòng \d)/.test(t);
+      const products = kb.products.split('\n').map(l => l.replace(/^[\s\-•*]+/, '').trim()).filter(filled).slice(0, 6);
+      const hasIntro = filled(kb.company);
+      const open = reminders.filter(x => !x.done);
+      const week = new Date(); week.setDate(week.getDate() + 7);
+      const soon = open.filter(x => validDay(x.due) && x.due <= isoDay(week)).length;
+      const stat = (n, label) => `<div class="flex-1 lg:w-24 lg:flex-none text-center rounded-2xl bg-brand-blush border border-brand-border/60 px-2 py-2.5"><p class="font-display font-bold text-lg text-brand-rose leading-none">${n}</p><p class="text-[11px] text-brand-muted mt-1">${label}</p></div>`;
+      box.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-3 mb-1">
+              <h3 class="font-display font-bold text-[15px] text-brand-slate">${esc(CO().name)}</h3>
+              <button onclick="openCompanyProfile()" class="text-xs font-semibold text-brand-rose hover:underline">${hasIntro ? 'Xem hồ sơ' : 'Điền hồ sơ'}</button>
+            </div>
+            <p class="text-xs text-brand-muted leading-relaxed line-clamp-2">${hasIntro ? esc(kb.company) : 'Hồ sơ công ty còn trống. Chị điền lĩnh vực, sản phẩm và khách hàng mục tiêu để trợ lý viết đúng cho công ty này.'}</p>
+            ${products.length ? `<div class="flex flex-wrap gap-1.5 mt-2.5">${products.map(t => `<span class="max-w-full truncate text-[11px] font-medium text-brand-rose bg-brand-roseLight px-2.5 py-1 rounded-full">${esc(t)}</span>`).join('')}</div>` : ''}
+          </div>
+          <div class="flex gap-2 shrink-0">${stat(open.length, 'Việc đang mở')}${stat(soon, 'Sắp tới hạn')}${stat(savedItems.length, 'Tài liệu')}</div>
+        </div>`;
+    }
+
+    function openCompanyProfile() { switchTab('library'); switchLibrarySubTab('kb'); }
+
+    // Nội dung đang soạn dở của từng công ty: cất khi chuyển đi, trả lại khi quay về,
+    // để bản nháp của công ty này không bị lưu nhầm vào thư viện công ty kia.
+    const workspaces = {};
+    const WORK_VIEWS = ['view-editor', 'view-review', 'view-report', 'view-brief'];
+    const WORK_FIELDS = ['home-goal', 'chat-input', 'voice-text'];
+    function workFields() {
+      return [...WORK_VIEWS.flatMap(v => [...document.querySelectorAll(`#${v} input[id], #${v} textarea[id], #${v} select[id]`)]), ...WORK_FIELDS.map(id => document.getElementById(id))];
+    }
+    function workBoxes() {
+      return WORK_VIEWS.flatMap(v => [...document.querySelectorAll(`#${v} [id$="-output"], #${v} [id$="-feedback"], #${v} [id$="-actions"]`)]);
+    }
+    function takeWorkspace(blank) {
+      return {
+        fields: workFields().map(el => [el.id, blank ? (el.tagName === 'SELECT' ? el.options[0].value : el.defaultValue) : el.value]),
+        boxes: workBoxes().map(el => [el.id, el.innerHTML, el.className]),
+        files: Object.fromEntries(Object.entries(pending).map(([k, list]) => [k, [...list]])),
+      };
+    }
+    function putWorkspace(w) {
+      w.fields.forEach(([id, v]) => { document.getElementById(id).value = v; });
+      w.boxes.forEach(([id, html, cls]) => { const el = document.getElementById(id); el.innerHTML = html; el.className = cls; });
+      Object.keys(pending).forEach(k => { pending[k] = [...w.files[k]]; renderFiles(k); });
+      autoGrow(document.getElementById('chat-input'));
+    }
+
     function switchCompany(id) {
       if (!COMPANIES[id] || id === companyId) return;
+      if (document.querySelector('[id^="btn-gen-"]:disabled, #btn-voice-go:disabled') || Object.values(pending).flat().some(f => f.loading)) {
+        showToast('Đợi trợ lý làm xong rồi chuyển công ty nhé'); return;
+      }
       if (typeof chatBusy !== 'undefined' && chatBusy) { showToast('Đợi trợ lý trả lời xong rồi chuyển công ty nhé'); return; }
+      if (voice.listening) { voice.rec.onresult = null; stopListening(); }
+      workspaces[companyId] = takeWorkspace();
       companyId = id;
       localStorage.setItem('dss_company', id);
+      putWorkspace(workspaces[id] || blankWorkspace);
       applyStateFromStorage();
       applyCompanyUI();
       if (typeof onScriptTypeChange === 'function') onScriptTypeChange();
@@ -1318,6 +1402,8 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     let reminders = JSON.parse(localStorage.getItem(ckey('dss_reminders'))) || defaultReminders();
     let savedItems = JSON.parse(localStorage.getItem(ckey('dss_saved_items'))) || defaultSaved();
 
+    let blankWorkspace = null;   // các ô còn trống, dùng khi mở công ty lần đầu
+
     // On Load
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
@@ -1331,6 +1417,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       initDecoration();
       renderAvatar();
       renderAiStatus();
+      blankWorkspace = takeWorkspace(true);
       initCloud();
       const nm = new Date(); nm.setMonth(nm.getMonth() + 1);
       document.getElementById('ct-month').value = `${nm.getFullYear()}-${String(nm.getMonth() + 1).padStart(2, '0')}`;
@@ -1421,10 +1508,11 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
 
     // ================= REMINDERS =================
     function renderReminders() {
+      renderCompanyCard();
       const list = document.getElementById('reminders-list');
       list.innerHTML = '';
       if (reminders.length === 0) {
-        list.innerHTML = '<p class="text-xs text-brand-muted italic py-2">Chưa có ghi chú nào.</p>';
+        list.innerHTML = '<p class="text-xs text-brand-muted italic py-2">Chưa có việc nào của ' + CO().name + '.</p>';
         return;
       }
       reminders.forEach(item => {
@@ -1594,7 +1682,17 @@ Ngân sách dự kiến: ${budget}
       btn.classList.remove('bg-white', 'text-brand-slate', 'border-brand-border', 'font-medium');
     }
 
+    // Bản mẫu cho Thiên Ân: không nhắc camera/đại lý, chỗ chưa biết để trong ngoặc vuông
+    const EDITOR_DEMO_TAM = {
+      input: 'Thiên Ân Macrom mới có [sản phẩm/dịch vụ] mới cực kỳ tốt, chất lượng khỏi bàn, giá siêu ưu đãi. Anh chị nào có nhu cầu thì liên hệ ngay bên em tư vấn giá tốt nhé!',
+      'Làm sắc nét hơn': 'Thiên Ân Macrom chính thức giới thiệu [sản phẩm/dịch vụ].\n\nGiải pháp giúp khách hàng [lợi ích chính 1] và [lợi ích chính 2], với đội ngũ tư vấn đồng hành từ khâu khảo sát nhu cầu đến sau bàn giao.\n\nLiên hệ Thiên Ân Macrom để được tư vấn và nhận ưu đãi giai đoạn ra mắt.',
+      'Rút gọn cho Sếp/Đối tác': 'Thiên Ân Macrom ra mắt [sản phẩm/dịch vụ], tập trung vào [lợi ích chính] cho [nhóm khách hàng]. Quý đối tác vui lòng liên hệ để nhận tài liệu và chính sách hợp tác.',
+      'Giọng chuyên nghiệp B2B': 'Kính gửi Quý Đối tác,\n\nThiên Ân Macrom trân trọng giới thiệu [sản phẩm/dịch vụ], được xây dựng nhằm đáp ứng nhu cầu [vấn đề của khách hàng].\n\nQuý đối tác vui lòng liên hệ đội ngũ tư vấn Thiên Ân Macrom để nhận báo giá và tài liệu chi tiết.',
+      'Quy đổi kỹ thuật sang lợi ích': 'Vì sao nên chọn [sản phẩm/dịch vụ] của Thiên Ân Macrom?\n\n• [Đặc điểm 1]: giúp khách hàng [lợi ích cụ thể].\n• [Đặc điểm 2]: tiết kiệm [thời gian/chi phí].\n• [Đặc điểm 3]: yên tâm hơn khi [tình huống sử dụng].\n\nLiên hệ Thiên Ân Macrom để được tư vấn phương án phù hợp.',
+    };
+
     function fillEditorExample() {
+      if (companyId === 'tam') { document.getElementById('ed-input').value = EDITOR_DEMO_TAM.input; return; }
       document.getElementById('ed-input').value =
         CO().name + ' mới về dòng camera mới có hỗ trợ WDR 120dB, công nghệ ColorVu ban đêm có màu, chuẩn chống nước IP67 và tính năng AI Human Detection phát hiện người cực chuẩn. Anh chị đại lý hay chủ xưởng nào cần lắp đặt chống trộm thì liên hệ ngay bên em tư vấn giá tốt nhé!';
     }
@@ -1613,7 +1711,9 @@ Ngân sách dự kiến: ${budget}
 
       setTimeout(() => {
         let polished = '';
-        if (selectedEditorMode === 'Rút gọn cho Sếp/Đối tác') {
+        if (companyId === 'tam') {
+          polished = EDITOR_DEMO_TAM[selectedEditorMode];
+        } else if (selectedEditorMode === 'Rút gọn cho Sếp/Đối tác') {
           polished = `${CO().name} ra mắt giải pháp camera thế hệ mới: quan sát rõ màu ban đêm, chống chịu tốt ngoài trời và cảnh báo chính xác nhờ AI nhận diện người. Phù hợp triển khai cho nhà xưởng, kho bãi và dự án đòi hỏi độ ổn định cao. Quý đối tác vui lòng liên hệ để nhận tài liệu kỹ thuật & chính sách hợp tác.`;
         } else if (selectedEditorMode === 'Quy đổi kỹ thuật sang lợi ích') {
           polished = `An tâm giám sát 24/7 với dòng camera mới từ ${CO().name}:\n\n• Hình ảnh rõ nét cả khi ngược sáng gắt hoặc ban đêm tối đen (nhờ xử lý ánh sáng thông minh & ghi hình có màu ban đêm).\n• Bền bỉ ngoài trời nắng mưa quanh năm, giảm tối đa chi phí bảo trì.\n• Cảnh báo đúng người – giảm báo động giả từ vật nuôi hay lá cây nhờ AI nhận diện thông minh.\n\nGiải pháp tối ưu cho nhà xưởng, cửa hàng và công trình dân dụng. Liên hệ ${CO().name} để được tư vấn cấu hình phù hợp.`;
@@ -1626,9 +1726,9 @@ Ngân sách dự kiến: ${budget}
 
         const feedbackHtml = `
           <ul class="list-disc pl-4 space-y-1.5">
-            <li><strong>Cắt bỏ văn nói & câu thừa:</strong> Thay thế các từ như "mới về", "cực chuẩn", "liên hệ bên em" sang cách diễn đạt chuyên nghiệp, đúng tầm thương hiệu phân phối.</li>
-            <li><strong>Chuyển hóa tính năng sang lợi ích:</strong> Giúp khách hàng hiểu ngay camera giải quyết nỗi đau gì (giảm báo động giả, bền bỉ ngoài trời, rõ nét ban đêm) thay vì chỉ đọc thông số.</li>
-            <li><strong>Tối ưu lời kêu gọi hành động (CTA):</strong> Kết câu rõ ràng, hướng đúng tệp đại lý / doanh nghiệp theo chế độ <em>"${selectedEditorMode}"</em>.</li>
+            <li><strong>Cắt bỏ văn nói & câu thừa:</strong> Thay thế các từ như "mới về", "cực chuẩn", "liên hệ bên em" sang cách diễn đạt chuyên nghiệp, đúng tầm thương hiệu.</li>
+            <li><strong>Chuyển hóa tính năng sang lợi ích:</strong> Giúp khách hàng hiểu ngay ${companyId === 'tam' ? 'sản phẩm/dịch vụ giải quyết vấn đề gì của họ' : 'camera giải quyết nỗi đau gì (giảm báo động giả, bền bỉ ngoài trời, rõ nét ban đêm)'} thay vì chỉ đọc thông số.</li>
+            <li><strong>Tối ưu lời kêu gọi hành động (CTA):</strong> Kết câu rõ ràng, hướng đúng tệp ${companyId === 'tam' ? 'khách hàng' : 'đại lý / doanh nghiệp'} theo chế độ <em>"${selectedEditorMode}"</em>.</li>
           </ul>
         `;
 
@@ -1744,14 +1844,19 @@ Công ty ${CO().name}`;
         products: document.getElementById('kb-products').value,
       };
       localStorage.setItem(ckey('dss_kb'), JSON.stringify(kb));
+      renderCompanyCard();
       if (notify) showToast('Đã lưu cập nhật hồ sơ ' + CO().name + '!');
     }
 
-    function loadKnowledgeBase() {
+    function readKb() {
       let stored = null;
       try { stored = JSON.parse(localStorage.getItem(ckey('dss_kb'))); } catch (e) {}
-      const kb = Object.assign({}, CO().kb, stored || {});
-      ['company', 'tone', 'products'].forEach(f => { document.getElementById('kb-' + f).value = kb[f] || CO().kb[f]; });
+      return Object.fromEntries(['company', 'tone', 'products'].map(f => [f, (stored && stored[f]) || CO().kb[f]]));
+    }
+
+    function loadKnowledgeBase() {
+      Object.entries(readKb()).forEach(([f, v]) => { document.getElementById('kb-' + f).value = v; });
+      renderCompanyCard();
     }
 
     function saveToLibrary(tag, title, content) {
@@ -1770,6 +1875,7 @@ Công ty ${CO().name}`;
     }
 
     function renderSavedLibrary() {
+      renderCompanyCard();
       const count = savedItems.length;
       document.getElementById('sidebar-saved-count').textContent = count;
       document.getElementById('lib-saved-count').textContent = count;
@@ -1809,7 +1915,7 @@ Công ty ${CO().name}`;
       const dashList = document.getElementById('dashboard-recent-list');
       dashList.innerHTML = '';
       if (count === 0) {
-        dashList.innerHTML = '<p class="text-xs text-brand-muted italic py-4 text-center">Chưa có nội dung nào vừa tạo.</p>';
+        dashList.innerHTML = '<p class="text-xs text-brand-muted italic py-4 text-center">Chưa có nội dung nào của ' + CO().name + '.</p>';
       } else {
         savedItems.slice(0, 3).forEach(item => {
           const row = document.createElement('button');
@@ -1921,7 +2027,7 @@ Công ty ${CO().name}`;
       document.getElementById('rv-input').value =
 `BÁO GIÁ TỔ CHỨC HỘI NGHỊ KHÁCH HÀNG ${CO().name.toUpperCase()} 2027
 Đơn vị đề xuất: Công ty Sự kiện ABC
-Quy mô: 200 khách (đại lý, nhà thầu SI), 1 buổi sáng tại khách sạn 5 sao Quận 1
+Quy mô: 200 khách (${companyId === 'tam' ? 'khách hàng, đối tác' : 'đại lý, nhà thầu SI'}), 1 buổi sáng tại khách sạn 5 sao Quận 1
 Mục tiêu: tạo ấn tượng mạnh, tăng độ nhận diện thương hiệu
 
 1. Thuê hội trường + tiệc buffet trưa 200 khách: 140.000.000đ
@@ -1996,7 +2102,7 @@ Thanh toán: tạm ứng 70% khi ký hợp đồng, 30% sau sự kiện`;
         // ---- Gaps & risks
         const gaps = [];
         if (!/kpi|lead|chỉ tiêu|chuyển đổi|đo lường|tỷ lệ|đăng ký|doanh số|roi/.test(lower))
-          gaps.push({ t: 'Mục tiêu định tính, không có KPI đo được', d: 'Chỉ nói "tăng nhận diện, tạo ấn tượng" thì sau sự kiện không có cơ sở đánh giá thành công hay thất bại.', q: 'Sau chương trình, mình sẽ đo thành công bằng con số nào (số lead, đơn đặt hàng tại chỗ, đại lý đăng ký mới)?' });
+          gaps.push({ t: 'Mục tiêu định tính, không có KPI đo được', d: 'Chỉ nói "tăng nhận diện, tạo ấn tượng" thì sau sự kiện không có cơ sở đánh giá thành công hay thất bại.', q: 'Sau chương trình, mình sẽ đo thành công bằng con số nào (số lead, đơn đặt hàng tại chỗ, ' + CO().guests + ' đăng ký mới)?' });
         if (/chưa.{0,15}(vat|thuế)/.test(lower))
           gaps.push({ t: 'Giá chưa gồm VAT', d: `Tổng thực chi sẽ cao hơn con số trên giấy (khoảng ${fmtMoney(total * 1.08)} – ${fmtMoney(total * 1.1)} với VAT 8–10%).`, q: 'Báo giá cuối cùng đã gồm VAT chưa? Bên mình xuất hóa đơn đầy đủ cho từng hạng mục chứ?' });
         else if (items.length && !/vat|thuế/.test(lower))
@@ -2011,7 +2117,7 @@ Thanh toán: tạm ứng 70% khi ký hợp đồng, 30% sau sự kiện`;
         if (!/phương án|kế hoạch b|rủi ro|backup|mưa/.test(lower))
           gaps.push({ t: 'Chưa có phương án dự phòng', d: 'Không nói gì về sự cố kỹ thuật, khách đến ít/nhiều hơn dự kiến hay thay đổi lịch.', q: 'Nếu mất điện, LED lỗi hoặc số khách thực tế chênh 20%, phương án xử lý và chi phí thay đổi ra sao?' });
         if (isEvent && !/demo|trải nghiệm|trưng bày|sản phẩm|camera|giải pháp/.test(lines.slice(1).join(' ').toLowerCase()))
-          gaps.push({ t: 'Chưa gắn với sản phẩm / giải pháp camera', d: 'Toàn bộ ngân sách dồn vào hậu cần và giải trí, chưa có khu demo hay phần trình diễn giải pháp, dễ thành tiệc tri ân thuần túy.', q: 'Khu trải nghiệm sản phẩm và phần trình diễn giải pháp nằm ở đâu trong chương trình và ngân sách?' });
+          gaps.push({ t: 'Chưa gắn với sản phẩm / giải pháp' + (companyId === 'tam' ? '' : ' camera'), d: 'Toàn bộ ngân sách dồn vào hậu cần và giải trí, chưa có khu demo hay phần trình diễn giải pháp, dễ thành tiệc tri ân thuần túy.', q: 'Khu trải nghiệm sản phẩm và phần trình diễn giải pháp nằm ở đâu trong chương trình và ngân sách?' });
         if (isEvent && !/lead|data|đăng ký|form|qr|check-in/.test(lower))
           gaps.push({ t: 'Không có cơ chế thu thập lead', d: 'Không có check-in QR, form đăng ký hay phiếu đặt hàng, nên khó bàn giao khách tiềm năng cho Sales sau sự kiện.', q: 'Mình thu thông tin khách và nhu cầu dự án bằng cách nào để chuyển cho Sales ngay trong tuần?' });
         if (/quay|chụp|video|clip|thiết kế/.test(lower) && !/bản quyền|file gốc|bàn giao file|raw/.test(lower))
@@ -2107,7 +2213,13 @@ ${questions.slice(0, 5).map((q, i) => `${i + 1}. ${q}`).join('\n')}`;
     function fillReportExample() {
       document.getElementById('rp-type').value = 'tháng';
       document.getElementById('rp-period').value = 'Tháng 11/2026';
-      document.getElementById('rp-input').value =
+      document.getElementById('rp-input').value = companyId === 'tam' ?
+`Lead mới từ website + fanpage: 120 / KPI 150
+Reach fanpage: 95.000 (KPI 80.000)
+Khách hàng mới ký hợp đồng: 6 / KPI 5
+Khách dự sự kiện tri ân: 42 / mời 50
+Chi phí quảng cáo: 32tr / ngân sách 40tr
+Ghi chú: website mới chạy từ giữa tháng; team thiếu 1 bạn thiết kế` :
 `Lead mới từ website + fanpage: 286 / KPI 350
 Reach fanpage: 412.000 (KPI 300.000)
 Tương tác TikTok: 18.500 / KPI 25.000
@@ -2120,9 +2232,9 @@ Ghi chú: tháng 11 mưa nhiều; team thiếu 1 bạn content; ads TikTok chạ
     }
 
     const CAUSE_HINTS = [
-      { re: /lead|form|đăng ký/, cause: 'Phễu thu lead: form dài, landing page chậm hoặc thông điệp quảng cáo chưa đủ cụ thể theo ngành', action: 'Rút gọn form còn 3 trường, A/B test 2 thông điệp theo ngành (nhà xưởng / cửa hàng), theo dõi chi phí mỗi lead hằng tuần' },
-      { re: /tiktok|video|reels|tương tác|view/, cause: 'Tần suất video thấp và 3 giây đầu chưa đủ cuốn', action: 'Tăng lên 3 video/tuần, mỗi video mở đầu bằng cảnh thật (ban đêm, trộm đột nhập), tái sử dụng clip demo từ kỹ thuật' },
-      { re: /reach|tiếp cận|fanpage|follow/, cause: 'Nội dung tự nhiên giảm phân phối, phụ thuộc quảng cáo', action: 'Tăng tỷ trọng case study và video ngắn, mời đại lý chia sẻ bài để mở rộng tiếp cận' },
+      { re: /lead|form|đăng ký/, cause: 'Phễu thu lead: form dài, landing page chậm hoặc thông điệp quảng cáo chưa đủ cụ thể theo ngành', get action() { return `Rút gọn form còn 3 trường, A/B test 2 thông điệp theo ${companyId === 'tam' ? 'nhóm khách hàng' : 'ngành (nhà xưởng / cửa hàng)'}, theo dõi chi phí mỗi lead hằng tuần`; } },
+      { re: /tiktok|video|reels|tương tác|view/, cause: 'Tần suất video thấp và 3 giây đầu chưa đủ cuốn', get action() { return `Tăng lên 3 video/tuần, mỗi video mở đầu bằng cảnh thật${companyId === 'tam' ? '' : ' (ban đêm, trộm đột nhập)'}, tái sử dụng clip demo từ kỹ thuật`; } },
+      { re: /reach|tiếp cận|fanpage|follow/, cause: 'Nội dung tự nhiên giảm phân phối, phụ thuộc quảng cáo', get action() { return `Tăng tỷ trọng case study và video ngắn, mời ${CO().guests} chia sẻ bài để mở rộng tiếp cận`; } },
       { re: /khách|tham dự|hội thảo|sự kiện|check-in/, cause: 'Tỷ lệ xác nhận tham dự chưa được nhắc lại sát ngày', action: 'Gọi xác nhận 2 lần (T-3 và T-1), gửi Zalo nhắc kèm bản đồ, có quà check-in sớm' },
       { re: /doanh số|doanh thu|đơn|chốt/, cause: 'Lead bàn giao cho Sales chưa được chăm sóc kịp thời', action: 'Thống nhất SLA với Sales: gọi lead trong 24 giờ, họp rà soát pipeline hằng tuần' },
       { re: /đại lý|đối tác|partner/, cause: 'Chính sách và bộ tài liệu cho đại lý mới chưa đủ hấp dẫn', action: 'Đóng gói "Starter kit đại lý" (bảng giá, POSM, đào tạo kỹ thuật) và chương trình thưởng 90 ngày đầu' },
@@ -2475,10 +2587,18 @@ ${actions.map((a, i) => `${i + 1}. ${a}`).join('\n')}`;
 
     // ================= MODULE: TEAM BRIEF =================
     function fillBriefExample() {
-      document.getElementById('bf-project').value = 'Hội thảo Camera AI Cần Thơ';
+      const tam = companyId === 'tam';
+      document.getElementById('bf-project').value = tam ? 'Sự kiện tri ân khách hàng' : 'Hội thảo Camera AI Cần Thơ';
       const d = new Date(); d.setDate(d.getDate() + 21);
       document.getElementById('bf-deadline').value = d.toISOString().slice(0, 10);
-      document.getElementById('bf-notes').value =
+      document.getElementById('bf-notes').value = tam ?
+`sự kiện tri ân giữa tháng 1, khoảng 50 khách hàng
+mục tiêu 10 lịch hẹn tư vấn, thu 20 lead mới
+Linh: thiết kế thư mời + backdrop, xong t6
+Nam: gọi mời khách, list 70, báo số xác nhận mỗi tối
+Thảo: kịch bản MC + slide giới thiệu công ty
+Huy: booking ks, so 3 bg
+quà tặng ns 20tr, ưu tiên quà có logo` :
 `hội thảo cần thơ giữa tháng 1, khoảng 120 đại lý
 mục tiêu chốt 20 đơn tại chỗ, thu 80 lead dự án
 Linh: thiết kế thư mời + backdrop, xong t6
@@ -2587,11 +2707,11 @@ quà tặng ns 50tr, ưu tiên quà có logo`;
 
     function setTheme(id) {
       document.documentElement.dataset.theme = id;
-      localStorage.setItem('dss_theme', id);
+      localStorage.setItem(ckey('dss_theme'), id);
       renderThemeOptions();
       if (!localStorage.getItem('dss_avatar')) updateFavicon();
       const t = THEMES.find(x => x.id === id);
-      showToast('Đã đổi sang màu ' + t.name + ' 🌸');
+      showToast('Đã đổi màu ' + CO().name + ' sang ' + t.name + ' 🌸');
     }
 
     function applyFlowers(on) {
@@ -3289,7 +3409,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     function applyStateFromStorage() {
       try { reminders = JSON.parse(localStorage.getItem(ckey('dss_reminders'))) || defaultReminders(); } catch (e) {}
       try { savedItems = JSON.parse(localStorage.getItem(ckey('dss_saved_items'))) || defaultSaved(); } catch (e) {}
-      document.documentElement.dataset.theme = localStorage.getItem('dss_theme') || 'rose';
+      document.documentElement.dataset.theme = savedTheme(companyId);
       renderReminders();
       renderSavedLibrary();
       loadKnowledgeBase();
