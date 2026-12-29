@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Thêm vào Lịch</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FBF3F6; color: #3D2F3A; font-family: -apple-system, 'Be Vietnam Pro', system-ui, sans-serif; }
+    main { width: 100%; max-width: 380px; margin: 20px; padding: 28px 24px; background: #fff; border-radius: 28px; box-shadow: 0 12px 40px rgba(180, 86, 118, .12); text-align: center; box-sizing: border-box; }
+    #day { display: inline-block; padding: 6px 14px; border-radius: 99px; background: #FBE9EF; color: #B45676; font-weight: 600; font-size: 14px; }
+    h1 { font-size: 19px; line-height: 1.45; margin: 16px 0 22px; overflow-wrap: anywhere; }
+    a { display: block; padding: 15px; border-radius: 16px; background: #B45676; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
+    p { font-size: 13px; line-height: 1.55; color: #7d6b77; margin: 16px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <span id="day"></span>
+    <h1 id="text"></h1>
+    <a id="add">Thêm vào Lịch iPhone</a>
+    <p id="note">Bấm nút trên rồi chọn “Thêm”. Lịch báo lúc 9h sáng hôm trước và 9h sáng hôm đó. Xong chị đóng trang này là được.</p>
+  </main>
+  <script src="nhac-viec.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    try {
+      const ev = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+      const ok = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+      if (!ev.text || !ok(ev.due) || (ev.end && !ok(ev.end))) throw 0;
+      const vn = s => s.split('-').reverse().map(Number).join('/');
+      $('day').textContent = ev.end ? `${vn(ev.due)} đến ${vn(ev.end)}` : vn(ev.due);
+      $('text').textContent = ev.text;
+      $('add').href = NhacViec.icsUrl(ev);
+    } catch (e) {
+      $('day').remove(); $('add').remove();
+      $('text').textContent = 'Không đọc được việc cần nhắc';
+      $('note').textContent = 'Chị quay lại trang chính và bấm “Thêm vào lịch” lần nữa nhé.';
+    }
+  </script>
+</body>
+</html>
