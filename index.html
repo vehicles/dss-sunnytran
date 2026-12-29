@@ -289,7 +289,7 @@
       </div>
       <div class="mt-4 flex bg-brand-petal/70 p-1 rounded-xl" role="tablist" aria-label="Chọn công ty">
         <button onclick="switchCompany('dss')" data-co="dss" class="co-btn on flex-1 text-xs font-semibold px-2 py-1.5 rounded-lg transition-all">DSS</button>
-        <button onclick="switchCompany('tam')" data-co="tam" class="co-btn flex-1 text-xs font-semibold px-2 py-1.5 rounded-lg transition-all">Thiên Ân Macrom</button>
+        <button onclick="switchCompany('tam')" data-co="tam" class="co-btn flex-1 text-xs font-semibold px-2 py-1.5 rounded-lg transition-all">Thiên Ân Marcom</button>
       </div>
     </div>
 
@@ -1247,7 +1247,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
   </div>
 
   <script>
-    // ================= HAI CÔNG TY: DSS / THIÊN ÂN MACROM =================
+    // ================= HAI CÔNG TY: DSS / THIÊN ÂN MARCOM =================
     // Mỗi công ty có Hồ sơ, Thư viện, Việc cần nhớ và lịch sử Hỏi đáp riêng.
     // DSS giữ nguyên khóa cũ (dss_kb...), Thiên Ân dùng khóa có đuôi __tam.
     const COMPANIES = {
@@ -1271,11 +1271,11 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
         },
       },
       tam: {
-        id: 'tam', name: 'Thiên Ân Macrom', short: 'Thiên Ân', hashtag: '#ThienAnMacrom', guests: 'khách hàng',
+        id: 'tam', name: 'Thiên Ân Marcom', short: 'Thiên Ân', hashtag: '#ThienAnMarcom', guests: 'khách hàng',
         field: '',
         kb: {
-          company: 'Thiên Ân Macrom là ... [chị điền: lĩnh vực hoạt động, sản phẩm/dịch vụ chính, khách hàng mục tiêu, khu vực, điểm mạnh khác biệt]',
-          tone: 'Chuyên nghiệp, tận tâm, rõ ràng và đáng tin cậy. Tránh sáo rỗng, phóng đại. [chị chỉnh lại cho đúng giọng Thiên Ân Macrom]',
+          company: 'Thiên Ân Marcom là ... [chị điền: lĩnh vực hoạt động, sản phẩm/dịch vụ chính, khách hàng mục tiêu, khu vực, điểm mạnh khác biệt]',
+          tone: 'Chuyên nghiệp, tận tâm, rõ ràng và đáng tin cậy. Tránh sáo rỗng, phóng đại. [chị chỉnh lại cho đúng giọng Thiên Ân Marcom]',
           products: '- [chị điền dòng sản phẩm/dịch vụ chủ lực 1]\n- [dòng 2]\n- [dòng 3]',
         },
         ui: {
@@ -1398,7 +1398,18 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       }
     ];
 
+    // Tên cũ gõ nhầm "Macrom": sửa luôn trong dữ liệu Thiên Ân đã lưu trước đây
+    function fixOldCompanyName() {
+      ['dss_kb', 'dss_saved_items', 'dss_reminders', 'dss_chat'].forEach(base => {
+        const k = base + '__tam', v = localStorage.getItem(k);
+        if (!v) return;
+        const fixed = v.replace(/Macrom/g, 'Marcom').replace(/MACROM/g, 'MARCOM').replace(/macrom/g, 'marcom');
+        if (fixed !== v) localStorage.setItem(k, fixed);
+      });
+    }
+
     // Load from localStorage
+    fixOldCompanyName();
     let reminders = JSON.parse(localStorage.getItem(ckey('dss_reminders'))) || defaultReminders();
     let savedItems = JSON.parse(localStorage.getItem(ckey('dss_saved_items'))) || defaultSaved();
 
@@ -1684,11 +1695,11 @@ Ngân sách dự kiến: ${budget}
 
     // Bản mẫu cho Thiên Ân: không nhắc camera/đại lý, chỗ chưa biết để trong ngoặc vuông
     const EDITOR_DEMO_TAM = {
-      input: 'Thiên Ân Macrom mới có [sản phẩm/dịch vụ] mới cực kỳ tốt, chất lượng khỏi bàn, giá siêu ưu đãi. Anh chị nào có nhu cầu thì liên hệ ngay bên em tư vấn giá tốt nhé!',
-      'Làm sắc nét hơn': 'Thiên Ân Macrom chính thức giới thiệu [sản phẩm/dịch vụ].\n\nGiải pháp giúp khách hàng [lợi ích chính 1] và [lợi ích chính 2], với đội ngũ tư vấn đồng hành từ khâu khảo sát nhu cầu đến sau bàn giao.\n\nLiên hệ Thiên Ân Macrom để được tư vấn và nhận ưu đãi giai đoạn ra mắt.',
-      'Rút gọn cho Sếp/Đối tác': 'Thiên Ân Macrom ra mắt [sản phẩm/dịch vụ], tập trung vào [lợi ích chính] cho [nhóm khách hàng]. Quý đối tác vui lòng liên hệ để nhận tài liệu và chính sách hợp tác.',
-      'Giọng chuyên nghiệp B2B': 'Kính gửi Quý Đối tác,\n\nThiên Ân Macrom trân trọng giới thiệu [sản phẩm/dịch vụ], được xây dựng nhằm đáp ứng nhu cầu [vấn đề của khách hàng].\n\nQuý đối tác vui lòng liên hệ đội ngũ tư vấn Thiên Ân Macrom để nhận báo giá và tài liệu chi tiết.',
-      'Quy đổi kỹ thuật sang lợi ích': 'Vì sao nên chọn [sản phẩm/dịch vụ] của Thiên Ân Macrom?\n\n• [Đặc điểm 1]: giúp khách hàng [lợi ích cụ thể].\n• [Đặc điểm 2]: tiết kiệm [thời gian/chi phí].\n• [Đặc điểm 3]: yên tâm hơn khi [tình huống sử dụng].\n\nLiên hệ Thiên Ân Macrom để được tư vấn phương án phù hợp.',
+      input: 'Thiên Ân Marcom mới có [sản phẩm/dịch vụ] mới cực kỳ tốt, chất lượng khỏi bàn, giá siêu ưu đãi. Anh chị nào có nhu cầu thì liên hệ ngay bên em tư vấn giá tốt nhé!',
+      'Làm sắc nét hơn': 'Thiên Ân Marcom chính thức giới thiệu [sản phẩm/dịch vụ].\n\nGiải pháp giúp khách hàng [lợi ích chính 1] và [lợi ích chính 2], với đội ngũ tư vấn đồng hành từ khâu khảo sát nhu cầu đến sau bàn giao.\n\nLiên hệ Thiên Ân Marcom để được tư vấn và nhận ưu đãi giai đoạn ra mắt.',
+      'Rút gọn cho Sếp/Đối tác': 'Thiên Ân Marcom ra mắt [sản phẩm/dịch vụ], tập trung vào [lợi ích chính] cho [nhóm khách hàng]. Quý đối tác vui lòng liên hệ để nhận tài liệu và chính sách hợp tác.',
+      'Giọng chuyên nghiệp B2B': 'Kính gửi Quý Đối tác,\n\nThiên Ân Marcom trân trọng giới thiệu [sản phẩm/dịch vụ], được xây dựng nhằm đáp ứng nhu cầu [vấn đề của khách hàng].\n\nQuý đối tác vui lòng liên hệ đội ngũ tư vấn Thiên Ân Marcom để nhận báo giá và tài liệu chi tiết.',
+      'Quy đổi kỹ thuật sang lợi ích': 'Vì sao nên chọn [sản phẩm/dịch vụ] của Thiên Ân Marcom?\n\n• [Đặc điểm 1]: giúp khách hàng [lợi ích cụ thể].\n• [Đặc điểm 2]: tiết kiệm [thời gian/chi phí].\n• [Đặc điểm 3]: yên tâm hơn khi [tình huống sử dụng].\n\nLiên hệ Thiên Ân Marcom để được tư vấn phương án phù hợp.',
     };
 
     function fillEditorExample() {
@@ -3407,6 +3418,7 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     }
 
     function applyStateFromStorage() {
+      fixOldCompanyName();
       try { reminders = JSON.parse(localStorage.getItem(ckey('dss_reminders'))) || defaultReminders(); } catch (e) {}
       try { savedItems = JSON.parse(localStorage.getItem(ckey('dss_saved_items'))) || defaultSaved(); } catch (e) {}
       document.documentElement.dataset.theme = savedTheme(companyId);
@@ -3564,9 +3576,9 @@ Viết dạng văn bản thuần cho Zalo (KHÔNG dùng Markdown, không dùng *
     const CHAT_MAX = 60;      // số tin nhắn lưu lại
     const CHAT_CONTEXT = 24;  // số tin nhắn gần nhất gửi kèm cho AI
     const CHAT_SUGGEST_TAM = [
-      'Gợi ý 5 ý tưởng chương trình tri ân khách hàng dịp Tết cho Thiên Ân Macrom',
-      'Lên khung kế hoạch marketing quý 1 cho Thiên Ân Macrom',
-      'Viết bài Facebook giới thiệu Thiên Ân Macrom',
+      'Gợi ý 5 ý tưởng chương trình tri ân khách hàng dịp Tết cho Thiên Ân Marcom',
+      'Lên khung kế hoạch marketing quý 1 cho Thiên Ân Marcom',
+      'Viết bài Facebook giới thiệu Thiên Ân Marcom',
       'Lập checklist chuẩn bị một sự kiện khách hàng',
     ];
     const CHAT_SUGGEST = [
