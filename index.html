@@ -1249,6 +1249,11 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       <p id="cal-text" class="text-sm text-brand-slate break-words"></p>
       <p id="cal-day" class="mt-1.5 mb-4"></p>
       <div id="cal-options" class="space-y-2.5"></div>
+      <div id="cal-steps" class="hidden mt-3 p-3.5 rounded-2xl bg-brand-blush text-sm text-brand-slate leading-relaxed">
+        <p id="cal-copied" class="font-semibold"></p>
+        <ol class="list-decimal pl-5 mt-1 space-y-0.5"><li>Mở app Safari.</li><li>Bấm giữ thanh địa chỉ, chọn “Dán và đi”.</li><li>Bấm “Thêm vào Lịch iPhone”, rồi bấm “Thêm”.</li></ol>
+        <input id="cal-link" readonly aria-label="Link mở trong Safari" class="mt-2.5 w-full text-base px-3 py-2 rounded-xl border border-brand-border bg-white">
+      </div>
     </div>
   </div>
 
@@ -1633,7 +1638,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       if (calUrl) URL.revokeObjectURL(calUrl);
       calUrl = NhacViec.icsUrl(ev);
       const page = NhacViec.pageUrl(ev), phone = IS_IOS || /Android/.test(navigator.userAgent);
-      const opt = (attrs, icon, title, note) => `<a ${attrs} onclick="markCalendar()" class="flex items-center gap-3 p-3.5 rounded-2xl border border-brand-border hover:bg-brand-blush transition-colors">
+      const opt = (attrs, icon, title, note) => `<a ${attrs} onclick="return pickCalendar(this)" class="flex items-center gap-3 p-3.5 rounded-2xl border border-brand-border hover:bg-brand-blush transition-colors">
           <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-roseLight text-brand-rose flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></span>
           <span class="min-w-0"><span class="block text-sm font-semibold text-brand-slate">${title}</span><span class="block text-xs text-brand-muted mt-0.5 leading-relaxed">${note}</span></span></a>`;
       const google = opt(`href="${esc(NhacViec.googleUrl(ev, !phone))}" target="_blank" rel="noopener"`, 'calendar-days', 'Google Calendar',
@@ -1641,17 +1646,41 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
       const both = 'Báo 9h sáng hôm trước và hôm đó.';
       document.getElementById('cal-text').textContent = r.text;
       document.getElementById('cal-day').innerHTML = dueLabel(r.due, false, r.end);
-      document.getElementById('cal-options').innerHTML = IS_IOS
-        ? opt(IS_IOS_SAFARI ? `href="${calUrl}"` : `href="x-safari-${esc(page)}"`, 'smartphone', 'Lịch iPhone', (IS_IOS_SAFARI ? 'Bấm Thêm. ' : 'Mở Safari rồi bấm Thêm. ') + both) + google
-          + (IS_IOS_SAFARI ? '' : `<button onclick="copyCalendarLink()" class="w-full text-xs font-semibold text-brand-rose py-2">Safari không tự mở? Sao chép link để dán vào Safari</button>`)
+      const iphone = (attrs, note) => opt(attrs, 'smartphone', 'Lịch iPhone', note + both);
+      document.getElementById('cal-options').innerHTML =
+        IS_IOS_SAFARI ? iphone(`href="${calUrl}"`, 'Bấm Thêm. ') + google
+        // App trên màn hình chính: nhờ iPhone mở Safari, không mở được thì hiện cách làm tay
+        : IS_IOS && navigator.standalone ? iphone(`href="x-safari-${esc(page)}" data-handoff`, 'Mở Safari rồi bấm Thêm. ') + google
+        // Chrome trên iPhone không mở được file lịch, cũng không tự chuyển sang Safari: chép link, chỉ từng bước
+        : IS_IOS ? google + iphone('href="#" data-copy', 'Chép link rồi mở bằng Safari. ')
         : google + opt(`href="${calUrl}" download="nhac-viec-${r.due}.ics"`, 'download', 'Outlook hoặc Lịch của máy', 'Tải file lịch rồi mở lên. ' + both);
-      document.getElementById('cal-sheet').dataset.page = page;
+      document.getElementById('cal-steps').classList.add('hidden');
+      document.getElementById('cal-link').value = page;
       document.getElementById('cal-sheet').classList.remove('hidden');
       lucide.createIcons();
     }
 
     function closeCalendarSheet() { document.getElementById('cal-sheet').classList.add('hidden'); }
-    function copyCalendarLink() { copyText(document.getElementById('cal-sheet').dataset.page); }
+
+    function pickCalendar(a) {
+      if ('copy' in a.dataset) { showSafariSteps(); return false; }
+      if ('handoff' in a.dataset) {
+        // Vẫn còn ở đây sau 1,5 giây nghĩa là Safari không mở
+        setTimeout(() => { if (document.hidden) markCalendar(); else showSafariSteps(); }, 1500);
+        return true;
+      }
+      markCalendar();
+      return true;
+    }
+
+    async function showSafariSteps() {
+      const link = document.getElementById('cal-link'), steps = document.getElementById('cal-steps');
+      let ok = false;
+      try { await navigator.clipboard.writeText(link.value); ok = true; } catch (e) {}
+      document.getElementById('cal-copied').textContent = ok ? 'Em đã sao chép link.' : 'Chị bấm giữ vào ô dưới, chọn hết rồi Sao chép.';
+      steps.classList.remove('hidden');
+      steps.scrollIntoView({ block: 'nearest' });
+    }
 
     function markCalendar() {
       const { id, due, end } = calItem;
