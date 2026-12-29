@@ -1,5 +1,4 @@
 // Nhắc việc: nhận ngày trong ghi chú tiếng Việt và tạo lịch hẹn.
-// Dùng chung cho index.html và lich.html.
 const NhacViec = (() => {
   const pad = n => String(n).padStart(2, '0');
   const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -130,9 +129,6 @@ const NhacViec = (() => {
     return 'https://calendar.google.com/calendar/render?' + q;
   }
 
-  // Nội dung nằm sau dấu # nên không gửi lên máy chủ nào
-  const pageUrl = ev => new URL('lich.html', location.href.split('#')[0]).href + '#' + encodeURIComponent(JSON.stringify(ev));
-
-  return { findDay, ics, icsUrl, googleUrl, pageUrl, addDays };
+  return { findDay, ics, icsUrl, googleUrl, addDays };
 })();
 if (typeof module !== 'undefined') module.exports = NhacViec;
