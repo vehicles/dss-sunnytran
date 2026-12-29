@@ -431,6 +431,26 @@
           </div>
         </div>
 
+        <!-- Agent báo cáo tuần -->
+        <div class="bg-white rounded-3xl border border-brand-border soft-card p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-3">
+            <label for="home-week" class="font-display font-bold text-[15px] text-brand-slate">Báo cáo tuần gửi sếp</label>
+            <select id="week-pick" onchange="renderWeekCard()" aria-label="Chọn tuần báo cáo" class="shrink-0 text-base sm:text-xs px-2.5 py-1.5 rounded-xl border border-brand-border bg-white text-brand-slate focus:outline-none focus:border-brand-rose">
+              <option value="this">Tuần này</option>
+              <option value="last">Tuần trước</option>
+            </select>
+          </div>
+          <p id="week-sum" class="text-xs text-brand-muted mt-0.5 mb-3 leading-relaxed"></p>
+          <textarea id="home-week" rows="3" placeholder="Số liệu, việc khác trong tuần. VD:&#10;Lead mới: 62 / KPI 80&#10;Cần duyệt ngân sách in ấn" class="w-full resize-none text-base sm:text-sm px-3.5 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/10"></textarea>
+          <div class="mt-2 flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="flex-1 min-w-0 flex flex-wrap items-center gap-1.5" data-drop="wk">
+              <button type="button" onclick="pickFiles('wk')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight/60 hover:bg-brand-roseLight px-3 py-2 rounded-xl transition-colors"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Đính kèm file số liệu</button>
+              <div id="wk-files" class="hidden contents"></div>
+            </div>
+            <button onclick="startWeekly()" class="shrink-0 inline-flex items-center justify-center gap-2 bg-brand-rose hover:bg-brand-roseDark text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"><i data-lucide="file-bar-chart" class="w-4 h-4"></i>Soạn báo cáo</button>
+          </div>
+        </div>
+
         <!-- Gửi file cho trợ lý -->
         <div data-drop="home" class="bg-white rounded-3xl border border-dashed border-brand-rose/40 soft-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 transition-all">
           <div class="flex items-center gap-3 flex-1 min-w-0">
@@ -829,6 +849,7 @@
           <div>
             <h2 class="font-display text-xl font-bold text-brand-slate">Executive Summary gửi Ban Giám đốc</h2>
             <p class="text-xs text-brand-muted mt-0.5">Dán số liệu thô từ các kênh, mỗi chỉ số một dòng theo dạng <em>Tên chỉ số: thực đạt / KPI</em>. Trợ lý tự tính % đạt và viết thành nhận định.</p>
+            <button onclick="openWeekly()" class="mt-1.5 text-xs font-semibold text-brand-rose hover:underline">Cần báo cáo tuần? Em tự gom việc đã xong và việc trễ hạn</button>
           </div>
           <button onclick="fillReportExample()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-rose bg-brand-roseLight hover:bg-brand-rose hover:text-white px-3.5 py-2 rounded-xl transition-colors">
             <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Dùng thử số liệu mẫu
@@ -1359,6 +1380,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
           </div>
           <div class="flex gap-2 shrink-0">${stat(open.length, 'Việc đang mở')}${stat(soon, 'Sắp tới hạn')}${stat(savedItems.length, 'Tài liệu')}</div>
         </div>`;
+      renderWeekCard();
     }
 
     function openCompanyProfile() { switchTab('library'); switchLibrarySubTab('kb'); }
@@ -1367,7 +1389,7 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     // để bản nháp của công ty này không bị lưu nhầm vào thư viện công ty kia.
     const workspaces = {};
     const WORK_VIEWS = ['view-editor', 'view-review', 'view-report', 'view-brief'];
-    const WORK_FIELDS = ['home-goal', 'home-articles', 'chat-input', 'voice-text'];
+    const WORK_FIELDS = ['home-goal', 'home-articles', 'home-week', 'chat-input', 'voice-text'];
     function workFields() {
       return [...WORK_VIEWS.flatMap(v => [...document.querySelectorAll(`#${v} input[id], #${v} textarea[id], #${v} select[id]`)]), ...WORK_FIELDS.map(id => document.getElementById(id))];
     }
@@ -1681,7 +1703,12 @@ Chống nước IP67, bền nắng mưa miền Nam</textarea>
     }
 
     function toggleReminder(id) {
-      reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r);
+      // Ghi ngày xong để báo cáo tuần biết việc nào xong trong tuần nào
+      reminders = reminders.map(r => {
+        if (r.id !== id) return r;
+        const { doneAt, ...rest } = r;
+        return r.done ? { ...rest, done: false } : { ...rest, done: true, doneAt: isoDay() };
+      });
       localStorage.setItem(ckey('dss_reminders'), JSON.stringify(reminders));
       renderReminders();
     }
@@ -3862,7 +3889,7 @@ ${todo || '- (trống)'}`;
     const FILE_MAX_BYTES = 25 * 1024 * 1024;
     const FILE_TEXT_SEND = 120000;          // ký tự tối đa gửi AI cho một file Word/Excel/văn bản
     const FILE_TEXT_KEEP = 15000;           // ký tự lưu lại trong lịch sử (đồng bộ) để hỏi tiếp sau khi tải lại trang
-    const pending = { chat: [], ar: [], ed: [], rv: [], rp: [], bf: [] };   // file đang chờ gửi, theo từng chỗ đính kèm
+    const pending = { chat: [], ar: [], ed: [], rv: [], rp: [], bf: [], wk: [] };   // file đang chờ gửi, theo từng chỗ đính kèm
     let pickTarget = 'chat';
     const chatBlobs = {};                   // nội dung đầy đủ của file đã gửi trong phiên này, theo thời điểm tin nhắn
 
@@ -3954,7 +3981,7 @@ ${todo || '- (trống)'}`;
       addFiles(pickTarget, files);
     }
 
-    // key: chat | ar | ed | rv | rp | bf, hoặc 'home' (trang chủ: mở Hỏi đáp rồi đính kèm vào đó)
+    // key: chat | ar | ed | rv | rp | bf | wk, hoặc 'home' (trang chủ: mở Hỏi đáp rồi đính kèm vào đó)
     async function addFiles(key, fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
@@ -4031,7 +4058,7 @@ ${todo || '- (trống)'}`;
         const key = el.dataset.drop;
         makeDropZone(key === 'home' ? el : el.parentElement, key);
       });
-      const pasteTo = { 'chat-input': 'chat', 'home-articles': 'ar', 'ed-input': 'ed', 'rv-input': 'rv', 'rp-input': 'rp', 'bf-notes': 'bf' };
+      const pasteTo = { 'chat-input': 'chat', 'home-articles': 'ar', 'ed-input': 'ed', 'rv-input': 'rv', 'rp-input': 'rp', 'bf-notes': 'bf', 'home-week': 'wk' };
       Object.entries(pasteTo).forEach(([id, key]) => document.getElementById(id).addEventListener('paste', e => {
         const files = Array.from(e.clipboardData?.files || []);
         if (files.length) { e.preventDefault(); addFiles(key, files); }
@@ -4165,6 +4192,19 @@ ${todo || '- (trống)'}`;
           return agentAdd({ kind: 'report', tag: 'Báo cáo BGĐ', title: 'Báo cáo ' + (a.period || a.type), md: true, content: await agentAsk('report', AI_TASKS.generateReport.prompt(id => f[id] || ''), !a.data) });
         },
       },
+      write_weekly_report: {
+        description: 'Soạn báo cáo tuần gửi sếp. Công cụ TỰ GOM từ web: việc đã xong, việc trễ hạn, việc sắp tới, tài liệu đã lưu trong tuần. Dùng công cụ này (không dùng write_report) khi chị cần báo cáo tuần. Gọi một lần, chưa có số liệu vẫn gọi được. Tạo một bản nháp.',
+        props: { week: S('Tuần cần báo cáo', { enum: ['this', 'last'] }), figures: S('Số liệu và ghi chú chị đưa, chép nguyên văn, không tính lại, không thêm số'), notes: S('Yêu cầu về cách viết') }, required: ['week'],
+        label: a => `Gom việc và soạn báo cáo tuần ${weekSpan(weekRange(a.week))}`,
+        run: async a => {
+          const w = weekData(a.week);
+          const last = getChat().filter(m => m.role === 'user').pop();
+          const withFiles = !!(last && last.files);
+          if (w.empty && !a.figures && !withFiles) throw new Error('Tuần này chưa có việc hay tài liệu nào trong web và chị chưa đưa số liệu. Hỏi chị vài ý chính của tuần rồi gọi lại');
+          const text = await agentAsk('report', weeklyPrompt(w, a.figures, last && last.content) + agentNotes(a.notes), withFiles);
+          return agentAdd({ kind: 'report', tag: WEEKLY_TAG, title: 'Báo cáo tuần ' + weekSpan(w), content: text, md: true }) + (w.unsure.length ? '\n\nNhắc chị kiểm tra, KHÔNG có trong báo cáo: các việc đã tích xong nhưng web không biết xong ngày nào: ' + w.unsure.map(r => r.text).join('; ') : '');
+        },
+      },
       read_draft: {
         description: 'Đọc toàn văn một bản nháp đã soạn trong cuộc trò chuyện này theo mã (d1, d2...).',
         props: { id: S('Mã bản nháp') }, required: ['id'],
@@ -4215,8 +4255,10 @@ ${todo || '- (trống)'}`;
     }
     function agentAdd(d) {
       const id = 'd' + agentRun.nextId++;
-      agentRun.drafts.push({ id, on: true, ...d });
-      return `Bản nháp ${id} "${d.title}" đã đưa vào thẻ chờ chị duyệt. Nội dung:\n${d.content}`;
+      const odd = d.tag === WEEKLY_TAG ? weeklyOddNumbers(d.content) : [];
+      const note = odd.length ? `Chị kiểm lại các số này: ${odd.join('; ')}. Em không thấy trong phần chữ chị gửi, có thể do em tự tính hoặc lấy từ ảnh, PDF.` : '';
+      agentRun.drafts.push({ id, on: true, ...d, ...(note ? { note } : {}) });
+      return `Bản nháp ${id} "${d.title}" đã đưa vào thẻ chờ chị duyệt.${note ? ' ' + note : ''} Nội dung:\n${d.content}`;
     }
 
     function agentCheckArgs(tool, args) {
@@ -4573,7 +4615,7 @@ Còn lưu ý sau khi soát lại: ${review.left.join(' | ') || 'không có'}`;
         const body = open === 'edit'
           ? `<textarea onchange="agentEditDraft(${m.t}, ${i}, this.value)" rows="12" aria-label="Sửa ${esc(d.title)}" class="mt-2 w-full text-base sm:text-xs leading-relaxed px-3 py-2 rounded-xl border border-brand-border focus:outline-none focus:border-brand-rose">${esc(d.content)}</textarea>`
           : open ? `<div class="chat-ai mt-2 max-h-80 overflow-y-auto rounded-xl bg-brand-blush/50 border border-brand-border/70 px-3 py-2.5 break-words">${d.md ? mdToHtml(d.content) : `<div class="text-sm leading-relaxed whitespace-pre-wrap">${esc(d.content)}</div>`}</div>` : '';
-        return `<li class="py-2.5"><div class="flex items-start gap-2">${d.saved ? '' : box(d.on, `agentToggle(${m.t}, 'drafts', ${i}, this.checked)`, d.title)}<span class="flex-1 min-w-0 text-xs font-semibold text-brand-slate break-words">${esc(d.title)}</span>${d.saved ? done('Đã lưu') : ''}</div>
+        return `<li class="py-2.5"><div class="flex items-start gap-2">${d.saved ? '' : box(d.on, `agentToggle(${m.t}, 'drafts', ${i}, this.checked)`, d.title)}<span class="flex-1 min-w-0 text-xs font-semibold text-brand-slate break-words">${esc(d.title)}</span>${d.saved ? done('Đã lưu') : ''}</div>${d.note ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5 leading-relaxed">${esc(d.note)}</p>` : ''}
           <div class="flex gap-4 ${d.saved ? '' : 'pl-6'}">${link(`agentView(${m.t}, ${i}, '${open ? '' : 'view'}')`, open ? 'Thu gọn' : 'Xem')}${d.saved || open === 'edit' ? '' : link(`agentView(${m.t}, ${i}, 'edit')`, 'Sửa')}${link(`agentCopy(${m.t}, ${i})`, 'Chép')}</div>${reviewHtml(d) && `<div class="${d.saved ? '' : 'pl-6'}">${reviewHtml(d)}</div>`}${body}</li>`;
       }).join('');
       const rHtml = rems.map((r, i) => r.added
@@ -4635,6 +4677,192 @@ Còn lưu ý sau khi soát lại: ${review.left.join(' | ') || 'không có'}`;
       if (nd || nr) showToast([nd && `Đã lưu ${nd} bản nháp vào Thư viện`, nr && `đã đặt ${nr} mốc nhắc`].filter(Boolean).join(', ').replace(/^đ/, 'Đ'));
     }
 
+    // ================= AGENT BÁO CÁO TUẦN =================
+    // Web tự gom việc và ngày tháng bằng code, AI chỉ viết thành lời. Số liệu chỉ lấy từ phần chị đưa.
+    const WEEKLY_TAG = 'Báo cáo tuần';
+    const WEEKLY_RE = /báo cáo tuần/i;
+    const WEEKLY_MARK = 'Số liệu và ghi chú của chị:';
+
+    // Tuần tính từ thứ Hai tới Chủ nhật
+    function weekRange(which) {
+      const back = (new Date().getDay() || 7) - 1 + (which === 'last' ? 7 : 0);
+      const from = NhacViec.addDays(isoDay(), -back);
+      return { which: which === 'last' ? 'last' : 'this', from, to: NhacViec.addDays(from, 6) };
+    }
+    const weekDay = s => s.split('-').reverse().slice(0, 2).join('/');
+    const weekSpan = w => `${weekDay(w.from)} - ${weekDay(w.to)}`;
+
+    function weekData(which) {
+      const w = weekRange(which), today = isoDay();
+      const start = w.which === 'last' ? NhacViec.addDays(w.to, 1) : today;   // từ ngày này trở đi là việc sắp tới
+      const next = NhacViec.addDays(w.to, 7);
+      const has = r => validDay(r.due);
+      const end = r => validDay(r.end) ? r.end : r.due;
+      // Việc mẫu có sẵn khi mới mở web, chị chưa đụng tới thì không đưa vào báo cáo thật
+      const sample = r => !r.doneAt && !r.due && DEFAULT_REMINDERS.some(d => d.id === r.id && d.text === r.text && d.done === r.done);
+      const all = reminders.filter(r => !sample(r));
+      const inWeek = d => validDay(d) && d >= w.from && d <= w.to;
+      const saved = i => i.id > 1e12 ? isoDay(new Date(i.id)) : '';
+      const d = {
+        ...w,
+        done: all.filter(r => r.done && inWeek(r.doneAt)),
+        late: all.filter(r => has(r) && end(r) < start && (!r.done || (r.doneAt || '') > w.to)),
+        next: all.filter(r => !r.done && has(r) && end(r) >= start && r.due <= next).sort((a, b) => a.due < b.due ? -1 : 1),
+        undated: all.filter(r => !r.done && !has(r)),
+        // Tích xong trước khi web biết ghi ngày: chỉ nhắc nếu ghi chú mới viết gần đây
+        unsure: all.filter(r => r.done && !r.doneAt && r.id > 1e12 && isoDay(new Date(r.id)) >= NhacViec.addDays(w.from, -14)),
+        docs: savedItems.filter(i => i.tag !== WEEKLY_TAG && inWeek(saved(i))),
+      };
+      d.empty = !['done', 'late', 'next', 'undated', 'docs'].some(k => d[k].length);
+      return d;
+    }
+
+    const weekDue = r => weekDay(r.due) + (validDay(r.end) ? '-' + weekDay(r.end) : '');
+    const weekLines = {
+      done: r => r.text + (validDay(r.due) && r.doneAt > (r.end || r.due) ? ` (xong ${weekDay(r.doneAt)}, trễ so với hạn ${weekDue(r)})` : ` (xong ${weekDay(r.doneAt)})`),
+      late: r => `${r.text} (hạn ${weekDue(r)}${r.done ? `, sau đó đã xong ngày ${weekDay(r.doneAt)}` : ', chưa xong'})`,
+      next: r => `${r.text} (hạn ${weekDue(r)})`,
+      undated: r => r.text,
+      docs: i => `${i.title} (${i.tag})`,
+    };
+    const weekList = (w, k) => w[k].map(x => '- ' + weekLines[k](x).replace(/\s+/g, ' ')).join('\n');
+
+    function weekText(w) {
+      const part = (title, k) => `${title} (${w[k].length}):\n${weekList(w, k) || '- (không có)'}`;
+      return [part('VIỆC ĐÃ XONG TRONG TUẦN', 'done'), part('VIỆC TRỄ HẠN', 'late'), part('VIỆC SẮP TỚI, tới hết tuần sau', 'next'),
+        part('VIỆC CHƯA XONG, CHƯA CÓ HẠN', 'undated'), part('TÀI LIỆU ĐÃ SOẠN VÀ LƯU TRONG TUẦN (là bản soạn, chưa chắc đã gửi hay triển khai)', 'docs')].join('\n\n');
+    }
+
+    function weeklyPrompt(w, figures, message) {
+      return `Viết báo cáo tuần ${weekSpan(w)} để Sunny Tran gửi sếp (cấp trên trực tiếp). Hôm nay là ${isoDay()}.${w.which === 'this' && isoDay() < w.to ? ' Tuần chưa kết thúc, chỉ báo cáo tới hôm nay.' : ''}
+
+DỮ LIỆU WEB TỰ GOM:
+"""
+${weekText(w)}
+"""
+
+SỐ LIỆU VÀ GHI CHÚ CHỊ ĐƯA:
+"""
+${figures || '(chưa có)'}
+"""
+
+TIN NHẮN GỐC CỦA CHỊ (đối chiếu, nếu khác phần trên thì lấy số ở đây):
+"""
+${message || ''}
+"""
+
+QUY TẮC RIÊNG:
+- Mọi con số phải có trong dữ liệu trên hoặc trong file đính kèm. Chỉ được tính % đạt và chênh lệch giữa hai số của cùng một chỉ số. Không ước lượng, không so với tuần trước nếu không có số tuần trước.
+- Không ghi việc đã xong nếu dữ liệu không nói đã xong. Tài liệu đã soạn chỉ ghi là đã soạn, không nói là đã gửi hay đã triển khai.
+- Việc trễ hạn nêu thẳng, không giấu. Không tự đoán nguyên nhân: chưa biết thì ghi [cần bổ sung: lý do và hạn mới].
+- Viết ở ngôi của Sunny Tran, xưng "em", gọi "anh/chị". Ngắn, đọc trong một phút. Không dùng bảng vì sẽ dán vào email hoặc Zalo.
+
+Cấu trúc:
+Dòng đầu: Kính gửi anh/chị, em gửi báo cáo tuần ${weekSpan(w)}.
+## Tóm tắt
+2 đến 3 câu.
+## Việc đã xong
+## Số liệu
+Mỗi chỉ số một dòng. Không có số liệu thì ghi [cần bổ sung: số liệu tuần].
+## Việc trễ hạn
+## Kế hoạch tuần tới
+## Cần anh/chị quyết định
+Chỉ ghi điều chị đã nêu. Không có thì bỏ hẳn mục này.`;
+    }
+
+    // Tìm những con số trong báo cáo mà nguồn không có. Nguồn là chữ chị gửi, file đọc được chữ và việc web gom.
+    // Chấp nhận % và chênh lệch tính từ hai số cùng dòng.
+    function weeklyOddNumbers(report) {
+      const RE = /\d+(?:[.,]\d+)*/g;
+      const num = t => /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t) ? +t.replace(/\./g, '').replace(',', '.')
+        : /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? +t.replace(/,/g, '') : +t.replace(',', '.');
+      const said = [...getChat().filter(m => m.role === 'user').slice(-CHAT_CONTEXT).map(m => m.content || ''),
+        ...agentRun.files.filter(p => p.type === 'text').map(p => p.text)].join('\n');
+      const weeks = ['this', 'last'].map(weekData);
+      const source = said + '\n' + weeks.map(w => weekText(w) + '\n' + weekSpan(w)).join('\n');
+      const known = new Set(), pct = new Set();
+      for (const t of source.match(RE) || []) [t, ...t.split(',')].forEach(x => known.add(num(x)));   // file Excel ngăn cột bằng dấu phẩy
+      const round = x => [Math.round(x), Math.round(x * 10) / 10];
+      said.split('\n').forEach(line => {
+        const n = [...new Set((line.match(RE) || []).flatMap(t => [t, ...t.split(',')]).map(num))].slice(0, 12);
+        n.forEach(a => n.forEach(b => {
+          if (a === b) return;
+          known.add(Math.round(Math.abs(a - b) * 100) / 100);
+          if (b) round(a / b * 100).concat(round(Math.abs(a / b * 100 - 100))).forEach(x => pct.add(x));
+        }));
+      });
+      const lo = NhacViec.addDays(weeks[1].from, -7), hi = NhacViec.addDays(weeks[0].to, 14);
+      const text = report.replace(/\[[^\]]*\]/g, ' ').replace(/^\s*(?:#+\s*)?\d+[.)]\s/gm, ' ')
+        .replace(/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/g, (all, d, m, y) => {   // ngày quanh tuần báo cáo
+          const near = (y ? [y] : [lo.slice(0, 4), hi.slice(0, 4)]).some(yy => { const s = `${yy}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`; return validDay(s) && s >= lo && s <= hi; });
+          return near ? ' ' : all;
+        });
+      const odd = [];
+      for (const m of text.matchAll(RE)) {
+        const v = num(m[0]), isPct = /^\s*%/.test(text.slice(m.index + m[0].length));
+        if (!known.has(v) && !(isPct && pct.has(v))) odd.push(m[0] + (isPct ? '%' : ''));
+      }
+      return [...new Set(odd)].slice(0, 10);
+    }
+
+    // Chưa có key AI: vẫn gom đúng việc thật trong web, chỉ là viết theo mẫu
+    async function runWeeklyDemo(text, nFiles) {
+      const which = /tuần (trước|rồi|vừa rồi|qua)/i.test(text.split('\n')[0]) ? 'last' : 'this';
+      const w = weekData(which);
+      const at = text.indexOf(WEEKLY_MARK);
+      const figures = (at >= 0 ? text.slice(at + WEEKLY_MARK.length) : text.split('\n').slice(1).join('\n')).trim();
+      for (const label of ['Gom việc đã xong, việc trễ hạn trong tuần', `Soạn báo cáo tuần ${weekSpan(w)}`]) {
+        const step = { label, state: 'run' };
+        agentRun.steps.push(step); renderAgentLive();
+        await new Promise(ok => setTimeout(ok, 500));
+        if (agentRun.ctrl.signal.aborted) throw new DOMException('', 'AbortError');
+        step.state = 'ok'; renderAgentLive();
+      }
+      if (w.empty && !figures) return 'Em chưa thấy việc hay tài liệu nào của tuần đó trong web. Chị gõ vài ý chính của tuần rồi em soạn nhé.';
+      const none = '- Không có';
+      const docs = w.docs.length ? `\n## Tài liệu đã soạn\n${weekList(w, 'docs')}` : '';
+      const plan = [weekList(w, 'next'), w.undated.map(r => `- ${r.text} [cần bổ sung: hạn]`).join('\n')].filter(Boolean).join('\n');
+      agentAdd({
+        kind: 'report', tag: WEEKLY_TAG, title: 'Báo cáo tuần ' + weekSpan(w), md: true,
+        content: `Kính gửi anh/chị, em gửi báo cáo tuần ${weekSpan(w)}.\n## Tóm tắt\nTrong tuần có ${w.done.length} việc đã xong, ${w.late.length} việc trễ hạn.\n## Việc đã xong\n${weekList(w, 'done') || none}${docs}\n## Số liệu và ghi chú\n${figures ? figures.split('\n').map(l => l.replace(/^\s*[-•*]\s+/, '').trim()).filter(Boolean).map(l => '- ' + l).join('\n') : '[cần bổ sung: số liệu tuần]'}\n## Việc trễ hạn\n${weekList(w, 'late') || none}\n## Kế hoạch tuần tới\n${plan || '[cần bổ sung: kế hoạch tuần tới]'}`,
+      });
+      return 'Em đã gom việc thật trong web và số liệu chị đưa, xếp theo **mẫu có sẵn** vì chưa có key AI. Có key rồi em sẽ viết thành lời và nhận định cho chị.'
+        + (nFiles ? '\n\nFile đính kèm cần có key AI em mới đọc vào báo cáo được.' : '')
+        + (w.unsure.length ? `\n\nCác việc này đã tích xong nhưng em không biết xong ngày nào nên chưa đưa vào: ${w.unsure.map(r => r.text).join('; ')}.` : '');
+    }
+
+    function renderWeekCard() {
+      const pick = document.getElementById('week-pick');
+      if (!pick.dataset.set) { pick.dataset.set = 1; if (new Date().getDay() === 1) pick.value = 'last'; }   // thứ Hai thường viết báo cáo tuần trước
+      const w = weekData(pick.value);
+      document.getElementById('week-sum').textContent = `Tuần ${weekSpan(w)}: ${w.done.length} việc đã xong, ${w.late.length} việc trễ hạn, ${w.docs.length} tài liệu đã lưu. Chị thêm số liệu, em soạn báo cáo để chị duyệt.`;
+    }
+
+    function openWeekly() {
+      switchTab('dashboard');
+      const box = document.getElementById('home-week');
+      box.scrollIntoView({ block: 'center' });
+      box.focus({ preventScroll: true });
+    }
+
+    function startWeekly() {
+      if (chatBusy) { openAssistant('chat'); return showToast('Em đang làm dở việc trước, chị đợi chút nhé'); }
+      if (pending.wk.some(f => f.loading)) return showToast('Đang đọc file, chị đợi chút nhé');
+      const box = document.getElementById('home-week');
+      const which = document.getElementById('week-pick').value, w = weekData(which), figures = box.value.trim();
+      if (w.empty && !figures && !pending.wk.length) { box.focus(); return showToast('Tuần này chưa có việc nào trong web, chị gõ vài ý chính nhé'); }
+      // Giữ lại tin nhắn chị đang gõ dở trong Hỏi đáp
+      const input = document.getElementById('chat-input'), typed = input.value, waiting = pending.chat;
+      openAssistant('chat');
+      input.value = `Soạn báo cáo tuần ${which === 'last' ? 'trước' : 'này'} (${weekSpan(w)}) gửi sếp.${figures ? `\n${WEEKLY_MARK}\n${figures}` : ''}`;
+      pending.chat = pending.wk.splice(0);
+      renderFiles('wk');
+      box.value = '';
+      sendChat();
+      pending.chat = waiting; input.value = typed;
+      autoGrow(input); renderFiles('chat');
+    }
+
     // Ô giao mục tiêu ở Trang chủ
     function startCampaign() {
       const box = document.getElementById('home-goal');
@@ -4682,6 +4910,8 @@ Còn lưu ý sau khi soát lại: ${review.left.join(' | ') || 'không có'}`;
           reply.content = await runAgent(history);
         } else if (REVIEW_DEMO_RE.test(text)) {
           reply.content = await runReviewDemo(text);
+        } else if (WEEKLY_RE.test(text)) {
+          reply.content = await runWeeklyDemo(text, files.length);
         } else if (AGENT_DEMO_RE.test(text)) {
           reply.content = await runAgentDemo(text);
         } else {
